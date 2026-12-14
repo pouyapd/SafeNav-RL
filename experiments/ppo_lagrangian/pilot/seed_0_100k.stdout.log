@@ -1,0 +1,10 @@
+[Trainer] device=cpu seed=0 safety_filter=False obs_dim=23 params=144,645
+[Step    20,480] episodes    124 | return(100)   -2.83 | success 15% | collision 25% | stage beginner | 374 steps/s
+[Step    40,960] episodes    258 | return(100)    3.74 | success 50% | collision 7% | stage beginner | 537 steps/s
+[Curriculum] advanced to 'intermediate' at step 44,523
+[Validation @ 51,200] success 77% | collision 3% | timeout 20%
+[Curriculum] advanced to 'expert' at step 57,748
+[Step    61,440] episodes    427 | return(100)    9.78 | success 93% | collision 7% | stage expert | 423 steps/s
+[Step    81,920] episodes    631 | return(100)    6.83 | success 79% | collision 21% | stage expert | 388 steps/s
+[Validation @ 100,352] success 82% | collision 3% | timeout 15%
+[Trainer] done in 4.0 min; checkpoints in experiments\ppo_lagrangian\pilot\seed_0_100k\checkpoints
