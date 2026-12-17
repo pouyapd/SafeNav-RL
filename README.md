@@ -241,7 +241,7 @@ The protocols, analysis scripts and decision rules were committed and pushed **b
 | **E4** Beta policy / risk-free reward vs. control, 5 seeds × 300k each | completed, confirmatory | policy-side stalls −33.8 [−41.3, −25.2] / −31.6 [−39.4, −22.9] | **both H4a and H4b hold**; in both arms filter-blocked stalls take the place of self-stops |
 | DWA-style planner (frozen after tuning on 100 validation scenarios) | completed, descriptive | expert test success 96 % without the filter, 48 % with it (all timeouts filter-blocked) | – |
 | Filter-aware DWA margin (0.35 / 0.45 m) | completed, **exploratory** (post hoc) | no filter-blocked stalls at all; expert test success 63 % / 55 % | – |
-| E3-dense (15–25 obstacles) | completed, exploratory | same ranking, lower success | – |
+| E3-dense (8–14 obstacles placed, mean 10.7; 15–25 requested) | completed, exploratory | same ranking, lower success | – |
 | PPO-Lagrangian, MPC with DT-CBF, E1b | **not executed** | – | reasons in the [round-2 protocol](research/experiments/round2/README.md) |
 
 <sub>Brackets: 95 % paired hierarchical bootstrap intervals (scenarios paired, seeds resampled), so they include seed-level uncertainty. Per-seed rates, seed-level t-intervals, Welch tests and Hedges' g are reported next to them in the experiment READMEs.</sub>
@@ -287,7 +287,7 @@ The [protocol](research/experiments/round4/PROTOCOL.md) (acceptance criteria, 24
 | Condition | Deadlock: baseline → C (with / without filter in training) | Success: baseline → C |
 |---|---|---|
 | intermediate stage | 35.3 → 0.1 / 29.2 → 0.3 % | 61.3 → 91.5 / 70.5 → 92.9 % |
-| dense (15–25 obstacles) | 64.2 → 0.7 / 65.6 → 0.7 % | 33.2 → 83.3 / 34.0 → 80.2 % |
+| dense (8–13 obstacles placed, mean 10.7; 15–25 requested) | 64.2 → 0.7 / 65.6 → 0.7 % | 33.2 → 83.3 / 34.0 → 80.2 % |
 | random initial heading | 60.5 → 0.4 / 55.8 → 0.1 % | 37.4 → 83.3 / 43.9 → 81.0 % |
 | position noise (5 cm, 0.05 rad) | 54.9 → 0.1 / 50.8 → 0.2 % | 43.0 → 84.5 / 49.1 → 84.7 % |
 | wrong map (shifted, resized, 10 % missing) | 54.9 → 18.4 / 50.8 → 21.3 % | 43.0 → 71.5 / 49.1 → 71.6 % |
