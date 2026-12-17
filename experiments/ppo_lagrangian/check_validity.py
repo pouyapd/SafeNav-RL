@@ -35,7 +35,8 @@ def main() -> int:
     e = s1[s1.agent.isin(["U", "F"]) & s1["filter"].isin(["off", "on"])]
     m = e.merge(b, on=["agent", "filter", "train_seed", "stage", "episode_seed"], suffixes=("", "_b"))
     same = (m.outcome == m.outcome_b) & (m.steps == m.steps_b) & (m.interventions == m.interventions_b)
-    c1 = len(m) == len(e) == 3000 and bool(same.all())
+    # 2 agents x 5 seeds x 3 stages x 100 scenarios x 2 configurations (was 3000, a counting error; logs/notes.md)
+    c1 = len(m) == len(e) == 6000 and bool(same.all())
     report["1_benchmark_reproduced"] = {"evaluated": len(e), "matched": len(m), "identical": int(same.sum()), "pass": c1}
     ok &= c1
     filt = pd.concat([pd.read_csv(res / n / "episodes.csv") for n in ("eval_S1", "eval_S2", "eval_S1_final")])

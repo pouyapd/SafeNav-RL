@@ -1,0 +1,6 @@
+2026-12-14 23:38:05 run_all_start {}
+2026-12-14 23:52:11 train_start {'seed': 0, 'pid': 19396, 'resume': False}
+2026-12-14 23:52:11 train_start {'seed': 1, 'pid': 7444, 'resume': False}
+2026-12-14 23:52:11 train_start {'seed': 2, 'pid': 18172, 'resume': False}
+2026-12-14 23:52:11 train_start {'seed': 3, 'pid': 25268, 'resume': False}
+2026-12-14 23:52:11 train_start {'seed': 4, 'pid': 21064, 'resume': False}
