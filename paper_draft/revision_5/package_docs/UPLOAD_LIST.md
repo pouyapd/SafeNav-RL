@@ -1,4 +1,4 @@
-# Files to upload: Robotics and Autonomous Systems (prepared @@DATE@@; nothing uploaded)
+# Files to upload: Robotics and Autonomous Systems (prepared 17 December 2026; nothing uploaded)
 
 Every file below is in this folder. Item-type names follow Elsevier's submission system; pick the closest entry in the journal's menu.
 
@@ -6,8 +6,8 @@ Every file below is in this folder. Item-type names follow Elsevier's submission
 |---|---|---|---|
 | 1 | `1_manuscript_source/final_manuscript.tex` | Manuscript (LaTeX source) | elsarticle class, `elsarticle-num` style |
 | 1 | `1_manuscript_source/references.bib`, `final_manuscript.bbl` | LaTeX source | The `.bbl` lets the system build the references without BibTeX |
-| 1 | `1_manuscript_source/figures/*.pdf` (@@NFIG@@ files) | Figure | Vector PDFs, fonts embedded. Captions are in the `.tex` |
-| 2 | `2_manuscript.pdf` | Manuscript PDF, if the system asks for one | Built from exactly the files in 1 (isolated compile: @@PAGES@@ pages, 0 warnings) |
+| 1 | `1_manuscript_source/figures/*.pdf` (17 files) | Figure | Vector PDFs, fonts embedded. Captions are in the `.tex` |
+| 2 | `2_manuscript.pdf` | Manuscript PDF, if the system asks for one | Built from exactly the files in 1 (isolated compile: 60 pages, 0 warnings) |
 | 3 | `3_highlights.docx` | Highlights | 5 bullets, each at most 85 characters |
 | 4 | `4_cover_letter.pdf` | Cover letter | Dated 18 December 2026. For another date, change `../editable_sources_not_for_upload/cover_letter.tex` and compile |
 | 5 | `5_supplementary_material.pdf` | Supplementary material | Caption: *Supplementary material: configuration, recovery-layer parameters, pre-specification record and audits, additional round-4 results, timeout analysis, statistical procedures, additional first-round analyses, stall locations, relation to theory on filtered training, reproduction, obstacle counts, PPO-Lagrangian baseline and its correction, layout shifts.* |

@@ -1,6 +1,6 @@
 # Submission package, revision 5 (Robotics and Autonomous Systems)
 
-Prepared @@DATE@@. Nothing has been submitted or pushed. Revision 4 is unchanged.
+Prepared 17 December 2026. Nothing has been submitted or pushed. Revision 4 is unchanged.
 
 | Read or use | What it is |
 |---|---|
