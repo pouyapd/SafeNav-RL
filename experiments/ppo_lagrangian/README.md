@@ -1,5 +1,7 @@
 # PPO-Lagrangian baseline (experimental branch `exp/ppo-lagrangian`; not part of the paper)
 
+> **SUPERSEDED (17 December 2026).** This is version 1. It divides the cost advantage by its standard deviation, unlike the reference implementations, so it is not a standard PPO-Lagrangian. See `SUPERSEDED.md`. Current version: `../ppo_lagrangian_v2/`. The text below is unchanged.
+
 This folder adds a standard constrained-RL baseline, PPO-Lagrangian, to SafeNav-RL. It lives on a local
 experimental branch, in a separate worktree. The submission package, the committed results, the manuscript and
 the public repository are untouched.

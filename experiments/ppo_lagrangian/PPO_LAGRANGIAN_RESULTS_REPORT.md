@@ -1,5 +1,7 @@
 # PPO-Lagrangian baseline: results of the full experiment (16 December 2026)
 
+> **SUPERSEDED (17 December 2026).** This is version 1. It divides the cost advantage by its standard deviation, unlike the reference implementations, so it is not a standard PPO-Lagrangian. See `SUPERSEDED.md`. Current version: `../ppo_lagrangian_v2/`. The text below is unchanged.
+
 **Location.** Local branch `exp/ppo-lagrangian`, folder `experiments/ppo_lagrangian/`. Protocol: `PROTOCOL.md`, commit `f30fc6b`. The main checkout, the manuscript, the submission package and GitHub are unchanged.
 
 **Agents**

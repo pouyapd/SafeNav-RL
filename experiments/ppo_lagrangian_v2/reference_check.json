@@ -1,0 +1,33 @@
+{
+ "rollout_steps": 2048,
+ "episodes": 14,
+ "violating_steps": 91,
+ "safety_starter_agents": {
+  "max_abs_diff_reward_advantage": 1.430511474609375e-06,
+  "max_abs_diff_cost_advantage": 4.76837158203125e-06
+ },
+ "omnisafe_buffer": {
+  "max_abs_diff_reward_advantage": 1.3257004520816906e-06,
+  "max_abs_diff_cost_advantage": 5.280538236007715e-06
+ },
+ "omnisafe_multiplier": {
+  "updates": 489,
+  "max_abs_diff": 0.0,
+  "final": 9.2857027053833
+ },
+ "combined_advantage_lambda_2": {
+  "max_abs_diff": 4.14064565390504e-06
+ },
+ "version_1_for_comparison": {
+  "std_of_cost_advantage_reference": 2.1275501251220703,
+  "max_abs_diff_cost_advantage": 7.907533894650392
+ },
+ "pass": true,
+ "sha256_of_reference_files": {
+  "onpolicy_buffer.py": "4985836ba7008c2c46efc32e6e18dc67da1317dacd9dcdf5c09f1ae68e4a3537",
+  "vector_onpolicy_buffer.py": "d873e8d8056208673a56a941b6a8cfcc68049cf4094384e7dddd35aa65bef619",
+  "lagrange.py": "e4383e348758ee09fbda31e7e87879d71fa18da0a172b87c2db60b67641c85c3",
+  "ppo_lag.py": "74dafd200ed8494b2653c32882d659369d58414e7d4987da774716eb2d7a3670",
+  "ssa_buffer.py": "bd621840338d92c33434840150cd1bfbddebd376f34b61c37a9fdc05447ec7b2"
+ }
+}

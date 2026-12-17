@@ -1,0 +1,16 @@
+set,seed_base,scenarios,requested_range_config,requested_mean,requested_min,requested_max,placed_mean,placed_min,placed_max,placed_ge_15,all_requested_placed_pct,stored_rows_checked,obstacle_dependent_check,mismatches
+"Test set, beginner",2000000,100,2-4,2.96,2,4,2.96,2,4,0,100.0,0,0,0
+"Test set, intermediate",2100000,100,4-8,6.11,4,8,6.09,4,8,0,99.0,0,0,0
+"Test set, expert",2200000,100,8-15,11.57,8,15,9.64,8,12,0,28.0,0,0,0
+"Fresh set, expert (round 1)",9000000,500,8-15,11.514,8,15,9.566,7,13,0,29.6,0,0,0
+"E1a, expert (round 2)",5000000,500,8-15,11.528,8,15,9.596,7,13,0,26.4,0,0,0
+"E4, expert (round 2)",6500000,500,8-15,11.498,8,15,9.636,7,13,0,32.0,500,0,0
+"E3, intermediate (round 2)",7500000,1000,4-8,5.973,4,8,5.952,4,8,0,97.9,1000,0,0
+"E3, expert (round 2)",7600000,1000,8-15,11.57,8,15,9.456,6,13,0,26.9,1000,0,0
+"E3-dense (round 2, exploratory)",6000000,500,15-25,20.028,15,25,10.678,8,14,0,0.0,500,0,0
+"Recovery, expert (round 3)",8500000,500,8-15,11.628,8,15,9.416,7,13,0,23.8,500,500,0
+"Latency, expert (round 4)",4200000,100,8-15,11.18,8,15,9.21,7,12,0,25.0,100,100,0
+"Robustness, expert (round 4)",4400000,200,8-15,11.525,8,15,9.445,7,13,0,27.5,200,200,0
+"Robustness, intermediate (round 4)",4410000,200,4-8,6.025,4,8,6.02,4,8,0,99.5,200,200,0
+"Robustness, dense (round 4)",4420000,200,15-25,20.06,15,25,10.65,8,13,0,0.0,200,200,0
+"Robustness, random heading (round 4)",4430000,200,8-15,11.59,8,15,9.505,7,13,0,25.0,200,200,0
