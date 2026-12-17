@@ -1,0 +1,11 @@
+{
+  "timesteps": 1001472,
+  "episodes": 4999,
+  "wall_time_s": 5010.987869977951,
+  "best_validation": [
+    0.8166666666666667,
+    -0.016666666666666666,
+    9.037192938481033
+  ],
+  "final_checkpoint": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\runs\\seed_1\\checkpoints\\final.pt"
+}

@@ -1,10 +1,10 @@
 # Failure, ablation and baseline analysis
 
-17 December 2026. Everything here uses stored results; no new policy was trained. All of it is exploratory and descriptive unless a test is named.
+17 December 2026, completed the same day with the corrected PPO-Lagrangian agents. Everything here uses stored results; no new policy was trained. All of it is exploratory and descriptive unless a test is named.
 
 Names: U = PPO trained without the filter, F = PPO trained with it, L = PPO-Lagrangian. "Recovery" = layer C of the paper. SafeNav-RL = policy + filter + recovery.
 
-**Open part:** the L rows below belong to version 1, which has an implementation error and is superseded. The same analysis must be repeated with the corrected agents (`../ppo_lagrangian_v2/`). No statement about PPO-Lagrangian as a method can be based on them.
+**PPO-Lagrangian:** the L rows come from the corrected agents (`../ppo_lagrangian_v2/`). The same analysis of the superseded version 1 is kept in `failures/`; its numbers are not used here.
 
 ## 1. Ablation
 
@@ -46,21 +46,21 @@ A meaningful version needs a planner that checks collisions itself. That is a ne
 
 | | L off | L on | U off | U on | F off | F on |
 |---|---|---|---|---|---|---|
-| Self-stops | 181 | 182 | 22 | 34 | 120 | 122 |
-| Share of episodes (%) | 36.2 | 36.4 | 4.4 | 6.8 | 24.0 | 24.4 |
-| Obstacle on the line to the goal (%) | 95.6 | 94.5 | 100 | 100 | 95.0 | 95.9 |
-| Median distance to the nearest margin (m) | 0.73 | 0.73 | 0.38 | 0.43 | 0.36 | 0.42 |
-| Stopped within the first 10 steps (%) | 20 | 20 | 9 | 3 | 4 | 5 |
+| Self-stops | 184 | 191 | 22 | 34 | 120 | 122 |
+| Share of episodes (%) | 36.8 | 38.2 | 4.4 | 6.8 | 24.0 | 24.4 |
+| Obstacle on the line to the goal (%) | 91.3 | 92.7 | 100 | 100 | 95.0 | 95.9 |
+| Median distance to the nearest margin (m) | 0.82 | 0.81 | 0.38 | 0.43 | 0.36 | 0.42 |
+| Stopped within the first 10 steps (%) | 22 | 22 | 9 | 3 | 4 | 5 |
 
-**The 36 % self-stops of L (version 1)**
+**The self-stops of PPO-Lagrangian (corrected agents)**
 
-- The robot stops by its own command; the filter plays no role (36.2 % without it, 36.4 % with it).
-- It stops early and far from obstacles. Median distance to the nearest margin is 0.73 m, about twice that of U and F.
-- It faces the goal (median heading error 17 degrees), with an obstacle in between.
-- Deadlock without the filter is 60.3 % when the straight line to the goal is blocked at the start, and 3.8 % when it is free (difference 56.5 points, interval 38.2 to 74.0). For U the rates are 7.6 % and 0 %.
-- Long goals show a similar pattern (65.2 % against 8.0 %). Long goals are also blocked more often, so the two factors cannot be separated here.
+- The robot stops by its own command; the filter plays no role (36.8 % without it, 38.2 % with it).
+- It stops early and far from obstacles. Median distance to the nearest margin is 0.82 m, about twice that of U and F.
+- It roughly faces the goal (median heading error 26 degrees), usually with an obstacle in between.
+- Deadlock without the filter is 61.4 % when the straight line to the goal is blocked at the start, and 4.8 % when it is free (difference 56.6 points, interval 39.0 to 73.7). For U the rates are 7.6 % and 0 %.
+- Long goals show a similar pattern (63.6 % against 11.6 %). Long goals are also blocked more often, so the two factors cannot be separated here.
 
-So this agent mostly fails to go around obstacles. This describes version 1 only. It does not show *why* training led there.
+So this agent mostly fails to go around obstacles. Version 1 showed the same pattern, so the scaling error did not create it. The data do not show *why* training led there. Two facts limit the reading: the selected checkpoints are early (51k steps in four seeds, 152k in one), and the agents were not tuned.
 
 **Shift conditions, U agents**
 

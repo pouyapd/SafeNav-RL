@@ -60,7 +60,9 @@ It does **not** propose a new safety filter or a new training algorithm. The cor
 | **Completed, pre-registered** (2026-11-14) | **Round 3**: deadlock recovery by multi-step planning with the filter unchanged (5 methods × 10 agents × 500 unused scenarios); mechanism analysis (exploratory); independent audit of round 2 | [`research/experiments/round3/`](research/experiments/round3/PROTOCOL.md) |
 | **Completed, pre-registered** (2026-11-17) | **Round 4**: audit of round 3; an equivalent, faster planner and a latency test; robustness of the recovery layer (6 conditions × 10 agents × 200 unused scenarios); baselines without the learned policy; timeout analysis (exploratory) | [`research/experiments/round4/`](research/experiments/round4/PROTOCOL.md) |
 | **Prepared, not submitted** (2026-11-17) | Manuscript revised for submission (title, 250-word abstract, method section, contributions, discussion); supplementary material; submission package; internal Q1 readiness review. Decision: nearly ready; only author-side items remain | [`paper_draft/q1_readiness_review.md`](paper_draft/q1_readiness_review.md) |
-| **Not done** | PPO-Lagrangian; MPC with a DT-CBF; E1b (penalty at 1M steps); recovery with a real perception or mapping stack; any physical robot or 3D simulator | [`paper_draft/minimum_experiments.md`](paper_draft/minimum_experiments.md) |
+| **Completed, pre-specified** (2026-12-17) | **Round 5**: two static layout shifts outside the training distribution, 300 scenarios each, 45,900 episodes. The protocol was committed locally and was not public before the results | [`experiments/distribution_shift/`](experiments/distribution_shift/PROTOCOL.md) |
+| **Completed, not blind** (2026-12-17) | **PPO-Lagrangian baseline**: zero cost budget, 5 seeds × 1M steps. The first version had a scaling error and is superseded; the corrected version was planned after its results were known | [`experiments/ppo_lagrangian_v2/`](experiments/ppo_lagrangian_v2/RESULTS_REPORT.md) |
+| **Not done** | MPC with a DT-CBF; E1b (penalty at 1M steps); recovery with a real perception or mapping stack; any physical robot or 3D simulator | [`paper_draft/minimum_experiments.md`](paper_draft/minimum_experiments.md) |
 
 ## Key results
 
@@ -242,7 +244,7 @@ The protocols, analysis scripts and decision rules were committed and pushed **b
 | DWA-style planner (frozen after tuning on 100 validation scenarios) | completed, descriptive | expert test success 96 % without the filter, 48 % with it (all timeouts filter-blocked) | – |
 | Filter-aware DWA margin (0.35 / 0.45 m) | completed, **exploratory** (post hoc) | no filter-blocked stalls at all; expert test success 63 % / 55 % | – |
 | E3-dense (8–14 obstacles placed, mean 10.7; 15–25 requested) | completed, exploratory | same ranking, lower success | – |
-| PPO-Lagrangian, MPC with DT-CBF, E1b | **not executed** | – | reasons in the [round-2 protocol](research/experiments/round2/README.md) |
+| PPO-Lagrangian, MPC with DT-CBF, E1b | **not executed in round 2** (PPO-Lagrangian: see December 2026 below) | – | reasons in the [round-2 protocol](research/experiments/round2/README.md) |
 
 <sub>Brackets: 95 % paired hierarchical bootstrap intervals (scenarios paired, seeds resampled), so they include seed-level uncertainty. Per-seed rates, seed-level t-intervals, Welch tests and Hedges' g are reported next to them in the experiment READMEs.</sub>
 
@@ -302,6 +304,22 @@ The [protocol](research/experiments/round4/PROTOCOL.md) (acceptance criteria, 24
   - The 700 round-3 cases are mostly slow progress: 0.22 m/s on average, and the filter limits speed in 66 % of steps.
   - On 200 of them, 800 steps rescue 75 %, and planning from the start 82 %.
 
+### Round 5: layouts outside the training distribution, and a PPO-Lagrangian baseline (2026-12-17)
+
+Success / deadlock in % (400-step limit), 300 scenarios per layout, agents trained without the filter. The training generator cannot produce either shift.
+
+| Method | Reference | Moderate shift (gaps of 0.8 m) | Severe shift (wall with a doorway) |
+|---|---|---|---|
+| policy, no filter | 93.8 / 5.3 (0.9 % collisions) | 84.0 / 10.3 (5.6 % collisions) | 70.6 / 22.5 (6.6 % collisions) |
+| policy + filter | 43.5 / 56.2 | 22.4 / 77.4 | 34.8 / 64.1 |
+| policy + filter + recovery | 86.5 / 0.2 | 63.0 / 0.7 | 73.8 / 0.5 |
+| planner only, exact map | 97.3 / 1.0 | 87.0 / 1.7 | 94.3 / 2.0 |
+
+- **The gain of recovery over the filter alone held:** +40.6 [35.2, 46.2] and +39.0 [33.3, 45.0] points (both Holm p < 0.001).
+- **Success itself fell**, by 23.5 and 12.7 points, mostly because episodes ran out of time.
+- **The planner without the learned policy was again better** in all three layouts.
+- **PPO-Lagrangian** (zero budget, not tuned; original test set, no filter): fewer margin violations than PPO (15.2 % against 30.8 % of episodes) but much lower success (55.4 % against 94.6 %), mostly because of self-stops. It did not replace the filter.
+
 ## Manuscript and literature review
 
 | Document | Content |
@@ -317,7 +335,7 @@ The [protocol](research/experiments/round4/PROTOCOL.md) (acceptance criteria, 24
 No **[EVIDENCE REQUIRED]** markers remain.
 - On 2026-11-08, six of the eight were removed after their experiments.
 - On 2026-11-17:
-  - the missing PPO-Lagrangian and MPC baselines became a stated limitation;
+  - the missing PPO-Lagrangian and MPC baselines became a stated limitation (PPO-Lagrangian was added in December 2026);
   - the archive DOI became an author item.
 - Blue **Author to confirm** markers flag what only the author can supply: affiliation, declarations and the archive DOI.
 - All 52 DOIs in the bibliography were checked against Crossref ([`verify_bibliography.py`](research/scripts/verify_bibliography.py)).
@@ -329,7 +347,7 @@ No **[EVIDENCE REQUIRED]** markers remain.
 | 166 tests pass; GitHub Actions runs them on Python 3.10 and 3.12 | any physical robot, Gazebo or sim-to-real transfer |
 | the committed checkpoints reproduce the published per-episode benchmark results byte for byte | the ROS 2 node in `ros2_integration/` (an untested scaffold; only its scan helpers are tested) |
 | the filter's one-step bound under an adversarial policy, and the gap between samples | safety between samples for continuous-time dynamics, moving obstacles or sensing errors |
-| the stall taxonomy is insensitive to its thresholds and replicates on 500 unused scenarios (pre-registered) | PPO-Lagrangian and MPC baselines; E1b (1M steps); more than 5 seeds; the new arms (E1a, E4) were trained for 300k steps only |
+| the stall taxonomy is insensitive to its thresholds and replicates on 500 unused scenarios (pre-registered) | an MPC baseline; a tuned constrained-RL baseline; E1b (1M steps); more than 5 seeds; the new arms (E1a, E4) were trained for 300k steps only |
 | the training pipeline end to end at a tiny scale (test); deterministic training and exact resumption | the 1M-step training runs were not repeated on another machine |
 
 - **Simulation only:** 2D, static circular obstacles, exact kinematics, perfect obstacle knowledge for the filter.

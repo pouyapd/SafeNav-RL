@@ -1,0 +1,36 @@
+1000 of 1000 episodes identical to eval_S1
+                       n  stop_step  goal_left_m  progress_m  barrier_m  line_blocked  heading_error  raw_speed  stopped_in_first_10_steps
+agent configuration                                                                                                                       
+F     off            120       49.0        4.865       0.921      0.356         0.950         35.094     -0.204                      0.042
+      on             122       62.0        4.893       0.983      0.421         0.959         31.981     -0.172                      0.049
+L     off            184       59.0        5.378       0.347      0.821         0.913         25.818     -0.081                      0.223
+      on             191       60.0        5.365       0.383      0.813         0.927         26.333     -0.081                      0.215
+U     off             22       30.0        4.678       1.029      0.377         1.000         14.134     -0.239                      0.091
+      on              34       42.0        4.909       1.215      0.425         1.000         15.744     -0.271                      0.029
+category             inside the margin  obstacle in the way, near  obstacle in the way, far  free line to the goal
+agent configuration                                                                                               
+F     off                         10.8                       52.5                      31.7                    5.0
+      on                           0.0                       55.7                      40.2                    4.1
+L     off                          1.1                       23.4                      66.8                    8.7
+      on                           0.0                       28.3                      64.4                    7.3
+U     off                          0.0                       68.2                      31.8                    0.0
+      on                           0.0                       58.8                      41.2                    0.0
+   agent configuration              factor  deadlock_with  deadlock_without  difference    lo    hi  scenarios_with
+0      L           off  start_line_blocked           61.4               4.8        56.6  39.0  73.7              58
+1      L           off           long_goal           63.6              11.6        52.0  34.5  68.0              50
+2      L           off      many_obstacles           42.9              31.1        11.8  -4.7  28.4              55
+3      L            on  start_line_blocked           84.1               8.6        75.6  65.0  85.2              58
+4      L            on           long_goal           83.6              21.2        62.4  47.5  75.7              50
+5      L            on      many_obstacles           60.4              42.7        17.7  -0.6  36.0              55
+6      U           off  start_line_blocked            7.6               0.0         7.6   3.2  13.0              58
+7      U           off           long_goal            8.0               0.8         7.2   2.2  13.4              50
+8      U           off      many_obstacles            5.5               3.1         2.3  -3.3   9.1              55
+9      U            on  start_line_blocked           60.3               0.0        60.3  48.1  72.2              58
+10     U            on           long_goal           59.6              10.4        49.2  33.5  63.6              50
+11     U            on      many_obstacles           44.0              24.0        20.0   3.1  37.3              55
+12     F           off  start_line_blocked           39.0               3.3        35.6  24.6  46.0              58
+13     F           off           long_goal           41.6               6.4        35.2  22.7  47.0              50
+14     F           off      many_obstacles           28.7              18.2        10.5  -2.3  23.5              55
+15     F            on  start_line_blocked           63.4               2.4        61.1  49.4  72.3              58
+16     F            on           long_goal           64.0              11.6        52.4  38.4  65.6              50
+17     F            on      many_obstacles           48.4              24.9        23.5   8.0  39.4              55

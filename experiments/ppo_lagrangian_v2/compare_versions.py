@@ -85,7 +85,7 @@ def main():
     # 5. training curves
     fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.5))
     for ver, col in (("version 1", "#9a9994"), ("version 2", "#2a78d6")):
-        for ax, get, lab in ((axes[0], lambda v, l: (v.timestep, 100 * v.success_rate), "validation success (%)"), (axes[1], lambda v, l: (l.timestep, l.ep_cost_mean.rolling(20, min_periods=1).mean()), "cost per episode (violating steps)"),
+        for ax, get, lab in ((axes[0], lambda v, l: (v.timestep, 100 * v.success_rate), "validation success (%)"), (axes[1], lambda v, l: (l.timestep, l.ep_cost_mean.rolling(20, min_periods=1).mean()), "violating steps per episode"),
                              (axes[2], lambda v, l: (l.timestep, l.lagrange_multiplier), "multiplier λ")):
             xy = [get(*curves[(ver, s)]) for s in range(5)]
             for x, y in xy:
@@ -95,7 +95,8 @@ def main():
             ax.set_xlabel("training steps (thousands)", fontsize=8)
             ax.tick_params(labelsize=7.5)
             ax.spines[["top", "right"]].set_visible(False)
-            ax.set_ylim(bottom=0)
+    for ax in axes:
+        ax.set_ylim(bottom=0)          # after both versions are drawn, so that no curve is cut off
     hd, lb = axes[0].get_legend_handles_labels()
     fig.legend(hd, lb, loc="lower center", ncol=2, frameon=False, fontsize=8, bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.08, 1, 1))

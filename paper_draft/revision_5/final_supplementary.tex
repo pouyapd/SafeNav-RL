@@ -344,6 +344,104 @@ Round 5, severe shift (wall discs included) & 300 & wall + 3--6 & 19--30 (23.4) 
 \end{table}
 
 %=====================================================================
+\section{The PPO-Lagrangian baseline and its correction}\label{sec:s12}
+%=====================================================================
+This section completes Section~7.13 of the main text. Files: \path{experiments/ppo_lagrangian_v2/} (corrected) and \path{experiments/ppo_lagrangian/} (first version, superseded, kept unchanged).
+
+\paragraph{The error.} The multiplier $\lambda$ is the price of one unit of cost. The reference implementations (OpenAI safety-starter-agents~\cite{ray2019benchmarking}; OmniSafe~\cite{ji2024omnisafe}, commit 93d4975) therefore only subtract the mean of the cost advantages. Our first version also divided them by their standard deviation, so that the unit of cost changed in every rollout. An audit found this after the first results were known. The results of the first version are superseded and support no conclusion about PPO-Lagrangian.
+
+\paragraph{The correction.} One statement was changed. Cost, budget, hyperparameters, seeds, training length, checkpoint rule, test scenarios and the five primary tests stayed the same. The change and the rule to report both versions were committed before the new training. On the same rollout, the corrected advantages agree with the original buffer code of both projects to $5\cdot10^{-6}$, and 489 multiplier updates agree exactly with OmniSafe's. Other settings still differ from OmniSafe on purpose, because they are those of our PPO agents: network, entropy bonus, learning-rate schedule, gradient clipping and no early stopping.
+
+\paragraph{Effect of the correction.} All five primary tests have the same outcome in both versions (Table~\ref{tab:lagprimary}). Without the filter, success on the test set changed by $-4.4$ points [$-15.8$, 7.2] and on the fresh set by $-1.5$ points [$-12.9$, 10.4] (corrected minus superseded; descriptive, unadjusted). The intervals are wide, so an effect of several points in either direction is possible, but the new results give no evidence that the error caused the low success.
+
+\begin{table}[H]
+\centering\small
+\caption{The five primary tests of the PPO-Lagrangian baseline (test set, expert stage): rates in \%, differences in percentage points with 95\,\% paired hierarchical bootstrap intervals, Holm-adjusted $p$. Last column: the same difference in the superseded version. Sources: \texttt{results/analysis/primary.json} of both versions.}
+\label{tab:lagprimary}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Outcome & Compared with & PPO-Lagrangian & Reference & Difference [95\,\% CI] & Holm $p$ & Superseded version \\
+\midrule
+collision, no filter & PPO w/o filter in training & 5.6 & 1.0 & $+$4.6 [$-0.2$, 11.2] & 0.083 & $+$2.0 [$-0.8$, 5.4] \\
+margin violation, no filter & PPO w/o filter in training & 15.2 & 30.8 & $-15.6$ [$-26.4$, $-4.8$] & 0.008 & $-16.0$ [$-27.0$, $-5.6$] \\
+success, no filter & PPO w/o filter in training & 55.4 & 94.6 & $-39.2$ [$-49.2$, $-29.6$] & $<$0.001 & $-34.8$ [$-46.6$, $-23.6$] \\
+deadlock, with filter & PPO w/o filter in training & 52.4 & 35.0 & $+$17.4 [10.8, 24.6] & $<$0.001 & $+$14.6 [6.8, 22.4] \\
+deadlock, with filter & PPO with filter in training & 52.4 & 37.8 & $+$14.6 [7.6, 22.2] & $<$0.001 & $+$11.8 [4.4, 19.6] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Outcomes of both versions next to the PPO agents: expert stage, rates in \% (test set: 500 episodes per row; fresh set: 2{,}500). ``w/o'' and ``with'': trained without or with the filter. Sources: \texttt{results/analysis/rates.csv} of both versions.}
+\label{tab:lagout}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Set, test time & Agent & Success & Collision & Margin violation & Filter-blocked & Self-stop & Moving timeout \\
+\midrule
+Test set, no filter & PPO-Lagrangian & 55.4 & 5.6 & 15.2 & 0.0 & 36.8 & 1.4 \\
+Test set, no filter & \quad superseded version & 59.8 & 3.0 & 14.8 & 0.0 & 36.2 & 0.6 \\
+Test set, no filter & PPO w/o & 94.6 & 1.0 & 30.8 & 0.0 & 4.4 & 0.0 \\
+Test set, no filter & PPO with & 69.0 & 5.4 & 32.6 & 0.0 & 24.0 & 1.6 \\
+\addlinespace
+Test set, filter & PPO-Lagrangian & 46.2 & 0.0 & 0.0 & 13.4 & 38.2 & 1.4 \\
+Test set, filter & \quad superseded version & 48.8 & 0.0 & 0.0 & 12.8 & 36.4 & 1.6 \\
+Test set, filter & PPO w/o & 65.0 & 0.0 & 0.0 & 28.2 & 6.8 & 0.0 \\
+Test set, filter & PPO with & 61.0 & 0.0 & 0.0 & 13.4 & 24.4 & 1.2 \\
+\addlinespace
+Test set, filter + C & PPO-Lagrangian & 88.8 & 0.0 & 0.0 & 0.0 & 0.0 & 11.2 \\
+Test set, filter + C & \quad superseded version & 89.4 & 0.0 & 0.0 & 0.0 & 0.0 & 10.4 \\
+Test set, filter + C & PPO w/o & 93.4 & 0.0 & 0.0 & 0.0 & 0.0 & 6.6 \\
+Test set, filter + C & PPO with & 91.6 & 0.0 & 0.0 & 0.2 & 0.0 & 8.2 \\
+\addlinespace
+Fresh set, no filter & PPO-Lagrangian & 58.9 & 7.3 & 19.8 & 0.0 & 30.3 & 2.6 \\
+Fresh set, no filter & \quad superseded version & 60.4 & 4.6 & 16.5 & 0.0 & 33.8 & 1.0 \\
+Fresh set, no filter & PPO w/o & 95.8 & 0.6 & 28.5 & 0.0 & 3.5 & 0.0 \\
+Fresh set, no filter & PPO with & 71.6 & 5.5 & 30.0 & 0.0 & 21.6 & 1.2 \\
+\addlinespace
+Fresh set, filter & PPO-Lagrangian & 48.8 & 0.0 & 0.0 & 17.4 & 30.7 & 2.3 \\
+Fresh set, filter & \quad superseded version & 50.4 & 0.0 & 0.0 & 13.7 & 34.2 & 1.4 \\
+Fresh set, filter & PPO w/o & 68.3 & 0.0 & 0.0 & 28.4 & 3.2 & 0.1 \\
+Fresh set, filter & PPO with & 63.9 & 0.0 & 0.0 & 11.9 & 23.1 & 1.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Training of both versions. Validation success in \% of 60 episodes; $\lambda$: multiplier; cost: mean number of steps outside $\mathcal S$ per training episode in the last quarter of training. Source: \texttt{results/comparison\_v1\_v2/training.csv}.}
+\label{tab:lagtrain}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & Selected & \multicolumn{2}{c}{Validation success} & \multicolumn{2}{c}{$\lambda$} & \\
+Version & Seed & step & selected & last & selected & last & Cost \\
+\midrule
+corrected & 0 & 51{,}200 & 85 & 48 & 0.59 & 8.10 & 1.09 \\
+corrected & 1 & 51{,}200 & 75 & 65 & 0.50 & 6.88 & 0.80 \\
+corrected & 2 & 51{,}200 & 90 & 33 & 0.61 & 6.97 & 0.67 \\
+corrected & 3 & 151{,}552 & 75 & 58 & 2.12 & 8.32 & 0.98 \\
+corrected & 4 & 51{,}200 & 75 & 47 & 0.67 & 7.80 & 0.92 \\
+superseded & 0 & 100{,}352 & 88 & 8 & 1.38 & 5.91 & 0.30 \\
+superseded & 1 & 100{,}352 & 82 & 52 & 1.26 & 5.75 & 0.49 \\
+superseded & 2 & 151{,}552 & 73 & 52 & 2.31 & 6.19 & 0.49 \\
+superseded & 3 & 100{,}352 & 88 & 17 & 1.12 & 6.59 & 0.60 \\
+superseded & 4 & 51{,}200 & 80 & 37 & 0.66 & 5.72 & 0.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{training_curves_v1_v2.pdf}
+\caption{Training of the superseded (version 1) and the corrected (version 2) PPO-Lagrangian agents, five seeds each. Source: the training logs of both versions.}
+\label{fig:lagtrain}
+\end{figure}
+
+\paragraph{Exploration noise.} With the corrected advantages, the standard deviation of the policy grew to its upper limit in seeds 1, 2 and 3, after 784k, 791k and 924k steps. The selected checkpoints are earlier. We did not test whether a smaller entropy bonus would change the result.
+
+%=====================================================================
 \section{Layout shifts (round 5): tests, seeds and failures}\label{sec:s13}
 %=====================================================================
 This section completes Section~7.14 of the main text. Protocol and manifest: \path{experiments/distribution_shift/}. The scenarios, methods, tests and code were fixed before the run. One amendment followed, written before any outcome was seen: the PPO-Lagrangian cells were repeated with the corrected agents of Section~S12. The primary family contains no PPO-Lagrangian agent and is the same in both analyses.

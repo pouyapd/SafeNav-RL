@@ -1,0 +1,11 @@
+{
+  "cost": "c_t = 1[min_k h_k(p_{t+1}) < 0] (margin set S of the CBF filter; filter not applied)",
+  "cost_limit_per_episode": 0.0,
+  "lagrangian_multiplier_init": 0.001,
+  "lambda_lr": 0.035,
+  "lambda_optimizer": "Adam",
+  "cost_gamma": 0.99,
+  "cost_gae_lambda": 0.95,
+  "advantage": "(A_r - lam*A_c)/(1+lam); A_r normalised, A_c centred (not rescaled)",
+  "safety_filter_in_training": false
+}

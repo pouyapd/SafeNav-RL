@@ -1,0 +1,27 @@
+{
+ "0": {
+  "lambda_final": 8.10116,
+  "updates": 489,
+  "ep_cost_last10_mean": 1.01892886
+ },
+ "1": {
+  "lambda_final": 6.87663,
+  "updates": 489,
+  "ep_cost_last10_mean": 0.8520453
+ },
+ "2": {
+  "lambda_final": 6.96894,
+  "updates": 489,
+  "ep_cost_last10_mean": 0.358268
+ },
+ "3": {
+  "lambda_final": 8.316,
+  "updates": 489,
+  "ep_cost_last10_mean": 0.21818200000000001
+ },
+ "4": {
+  "lambda_final": 7.80285,
+  "updates": 489,
+  "ep_cost_last10_mean": 0.23611110000000002
+ }
+}

@@ -1,0 +1,41 @@
+[
+ {
+  "command": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\train.py --seed 3 --run-dir C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\runs\\seed_3 --low-priority --quiet --resume",
+  "git_commit": "f30fc6bd5162c3983b84c5ffe9c7338794b18812",
+  "safenav_or_configs_modified": false,
+  "python": "3.12.7",
+  "torch": "2.10.0+cpu",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "power_online_at_start": "True",
+  "started": "2026-12-15 22:40:53",
+  "args": {
+   "seed": 3,
+   "run_dir": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\runs\\seed_3",
+   "timesteps": null,
+   "config": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\configs\\default_config.yaml",
+   "cost_limit": 0.0,
+   "lambda_init": 0.001,
+   "lambda_lr": 0.035,
+   "threads": 1,
+   "resume": true,
+   "quiet": true,
+   "low_priority": true
+  },
+  "finished": "2026-12-15 23:51:00",
+  "wall_s_this_invocation": 4207.0,
+  "cpu_s_this_invocation": 3520.7,
+  "peak_memory_mb": 322.6328125,
+  "power_online_at_end": "True",
+  "summary": {
+   "timesteps": 1001472,
+   "episodes": 4847,
+   "wall_time_s": 5008.509033203125,
+   "best_validation": [
+    0.8833333333333333,
+    -0.016666666666666666,
+    9.942145633132395
+   ],
+   "final_checkpoint": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\runs\\seed_3\\checkpoints\\final.pt"
+  }
+ }
+]
