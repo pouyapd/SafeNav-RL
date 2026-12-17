@@ -1,0 +1,5 @@
+Learned navigation policies deadlock behind a CBF safety filter in two distinct ways
+Removing self-stops in training moved the stalls to the filter boundary
+Multi-step recovery planning cut deadlock below 1% with the filter unchanged
+Its gain held in two layout types outside the training data; success itself fell
+With the exact map, the planner alone beat the policy with recovery (95% vs 85–86%)

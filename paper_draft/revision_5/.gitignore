@@ -1,0 +1,11 @@
+*.aux
+*.log
+*.out
+*.blg
+*.fls
+*.fdb_latexmk
+*.spl
+*.build.txt
+__pycache__/
+tracked_changes/figures/
+tracked_changes/*.bib

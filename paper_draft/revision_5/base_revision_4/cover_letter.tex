@@ -1,0 +1,49 @@
+% cover_letter.tex -- cover letter for Robotics and Autonomous Systems. Compile: latexmk -pdf cover_letter.tex
+% Dated 19 November 2026; update the date if the letter is sent on a later day. Nothing has been submitted.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=2.2cm,vmargin=2.0cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cover letter},pdfauthor={Pouya Bathaei Pourmand}}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\begin{document}
+
+19 November 2026
+
+The Editors-in-Chief\\
+\textit{Robotics and Autonomous Systems}\\
+Elsevier
+
+Dear Editors,
+
+Please consider the enclosed manuscript, ``Deadlocks of Learned Navigation Policies Behind a Control-Barrier-Function Safety Filter: Mechanisms and Planning-Based Recovery'', for publication as a research article in \textit{Robotics and Autonomous Systems}.
+
+Safety filters based on control barrier functions are widely used to keep learned robot controllers collision-free. Our manuscript studies what this costs in task completion: a filtered robot that is never unsafe can still stall in front of obstacles and fail to reach its goal. We analyse this problem for mobile-robot navigation with reinforcement-learning policies in a simple, controlled and reproducible simulation setting.
+
+The main findings are:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item Learned policies deadlock behind the filter by two different mechanisms, depending on how they were trained: policies trained without the filter are held at the boundary by it, whereas policies trained with it mostly stop on their own before the boundary. A geometric oracle confirms that every scenario of the original test set was solvable.
+  \item Three pre-specified training interventions, including a published correction penalty whose primary endpoint was null, removed most self-stops, but the stalls moved to the filter boundary and total deadlock barely changed.
+  \item A recovery layer that leaves the filter unchanged and plans multi-step manoeuvres at stalls reduced deadlock from 53--59\,\% to below 1\,\% in two pre-specified rounds, without collisions.
+  \item We report the limits as clearly as the gains: the recovery result depends on a correct global map, about 14\,\% of episodes still time out, and the same planner without the learned policy, given the exact map, performs better.
+\end{enumerate}
+
+We believe the work fits the journal's focus on robot control and learning for autonomous systems. The contribution lies in the diagnosis and the evidence; we do not claim a new filter or a new planner. All results come from simulation, and the manuscript claims neither real-world safety nor real-time guarantees.
+
+Protocols and analysis code were committed to the project's Git repository before each confirmatory run (not registered with an external registry), and the public repository holds them together with per-episode results, trained agents and audit reports: \url{https://github.com/pouyapd/SafeNav-RL}. Five checkpoints of one secondary analysis are not public (their SHA-256 hashes are recorded). An earlier draft of this manuscript is in the repository as a preprint, as Elsevier's sharing policy allows; it has no DOI.
+
+The manuscript is original, has not been published except as that preprint, and is not under consideration elsewhere. There are no competing interests, and the research received no external funding. The use of an AI tool (Claude, Anthropic) is declared in the manuscript.
+
+Thank you for considering this submission.
+
+Yours sincerely,
+
+Pouya Bathaei Pourmand (corresponding author)\\
+Independent Researcher\\
+E-mail: \href{mailto:pouyapd68@gmail.com}{pouyapd68@gmail.com} \quad ORCID: \url{https://orcid.org/0009-0000-6875-6275}
+
+\end{document}
