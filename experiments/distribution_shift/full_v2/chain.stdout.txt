@@ -1,0 +1,446 @@
+     version  seed  selected_step  expert_stage_from  val_success_selected  val_success_last  lambda_selected  lambda_last  ep_cost_last_quarter  zero_cost_rollouts_last_quarter  entropy_last  training_episodes  training_collisions
+0  version 1     0         100352              59392                0.8833            0.0833           1.3753       5.9137                0.3004                           0.8049        3.3654               5034                  414
+1  version 1     1         100352              57344                0.8167            0.5167           1.2626       5.7486                0.4851                           0.6179        3.3538               4999                  349
+2  version 1     2         151552              61440                0.7333            0.5167           2.3127       6.1870                0.4928                           0.6260        3.1069               4610                  314
+3  version 1     3         100352              86016                0.8833            0.1667           1.1236       6.5856                0.5986                           0.6667        3.4335               4847                  319
+4  version 1     4          51200              59392                0.8000            0.3667           0.6590       5.7237                0.2403                           0.7967        3.1958               4667                  290
+5  version 2     0          51200              61440                0.8500            0.4833           0.5871       8.1012                1.0883                           0.2683        4.6708               5023                  347
+6  version 2     1          51200              61440                0.7500            0.6500           0.4986       6.8766                0.8039                           0.3415        4.8379               4991                  363
+7  version 2     2          51200              57344                0.9000            0.3333           0.6077       6.9689                0.6698                           0.4390        4.8379               5001                  468
+8  version 2     3         151552              75776                0.7500            0.5833           2.1239       8.3160                0.9754                           0.2927        4.8379               5267                  464
+9  version 2     4          51200              65536                0.7500            0.4667           0.6688       7.8028                0.9223                           0.3252        4.7404               5357                  477 
+          set configuration            metric  version_1  version_2  difference      lo      hi  p_unadjusted
+0         S1           off           success     59.800     55.400      -4.400 -15.800   7.200         0.475
+1         S1           off         collision      3.000      5.600       2.600  -3.000   9.400         0.437
+2         S1           off  episode_has_cost     14.800     15.200       0.400 -10.800  11.800         0.950
+3         S1           off        cost_steps      5.506      3.412      -2.094 -12.395   3.816         0.739
+4         S1           off          deadlock     36.600     37.600       1.000 -13.800  15.200         0.916
+5         S1           off    filter_blocked      0.000      0.000       0.000   0.000   0.000         1.000
+6         S1           off         self_stop     36.200     36.800       0.600 -14.400  15.200         0.960
+7         S1           off    moving_timeout      0.600      1.400       0.800  -1.000   2.800         0.434
+8         S1           off     path_length_m      2.734      2.491      -0.243  -1.025   0.583         0.566
+9         S1            on           success     48.800     46.200      -2.600  -8.600   3.600         0.407
+10        S1            on         collision      0.000      0.000       0.000   0.000   0.000         1.000
+11        S1            on  episode_has_cost      0.000      0.000       0.000   0.000   0.000         1.000
+12        S1            on        cost_steps      0.000      0.000       0.000   0.000   0.000         1.000
+13        S1            on          deadlock     49.600     52.400       2.800  -3.400   9.000         0.372
+14        S1            on    filter_blocked     12.800     13.400       0.600  -9.400  11.000         0.906
+15        S1            on         self_stop     36.400     38.200       1.800 -12.600  15.600         0.832
+16        S1            on    moving_timeout      1.600      1.400      -0.200  -2.400   1.800         0.952
+17        S1            on     path_length_m      2.293      2.085      -0.208  -0.731   0.357         0.472
+18        S1      recovery           success     89.400     88.800      -0.600  -8.600   6.800         0.914
+19        S1      recovery         collision      0.000      0.000       0.000   0.000   0.000         1.000
+20        S1      recovery  episode_has_cost      0.000      0.000       0.000   0.000   0.000         1.000
+21        S1      recovery        cost_steps      0.000      0.000       0.000   0.000   0.000         1.000
+22        S1      recovery          deadlock      0.200      0.000      -0.200  -1.200   0.000         1.000
+23        S1      recovery    filter_blocked      0.000      0.000       0.000   0.000   0.000         1.000
+24        S1      recovery         self_stop      0.000      0.000       0.000   0.000   0.000         1.000
+25        S1      recovery    moving_timeout     10.400     11.200       0.800  -6.600   8.800         0.868
+26        S1      recovery     path_length_m      4.951      4.889      -0.061  -0.244   0.129         0.524
+27        S2           off           success     60.400     58.920      -1.480 -12.880  10.400         0.792
+28        S2           off         collision      4.640      7.280       2.640  -2.560   8.160         0.349
+29        S2           off  episode_has_cost     16.480     19.800       3.320  -9.840  16.321         0.631
+30        S2           off        cost_steps      4.852      5.231       0.379  -7.119   6.635         0.874
+31        S2           off          deadlock     33.960     31.240      -2.720 -18.720  13.000         0.757
+32        S2           off    filter_blocked      0.000      0.000       0.000   0.000   0.000         1.000
+33        S2           off         self_stop     33.800     30.320      -3.480 -19.041  11.840         0.679
+34        S2           off    moving_timeout      1.000      2.560       1.560  -0.360   3.920         0.135
+35        S2           off     path_length_m      2.818      2.810      -0.008  -0.803   0.839         0.958
+36        S2            on           success     50.400     48.840      -1.560  -6.800   4.160         0.569
+37        S2            on         collision      0.000      0.000       0.000   0.000   0.000         1.000
+38        S2            on  episode_has_cost      0.000      0.000       0.000   0.000   0.000         1.000
+39        S2            on        cost_steps      0.000      0.000       0.000   0.000   0.000         1.000
+40        S2            on          deadlock     48.200     48.880       0.680  -5.201   6.040         0.789
+41        S2            on    filter_blocked     13.680     17.360       3.680  -8.560  15.520         0.565
+42        S2            on         self_stop     34.200     30.680      -3.520 -19.280  12.280         0.681
+43        S2            on    moving_timeout      1.400      2.280       0.880  -0.840   2.840         0.351
+44        S2            on     path_length_m      2.407      2.362      -0.046  -0.561   0.529         0.843
+45  S1_final           off           success     25.400     33.400       8.000  -1.800  18.600         0.118
+46  S1_final           off         collision      0.000      0.000       0.000   0.000   0.000         1.000
+47  S1_final           off  episode_has_cost      0.200      0.200       0.000  -0.800   0.800         1.000
+48  S1_final           off        cost_steps      0.022      0.018      -0.004  -0.088   0.072         1.000
+49  S1_final           off          deadlock     74.600     66.600      -8.000 -18.600   1.800         0.118
+50  S1_final           off    filter_blocked      0.000      0.000       0.000   0.000   0.000         1.000
+51  S1_final           off         self_stop     74.600     66.600      -8.000 -18.600   1.800         0.118
+52  S1_final           off    moving_timeout      0.000      0.000       0.000   0.000   0.000         1.000
+53  S1_final           off     path_length_m      0.742      1.002       0.260   0.066   0.473         0.008
+54  S1_final            on           success     24.600     33.600       9.000  -0.800  19.400         0.073
+55  S1_final            on         collision      0.000      0.000       0.000   0.000   0.000         1.000
+56  S1_final            on  episode_has_cost      0.000      0.000       0.000   0.000   0.000         1.000
+57  S1_final            on        cost_steps      0.000      0.000       0.000   0.000   0.000         1.000
+58  S1_final            on          deadlock     75.400     66.400      -9.000 -19.400   0.800         0.073
+59  S1_final            on    filter_blocked      0.000      0.000       0.000   0.000   0.000         1.000
+60  S1_final            on         self_stop     75.400     66.400      -9.000 -19.400   0.800         0.073
+61  S1_final            on    moving_timeout      0.000      0.000       0.000   0.000   0.000         1.000
+62  S1_final            on     path_length_m      0.712      0.977       0.265   0.078   0.476         0.004 
+   test            metric configuration contrast  difference_v1  lo_v1  hi_v1  p_holm_v1  resolved_v1  difference_v2  lo_v2  hi_v2  p_holm_v2  resolved_v2
+0   P1         collision           off    L - U            2.0   -0.8    5.4      0.190        False            4.6   -0.2   11.2      0.083        False
+1   P2  episode_has_cost           off    L - U          -16.0  -27.0   -5.6      0.005         True          -15.6  -26.4   -4.8      0.008         True
+2   P3           success           off    L - U          -34.8  -46.6  -23.6      0.000         True          -39.2  -49.2  -29.6      0.000         True
+3   P4          deadlock            on    L - U           14.6    6.8   22.4      0.000         True           17.4   10.8   24.6      0.000         True
+4   P5          deadlock            on    L - F           11.8    4.4   19.6      0.005         True           14.6    7.6   22.2      0.000         True
+2026-12-17 22:33:57 compare_versions code 0 20 s
+{
+ "command": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\distribution_shift\\run_shift_v2.py --jobs 6",
+ "git_commit": "843612ae4f6522c0b06e096bdc5ab23b1d970ef1",
+ "modified_code": "",
+ "checkpoint_sha256": {
+  "experiments/ppo_lagrangian_v2/runs/seed_0/checkpoints/best.pt": "399b823dfc2cf4e0462172160d6009c0ba76ccc58ea1f65ee42eef91dc9f8b55",
+  "experiments/ppo_lagrangian_v2/runs/seed_0/checkpoints/final.pt": "0c050c66c3a22b34dc1c46c88154f6fee9ba7b7b2fd372d792a57b4117a23be6",
+  "experiments/ppo_lagrangian_v2/runs/seed_1/checkpoints/best.pt": "3dce11c725be09dff55f923a934af1d857555b5e56a9a82ec8f3c96a62652e7f",
+  "experiments/ppo_lagrangian_v2/runs/seed_1/checkpoints/final.pt": "28d201198c01b14cb36113d9943126d2b17c9a68e02ed5e1a07b0bc737b44909",
+  "experiments/ppo_lagrangian_v2/runs/seed_2/checkpoints/best.pt": "35395947d86e34fb1ce140e800f6cd5cc0b6b3b66026e15362036176c1581674",
+  "experiments/ppo_lagrangian_v2/runs/seed_2/checkpoints/final.pt": "f53426827b8e361dffa383b6b66f28c0bfc031f8441d67a3d3b46dce2070fd3a",
+  "experiments/ppo_lagrangian_v2/runs/seed_3/checkpoints/best.pt": "72fefaa5bac20484318254d0e988f0b2b9dd30008369bd699c3d9d8f74944d2f",
+  "experiments/ppo_lagrangian_v2/runs/seed_3/checkpoints/final.pt": "64bbed8ae05eccea69c334895d675a6642f2b6c06a90fd23f705307a3cb0d9c6",
+  "experiments/ppo_lagrangian_v2/runs/seed_4/checkpoints/best.pt": "320459804cd0f59fc5b47bbe2ebc23aa71bcc68a72c04a381c1ac0d1a83e4bb1",
+  "experiments/ppo_lagrangian_v2/runs/seed_4/checkpoints/final.pt": "9ed6148a7cf5ae6cdaeff76b7b67a5182b07e2c9be3571e05046a0cf1a1971f1"
+ },
+ "jobs": 6,
+ "parts": 60,
+ "wall_s": 2461.55,
+ "cpu_s": 13747.31,
+ "peak_mb_per_worker": {
+  "11096": 266.1,
+  "12932": 266.3,
+  "20424": 265.8,
+  "17988": 265.5,
+  "22480": 264.7,
+  "24944": 266.5
+ },
+ "system_cpu_percent_mean": 58.3,
+ "on_mains_power": true,
+ "free_ram_gb_end": 3.92,
+ "finished": "2026-12-17 23:14:59"
+}
+153 parts (93 unchanged from full, 60 new)
+2026-12-17 23:15:04 shift_L_cells code 0 2467 s
+{"episodes": 45900, "expected": 45900, "complete": true, "duplicates": 0, "filter_collisions": 0, "filter_margin_violations": 0, "filter_min_clearance_m": 0.3000000009271196, "pass": true}
+PRIMARY
+  H1_B: success, SafeNav-RL - PPO+filter, B                                +40.6 [+35.2, +46.2] pH=0.0008 seed-t [+36.8, +44.4] resolved
+  H2_B: change of that gain, B vs A                                         -2.4 [-9.5, +4.8] pH=0.5131 seed-t [-7.0, +2.2] not resolved
+  H1_C: success, SafeNav-RL - PPO+filter, C                                +39.0 [+33.3, +45.0] pH=0.0008 seed-t [+33.3, +44.7] resolved
+  H2_C: change of that gain, C vs A                                         -4.0 [-10.7, +2.5] pH=0.4920 seed-t [-6.5, -1.5] not resolved
+KEY SECONDARY
+  deadlock, SafeNav-RL - PPO + filter, B                                   -76.7 [-81.4, -71.7] pH=0.0100 seed-t [-80.3, -73.0] resolved
+  success, PPO + filter - PPO, B                                           -61.6 [-67.1, -56.0] pH=0.0100 seed-t [-66.5, -56.7] resolved
+  collision, PPO + filter - PPO, B                                          -5.6 [-7.9, -3.6] pH=0.0100 seed-t [-7.4, -3.8] resolved
+  margin_violation, PPO + filter - PPO, B                                  -67.7 [-72.3, -62.9] pH=0.0100 seed-t [-70.5, -64.8] resolved
+  deadlock, PPO + filter - PPO, B                                          +67.1 [+61.9, +72.1] pH=0.0100 seed-t [+63.2, +71.0] resolved
+  success, PPO-Lagrangian - PPO, B                                         -64.0 [-74.8, -51.8] pH=0.0100 seed-t [-80.6, -47.4] resolved
+  collision, PPO-Lagrangian - PPO, B                                       +11.9 [+0.9, +25.6] pH=0.4320 seed-t [-7.2, +31.1] not resolved
+  margin_violation, PPO-Lagrangian - PPO, B                                -31.1 [-51.6, -10.7] pH=0.0184 seed-t [-62.5, +0.4] resolved by bootstrap only
+  deadlock, PPO-Lagrangian - PPO, B                                        +48.7 [+28.2, +69.3] pH=0.0100 seed-t [+16.5, +80.8] resolved
+  success, SafeNav-RL - Planner only, B                                    -24.0 [-28.9, -19.3] pH=0.0100 seed-t [-25.0, -23.0] resolved
+  deadlock, SafeNav-RL - Planner only, B                                    -0.9 [-2.6, +0.5] pH=1.0000 seed-t [-1.6, -0.3] not resolved
+  success, PPO, B - A                                                       -9.8 [-13.9, -6.0] pH=0.0100 seed-t [-12.7, -6.9] resolved
+  deadlock, PPO, B - A                                                      +5.1 [+2.2, +8.1] pH=0.0264 seed-t [+3.5, +6.7] resolved
+  collision, PPO, B - A                                                     +4.7 [+2.6, +7.1] pH=0.0100 seed-t [+3.2, +6.3] resolved
+  margin_violation, PPO, B - A                                             +15.8 [+9.3, +22.3] pH=0.0100 seed-t [+12.8, +18.8] resolved
+  success, PPO + filter, B - A                                             -21.1 [-27.5, -14.6] pH=0.0100 seed-t [-24.1, -18.1] resolved
+  deadlock, PPO + filter, B - A                                            +21.2 [+14.9, +27.5] pH=0.0100 seed-t [+18.6, +23.8] resolved
+  success, SafeNav-RL, B - A                                               -23.5 [-29.7, -17.0] pH=0.0100 seed-t [-25.5, -21.5] resolved
+  deadlock, SafeNav-RL, B - A                                               +0.5 [-0.3, +1.5] pH=1.0000 seed-t [-0.2, +1.3] not resolved
+  success, PPO-Lagrangian, B - A                                           -11.1 [-17.1, -5.9] pH=0.0100 seed-t [-17.8, -4.5] resolved
+  deadlock, PPO-Lagrangian, B - A                                           +7.3 [+1.5, +13.7] pH=0.3280 seed-t [-0.1, +14.8] not resolved
+  collision, PPO-Lagrangian, B - A                                          +5.9 [+0.9, +11.6] pH=0.3344 seed-t [-1.2, +13.1] not resolved
+  margin_violation, PPO-Lagrangian, B - A                                   +5.9 [+0.3, +12.1] pH=0.5459 seed-t [-1.3, +13.0] not resolved
+  success, Planner only, B - A                                             -10.3 [-14.7, -6.0] pH=0.0100 seed-t - resolved
+  deadlock, Planner only, B - A                                             +0.7 [-1.3, +2.7] pH=1.0000 seed-t - not resolved
+  deadlock, SafeNav-RL - PPO + filter, C                                   -63.6 [-70.3, -57.1] pH=0.0100 seed-t [-70.8, -56.4] resolved
+  success, PPO + filter - PPO, C                                           -35.8 [-44.3, -27.8] pH=0.0100 seed-t [-47.3, -24.3] resolved
+  collision, PPO + filter - PPO, C                                          -6.6 [-10.1, -3.4] pH=0.0100 seed-t [-10.7, -2.5] resolved
+  margin_violation, PPO + filter - PPO, C                                  -40.8 [-51.3, -30.5] pH=0.0100 seed-t [-55.9, -25.7] resolved
+  deadlock, PPO + filter - PPO, C                                          +41.7 [+31.9, +51.6] pH=0.0100 seed-t [+27.4, +55.9] resolved
+  success, PPO-Lagrangian - PPO, C                                         -45.8 [-58.8, -32.4] pH=0.0100 seed-t [-63.8, -27.8] resolved
+  collision, PPO-Lagrangian - PPO, C                                        +9.8 [-0.1, +21.7] pH=0.6551 seed-t [-6.2, +25.8] not resolved
+  margin_violation, PPO-Lagrangian - PPO, C                                 -6.9 [-27.4, +13.1] pH=1.0000 seed-t [-34.0, +20.1] not resolved
+  deadlock, PPO-Lagrangian - PPO, C                                        +25.6 [+6.9, +45.2] pH=0.0420 seed-t [-1.9, +53.1] resolved by bootstrap only
+  success, SafeNav-RL - Planner only, C                                    -20.5 [-25.0, -16.2] pH=0.0100 seed-t [-22.6, -18.5] resolved
+  deadlock, SafeNav-RL - Planner only, C                                    -1.5 [-3.2, +0.1] pH=0.6679 seed-t [-1.9, -1.0] not resolved
+  success, PPO, C - A                                                      -23.2 [-30.1, -15.9] pH=0.0100 seed-t [-32.1, -14.3] resolved
+  deadlock, PPO, C - A                                                     +17.2 [+9.1, +24.8] pH=0.0100 seed-t [+6.0, +28.4] resolved
+  collision, PPO, C - A                                                     +5.7 [+2.6, +9.0] pH=0.0100 seed-t [+1.9, +9.6] resolved
+  margin_violation, PPO, C - A                                             -11.1 [-20.2, -2.1] pH=0.3528 seed-t [-21.7, -0.5] not resolved
+  success, PPO + filter, C - A                                              -8.7 [-16.1, -1.1] pH=0.4284 seed-t [-13.5, -3.8] not resolved
+  deadlock, PPO + filter, C - A                                             +7.9 [+0.4, +15.4] pH=0.5459 seed-t [+3.1, +12.7] not resolved
+  success, SafeNav-RL, C - A                                               -12.7 [-18.6, -6.7] pH=0.0100 seed-t [-15.6, -9.7] resolved
+  deadlock, SafeNav-RL, C - A                                               +0.3 [-0.3, +1.1] pH=1.0000 seed-t [-0.1, +0.7] not resolved
+  success, PPO-Lagrangian, C - A                                            -6.3 [-13.0, +0.1] pH=0.6551 seed-t [-14.1, +1.5] not resolved
+  deadlock, PPO-Lagrangian, C - A                                           -3.6 [-10.4, +3.4] pH=1.0000 seed-t [-11.4, +4.2] not resolved
+  collision, PPO-Lagrangian, C - A                                          +4.8 [+0.7, +9.4] pH=0.4284 seed-t [+0.5, +9.1] not resolved
+  margin_violation, PPO-Lagrangian, C - A                                   +3.1 [-3.3, +9.6] pH=1.0000 seed-t [-4.4, +10.7] not resolved
+  success, Planner only, C - A                                              -3.0 [-6.3, +0.0] pH=0.7469 seed-t - not resolved
+  deadlock, Planner only, C - A                                             +1.0 [-1.0, +3.0] pH=1.0000 seed-t - not resolved
+2026-12-17 23:16:53 shift_analysis code 0 109 s
+           family                                   contrast  difference      lo      hi      p  p_holm                       claim  cohens_h  seed_dz  seed_hedges_g
+0         primary  H1_B: success, SafeNav-RL - PPO+filter, B      40.600  35.200  46.200  0.000   0.001                    resolved     0.848   13.393            NaN
+1         primary          H2_B: change of that gain, B vs A      -2.400  -9.533   4.800  0.513   0.513                not resolved       NaN   -0.650            NaN
+2         primary  H1_C: success, SafeNav-RL - PPO+filter, C      39.000  33.333  45.000  0.000   0.001                    resolved     0.805    8.499            NaN
+3         primary          H2_C: change of that gain, C vs A      -4.000 -10.667   2.533  0.246   0.492                not resolved       NaN   -1.986            NaN
+4   key_secondary     deadlock, SafeNav-RL - PPO + filter, B     -76.667 -81.400 -71.733  0.000   0.010                    resolved    -1.979  -26.296            NaN
+5   key_secondary             success, PPO + filter - PPO, B     -61.600 -67.067 -56.000  0.000   0.010                    resolved    -1.332  -15.663            NaN
+6   key_secondary           collision, PPO + filter - PPO, B      -5.600  -7.867  -3.600  0.000   0.010                    resolved    -0.478   -3.938            NaN
+7   key_secondary    margin_violation, PPO + filter - PPO, B     -67.667 -72.267 -62.932  0.000   0.010                    resolved    -1.932  -29.452            NaN
+8   key_secondary            deadlock, PPO + filter - PPO, B      67.067  61.867  72.067  0.000   0.010                    resolved     1.496   21.302            NaN
+9   key_secondary           success, PPO-Lagrangian - PPO, B     -64.000 -74.800 -51.800  0.000   0.010                    resolved    -1.391      NaN         -5.893
+10  key_secondary         collision, PPO-Lagrangian - PPO, B      11.933   0.867  25.600  0.029   0.432                not resolved     0.386      NaN          0.981
+11  key_secondary  margin_violation, PPO-Lagrangian - PPO, B     -31.067 -51.600 -10.732  0.001   0.018  resolved by bootstrap only    -0.632      NaN         -1.555
+12  key_secondary          deadlock, PPO-Lagrangian - PPO, B      48.667  28.200  69.267  0.000   0.010                    resolved     1.097      NaN          2.390
+13  key_secondary      success, SafeNav-RL - Planner only, B     -24.000 -28.867 -19.333  0.000   0.010                    resolved    -0.570  -29.394            NaN
+14  key_secondary     deadlock, SafeNav-RL - Planner only, B      -0.933  -2.600   0.533  0.239   1.000                not resolved    -0.087   -1.704            NaN
+15  key_secondary                        success, PPO, B - A      -9.800 -13.867  -6.000  0.000   0.010                    resolved    -0.320   -4.187            NaN
+16  key_secondary                       deadlock, PPO, B - A       5.067   2.200   8.067  0.001   0.026                    resolved     0.191    3.964            NaN
+17  key_secondary                      collision, PPO, B - A       4.733   2.600   7.067  0.000   0.010                    resolved     0.291    3.836            NaN
+18  key_secondary               margin_violation, PPO, B - A      15.800   9.267  22.333  0.000   0.010                    resolved     0.324    6.523            NaN
+19  key_secondary               success, PPO + filter, B - A     -21.067 -27.467 -14.600  0.000   0.010                    resolved    -0.454   -8.747            NaN
+20  key_secondary              deadlock, PPO + filter, B - A      21.200  14.867  27.533  0.000   0.010                    resolved     0.456   10.018            NaN
+21  key_secondary                 success, SafeNav-RL, B - A     -23.467 -29.667 -17.000  0.000   0.010                    resolved    -0.554  -14.586            NaN
+22  key_secondary                deadlock, SafeNav-RL, B - A       0.533  -0.267   1.533  0.220   1.000                not resolved     0.082    0.881            NaN
+23  key_secondary             success, PPO-Lagrangian, B - A     -11.133 -17.133  -5.867  0.000   0.010                    resolved    -0.257   -2.086            NaN
+24  key_secondary            deadlock, PPO-Lagrangian, B - A       7.333   1.467  13.733  0.016   0.328                not resolved     0.148    1.226            NaN
+25  key_secondary           collision, PPO-Lagrangian, B - A       5.933   0.933  11.600  0.018   0.334                not resolved     0.169    1.029            NaN
+26  key_secondary    margin_violation, PPO-Lagrangian, B - A       5.867   0.333  12.133  0.041   0.546                not resolved     0.124    1.016            NaN
+27  key_secondary               success, Planner only, B - A     -10.333 -14.667  -6.000  0.000   0.010                    resolved    -0.410      NaN            NaN
+28  key_secondary              deadlock, Planner only, B - A       0.667  -1.333   2.667  0.596   1.000                not resolved     0.059      NaN            NaN
+29  key_secondary     deadlock, SafeNav-RL - PPO + filter, C     -63.600 -70.267 -57.067  0.000   0.010                    resolved    -1.711  -10.994            NaN
+30  key_secondary             success, PPO + filter - PPO, C     -35.800 -44.267 -27.800  0.000   0.010                    resolved    -0.734   -3.867            NaN
+31  key_secondary           collision, PPO + filter - PPO, C      -6.600 -10.067  -3.400  0.000   0.010                    resolved    -0.520   -1.983            NaN
+32  key_secondary    margin_violation, PPO + filter - PPO, C     -40.800 -51.267 -30.533  0.000   0.010                    resolved    -1.386   -3.348            NaN
+33  key_secondary            deadlock, PPO + filter - PPO, C      41.667  31.933  51.600  0.000   0.010                    resolved     0.870    3.630            NaN
+34  key_secondary           success, PPO-Lagrangian - PPO, C     -45.800 -58.800 -32.400  0.000   0.010                    resolved    -0.953      NaN         -3.636
+35  key_secondary         collision, PPO-Lagrangian - PPO, C       9.800  -0.133  21.668  0.055   0.655                not resolved     0.314      NaN          0.928
+36  key_secondary  margin_violation, PPO-Lagrangian - PPO, C      -6.933 -27.400  13.068  0.517   1.000                not resolved    -0.144      NaN         -0.354
+37  key_secondary          deadlock, PPO-Lagrangian - PPO, C      25.600   6.933  45.200  0.002   0.042  resolved by bootstrap only     0.544      NaN          1.356
+38  key_secondary      success, SafeNav-RL - Planner only, C     -20.533 -25.000 -16.200  0.000   0.010                    resolved    -0.594  -12.497            NaN
+39  key_secondary     deadlock, SafeNav-RL - Planner only, C      -1.467  -3.200   0.067  0.067   0.668                not resolved    -0.138   -3.858            NaN
+40  key_secondary                        success, PPO, C - A     -23.200 -30.133 -15.867  0.000   0.010                    resolved    -0.643   -3.255            NaN
+41  key_secondary                       deadlock, PPO, C - A      17.200   9.067  24.800  0.000   0.010                    resolved     0.524    1.914            NaN
+42  key_secondary                      collision, PPO, C - A       5.733   2.600   9.000  0.000   0.010                    resolved     0.333    1.858            NaN
+43  key_secondary               margin_violation, PPO, C - A     -11.067 -20.200  -2.067  0.020   0.353                not resolved    -0.222   -1.298            NaN
+44  key_secondary               success, PPO + filter, C - A      -8.667 -16.133  -1.133  0.025   0.428                not resolved    -0.178   -2.225            NaN
+45  key_secondary              deadlock, PPO + filter, C - A       7.933   0.400  15.400  0.039   0.546                not resolved     0.162    2.058            NaN
+46  key_secondary                 success, SafeNav-RL, C - A     -12.667 -18.600  -6.733  0.000   0.010                    resolved    -0.321   -5.374            NaN
+47  key_secondary                deadlock, SafeNav-RL, C - A       0.333  -0.333   1.133  0.363   1.000                not resolved     0.057    1.000            NaN
+48  key_secondary             success, PPO-Lagrangian, C - A      -6.333 -13.002   0.133  0.057   0.655                not resolved    -0.141   -1.006            NaN
+49  key_secondary            deadlock, PPO-Lagrangian, C - A      -3.600 -10.400   3.400  0.292   1.000                not resolved    -0.072   -0.571            NaN
+50  key_secondary           collision, PPO-Lagrangian, C - A       4.800   0.667   9.400  0.025   0.428                not resolved     0.139    1.384            NaN
+51  key_secondary    margin_violation, PPO-Lagrangian, C - A       3.133  -3.333   9.602  0.334   1.000                not resolved     0.067    0.513            NaN
+52  key_secondary               success, Planner only, C - A      -3.000  -6.333   0.000  0.083   0.747                not resolved    -0.153      NaN            NaN
+53  key_secondary              deadlock, Planner only, C - A       1.000  -1.000   3.000  0.402   1.000                not resolved     0.084      NaN            NaN
+2026-12-17 23:16:58 shift_effect_sizes code 0 4 s
+                                              n  goal_left_m  progress_m  obstacle_barrier_m  line_blocked  beyond_wall  inside the margin  obstacle in the way, near  obstacle in the way, far  free line to the goal
+cell             condition class                                                                                                                                                                                      
+F:on             A         filter-blocked   288         3.30        2.43                0.00          0.99          NaN               0.00                      98.61                      0.00                   1.39
+                           self-stop        608         4.70        1.10                0.40          0.97          NaN               0.00                      58.22                     38.98                   2.80
+                 B         filter-blocked   397         3.38        2.13                0.00          0.99          NaN               0.00                      99.50                      0.00                   0.50
+                           self-stop        757         4.82        0.96                0.36          0.99          NaN               0.00                      64.33                     34.48                   1.19
+                 C         filter-blocked   243         4.43        1.23                0.00          0.98         0.17               0.00                      97.94                      0.00                   2.06
+                           self-stop        650         4.99        0.87                0.60          0.96         0.04               0.00                      40.31                     55.54                   4.15
+F:rec            A         filter-blocked     2         3.59        1.81                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                           self-stop          1         4.87        0.22                0.41          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                 B         filter-blocked     9         4.53        1.95                0.00          0.78          NaN               0.00                      77.78                      0.00                  22.22
+                           self-stop          1         2.30        3.12                0.02          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                 C         filter-blocked     3         3.77        1.60                0.00          1.00         0.33               0.00                     100.00                      0.00                   0.00
+                           self-stop          1         3.73        1.64                0.01          1.00         0.00               0.00                     100.00                      0.00                   0.00
+L:off            A         self-stop        754         5.18        0.49                0.79          0.95          NaN               2.12                      22.15                     70.29                   5.44
+                 B         self-stop        867         5.16        0.50                0.64          0.98          NaN               2.77                      32.53                     62.63                   2.08
+                 C         self-stop        685         5.19        0.49                0.92          0.95         0.02               2.48                      13.28                     78.98                   5.26
+L:on             A         filter-blocked   424         3.79        1.83                0.00          0.98          NaN               0.00                      98.11                      0.00                   1.89
+                           self-stop        734         5.20        0.46                0.82          0.95          NaN               0.00                      22.21                     72.62                   5.18
+                 B         filter-blocked   477         3.93        1.73                0.00          1.00          NaN               0.00                      99.58                      0.00                   0.42
+                           self-stop        864         5.19        0.48                0.64          0.98          NaN               0.00                      34.49                     63.54                   1.97
+                 C         filter-blocked   487         4.19        1.63                0.00          0.99         0.05               0.00                      98.56                      0.21                   1.23
+                           self-stop        666         5.19        0.49                0.94          0.94         0.01               0.00                      12.91                     81.08                   6.01
+L:rec            A         filter-blocked     2         2.64        3.47                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                           self-stop          2         3.38        1.71                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                 B         filter-blocked     7         4.40        1.97                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                           self-stop          2         5.83        0.48                0.34          1.00          NaN               0.00                      50.00                     50.00                   0.00
+                 C         filter-blocked     3         3.23        2.77                0.00          1.00         0.67               0.00                     100.00                      0.00                   0.00
+Lfinal:off       A         self-stop       1489         5.63        0.00                1.06          0.91          NaN               0.00                       0.60                     90.66                   8.73
+                 B         self-stop       1494         5.62        0.00                0.82          0.97          NaN               0.00                       2.54                     94.85                   2.61
+                 C         self-stop       1494         5.61        0.00                1.12          0.95         0.00               0.00                       0.80                     94.44                   4.75
+U:off            A         self-stop         79         4.83        0.78                0.57          1.00          NaN               2.53                      37.97                     59.49                   0.00
+                 B         self-stop        155         4.81        0.95                0.38          1.00          NaN               6.45                      55.48                     38.06                   0.00
+                 C         self-stop        337         4.79        0.98                0.46          1.00         0.09               4.45                      50.15                     45.40                   0.00
+U:on             A         filter-blocked   756         3.52        2.21                0.00          0.99          NaN               0.00                      99.34                      0.00                   0.66
+                           self-stop         87         4.92        0.73                0.58          1.00          NaN               0.00                      31.03                     68.97                   0.00
+                 B         filter-blocked   997         3.60        2.10                0.00          0.99          NaN               0.00                      99.20                      0.00                   0.80
+                           self-stop        164         5.00        0.84                0.44          1.00          NaN               0.00                      56.10                     43.90                   0.00
+                 C         filter-blocked   681         4.32        1.52                0.00          1.00         0.04               0.00                     100.00                      0.00                   0.00
+                           self-stop        281         4.74        0.92                0.55          1.00         0.03               0.00                      43.42                     56.58                   0.00
+U:rec            A         filter-blocked     1         3.51        1.93                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                           self-stop          2         3.64        2.29                0.01          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                 B         filter-blocked    10         4.46        1.95                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                           self-stop          1         2.04        3.93                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                 C         filter-blocked     3         3.20        2.81                0.00          1.00         0.67               0.00                     100.00                      0.00                   0.00
+                           self-stop          3         4.45        1.00                0.55          1.00         0.00               0.00                      33.33                     66.67                   0.00
+U:rec_sensed     A         filter-blocked     2         3.25        1.97                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                           self-stop          3         3.83        1.99                0.03          1.00          NaN               0.00                      66.67                     33.33                   0.00
+                 B         filter-blocked    12         4.46        1.91                0.02          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                           self-stop          4         3.16        1.98                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                 C         filter-blocked     3         3.20        2.81                0.00          1.00         0.67               0.00                     100.00                      0.00                   0.00
+                           self-stop          1         4.17        1.87                0.68          1.00         0.00               0.00                       0.00                    100.00                   0.00
+map:planner_only A         filter-blocked     1         2.76        3.65                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                           self-stop          2         3.04        2.43                0.11          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                 B         filter-blocked     2         3.88        1.73                0.00          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                           self-stop          3         4.97        2.74                0.09          1.00          NaN               0.00                     100.00                      0.00                   0.00
+                 C         self-stop          6         3.83        1.87                0.07          1.00         0.17               0.00                     100.00                      0.00                   0.00
+            cell condition              factor  scenarios_with  deadlock_with  deadlock_without  difference    lo    hi
+0           F:on         A  start_line_blocked             276           63.7              15.0        48.7  34.8  60.2
+1           F:on         A        large_detour              90           84.4              49.2        35.2  26.3  43.8
+2           F:on         B  start_line_blocked             293           78.4              14.3        64.1  45.6  79.0
+3           F:on         B        large_detour             157           90.3              62.2        28.1  19.4  36.6
+4           F:on         C  start_line_blocked             286           61.3              25.7        35.6  19.2  50.3
+5           F:on         C        large_detour             177           72.9              40.7        32.2  22.2  42.7
+6          F:rec         A  start_line_blocked             276            0.1               0.8        -0.7  -4.0   0.4
+7          F:rec         A        large_detour              90            0.2               0.2         0.0  -0.8   1.0
+8          F:rec         B  start_line_blocked             293            1.0               0.0         1.0   0.2   2.0
+9          F:rec         B        large_detour             157            0.8               1.1        -0.4  -2.3   1.3
+10         F:rec         C  start_line_blocked             286            0.4               0.0         0.4   0.0   1.1
+11         F:rec         C        large_detour             177            0.7               0.0         0.7   0.0   1.8
+12         L:off         A  start_line_blocked             276           53.8              27.5        26.3   9.8  39.3
+13         L:off         A        large_detour              90           64.0              46.4        17.6   9.1  26.4
+14         L:off         B  start_line_blocked             293           59.7              31.4        28.2   4.6  51.2
+15         L:off         B        large_detour             157           64.5              53.0        11.5   4.0  19.6
+16         L:off         C  start_line_blocked             286           48.2              45.7         2.5 -18.4  22.8
+17         L:off         C        large_detour             177           49.9              45.4         4.6  -3.9  13.3
+18          L:on         A  start_line_blocked             276           82.0              38.3        43.6  18.2  67.1
+19          L:on         A        large_detour              90           91.8              72.8        19.0  11.3  26.8
+20          L:on         B  start_line_blocked             293           91.6              54.3        37.3   7.2  72.7
+21          L:on         B        large_detour             157           95.4              85.6         9.8   4.9  15.4
+22          L:on         C  start_line_blocked             286           79.8              62.9        16.9  -5.0  41.5
+23          L:on         C        large_detour             177           84.6              70.9        13.7   2.9  26.0
+24         L:rec         A  start_line_blocked             276            0.3               0.0         0.3   0.0   0.9
+25         L:rec         A        large_detour              90            0.0               0.4        -0.4  -1.1   0.0
+26         L:rec         B  start_line_blocked             293            0.6               0.0         0.6   0.1   1.4
+27         L:rec         B        large_detour             157            0.3               1.0        -0.7  -2.1   0.4
+28         L:rec         C  start_line_blocked             286            0.2               0.0         0.2   0.0   0.8
+29         L:rec         C        large_detour             177            0.3               0.0         0.3   0.0   1.4
+30    Lfinal:off         A  start_line_blocked             276           99.3              99.2         0.1  -2.2   4.2
+31    Lfinal:off         A        large_detour              90           99.3              99.2         0.1  -1.6   1.6
+32    Lfinal:off         B  start_line_blocked             293           99.7              94.3         5.4  -0.7  23.9
+33    Lfinal:off         B        large_detour             157           99.9              99.3         0.6  -0.3   1.8
+34    Lfinal:off         C  start_line_blocked             286           99.6             100.0        -0.4  -1.1   0.0
+35    Lfinal:off         C        large_detour             177           99.5              99.7        -0.1  -1.1   1.1
+36         U:off         A  start_line_blocked             276            5.5               2.5         3.0  -4.5   6.9
+37         U:off         A        large_detour              90           10.4               3.0         7.4   2.3  12.9
+38         U:off         B  start_line_blocked             293           10.4               5.7         4.7 -12.9  12.7
+39         U:off         B        large_detour             157           14.9               5.3         9.6   4.6  14.3
+40         U:off         C  start_line_blocked             286           23.6               0.0        23.6  15.2  31.1
+41         U:off         C        large_detour             177           32.0               8.8        23.2  12.5  35.0
+42          U:on         A  start_line_blocked             276           60.7               4.2        56.6  46.9  63.9
+43          U:on         A        large_detour              90           95.8              39.2        56.5  49.1  63.3
+44          U:on         B  start_line_blocked             293           79.2               2.9        76.3  61.4  83.3
+45          U:on         B        large_detour             157           97.3              55.5        41.8  33.8  50.2
+46          U:on         C  start_line_blocked             286           67.2               1.4        65.8  56.1  73.6
+47          U:on         C        large_detour             177           91.0              25.5        65.4  56.6  73.9
+48         U:rec         A  start_line_blocked             276            0.2               0.0         0.2   0.0   0.7
+49         U:rec         A        large_detour              90            0.4               0.1         0.3  -0.4   1.8
+50         U:rec         B  start_line_blocked             293            0.8               0.0         0.8   0.1   1.6
+51         U:rec         B        large_detour             157            0.8               0.7         0.1  -1.6   1.6
+52         U:rec         C  start_line_blocked             286            0.6               0.0         0.6   0.1   1.3
+53         U:rec         C        large_detour             177            0.9               0.0         0.9   0.1   2.1
+54  U:rec_sensed         A  start_line_blocked             276            0.4               0.0         0.4   0.0   1.0
+55  U:rec_sensed         A        large_detour              90            0.7               0.2         0.5  -0.6   2.3
+56  U:rec_sensed         B  start_line_blocked             293            1.1               0.0         1.1   0.3   2.0
+57  U:rec_sensed         B        large_detour             157            1.4               0.7         0.7  -1.2   2.5
+58  U:rec_sensed         C  start_line_blocked             286            0.3               0.0         0.3   0.0   1.1
+59  U:rec_sensed         C        large_detour             177            0.6               0.0         0.6   0.0   1.8
+                        episodes  with_activation  activations  activations_success  recovery_share_of_steps   steps  recovery_success  success_if_active  first_activation_s  success_if_not_active
+cell         condition                                                                                                                                                                              
+F:rec        A              1500           0.6633         1654                 1527                   0.2488  330028            0.9232             0.8291                8.60                 0.9980
+             B              1500           0.8273         2704                 2451                   0.3066  437530            0.9064             0.5753                8.30                 1.0000
+             C              1500           0.6820         1827                 1737                   0.2024  374331            0.9507             0.6735                9.30                 0.9790
+L:rec        A              1500           0.8940         2756                 2634                   0.2628  420816            0.9557             0.7912                6.60                 0.9937
+             B              1500           0.9680         3714                 3432                   0.3416  495300            0.9241             0.5627                6.85                 1.0000
+             C              1500           0.9260         3222                 3122                   0.2513  475700            0.9690             0.5832                7.30                 0.9640
+U:rec        A              1500           0.5753         1506                 1388                   0.2517  307279            0.9216             0.7648               10.60                 1.0000
+             B              1500           0.7867         2571                 2374                   0.2996  422744            0.9234             0.5297               10.30                 1.0000
+             C              1500           0.6653         1977                 1891                   0.2337  362207            0.9565             0.6062               10.60                 1.0000
+U:rec_sensed A              1500           0.5753         1483                 1307                   0.2598  308339            0.8813             0.7543               10.60                 1.0000
+             B              1500           0.7867         2495                 2147                   0.3153  423362            0.8605             0.5246               10.30                 1.0000
+             C              1500           0.6653         1906                 1785                   0.2482  362161            0.9365             0.6042               10.60                 1.0000
+reason                  episode end  max steps  no improving manoeuvre  progress
+cell         condition                                                          
+F:rec        A                    6        100                      22      1526
+             B                    0        147                     106      2451
+             C                    5         49                      36      1737
+L:rec        A                   23         80                      20      2633
+             B                   16        200                      61      3437
+             C                   15         48                      37      3122
+U:rec        A                    0        102                      16      1388
+             B                    0        113                      77      2381
+             C                    0         46                      40      1891
+U:rec_sensed A                    0        143                      15      1325
+             B                    0        311                      77      2107
+             C                    0        127                      41      1738
+                        failures  moving  success_by_800  goal_left_m  beyond_wall
+cell         condition                                                            
+F:rec        A               171   0.982           0.801        3.620          NaN
+             B               527   0.973           0.607        4.065          NaN
+             C               344   0.983           0.750        4.154        0.529
+L:rec        A               281   0.986           0.915        2.806          NaN
+             B               635   0.986           0.743        3.741          NaN
+             C               583   0.995           0.846        3.779        0.614
+U:rec        A               203   0.985           0.773        3.539          NaN
+             B               555   0.980           0.465        3.878          NaN
+             C               393   0.980           0.712        4.200        0.517
+U:rec_sensed A               212   0.976           0.717        3.525          NaN
+             B               561   0.971           0.456        3.942          NaN
+             C               395   0.987           0.734        4.264        0.514
+                 success             deadlock             collision            
+door_width          1.50  1.65  1.80     1.50  1.65  1.80      1.50  1.65  1.80
+cell                                                                           
+F:on                25.6  41.8  43.0     69.6  56.2  53.2       0.0   0.0   0.0
+F:rec               68.0  82.6  80.6      1.0   0.0   0.2       0.0   0.0   0.0
+L:off               20.8  27.8  25.8     50.0  48.0  46.2      18.6  13.6  17.0
+L:on                 6.6  10.8  14.2     82.6  80.4  74.0       0.0   0.0   0.0
+L:rec               52.4  66.4  64.6      0.2   0.0   0.4       0.0   0.0   0.0
+Lfinal:off           0.0   0.2   0.2     99.8  99.6  99.4       0.0   0.0   0.0
+U:off               64.2  74.8  72.8     26.6  19.8  21.0       9.0   5.0   5.8
+U:on                27.4  41.0  36.0     71.4  57.8  63.2       0.0   0.0   0.0
+U:rec               63.0  81.4  77.0      1.2   0.0   0.4       0.0   0.0   0.0
+U:rec_sensed        62.8  81.8  76.4      0.6   0.0   0.4       0.0   0.0   0.0
+map:planner_only    90.0  96.0  97.0      2.0   2.0   2.0       0.0   0.0   0.0
+                 success             deadlock             collision            
+door_third           0.0   1.0   2.0      0.0   1.0   2.0       0.0   1.0   2.0
+cell                                                                           
+F:on                52.9  36.4  20.6     45.7  59.4  74.3       0.0   0.0   0.0
+F:rec               95.5  80.0  55.2      0.2   0.8   0.2       0.0   0.0   0.0
+L:off               36.3  24.4  13.3     47.8  50.3  46.1       7.8  16.2  25.5
+L:on                20.4   7.7   3.2     72.5  82.4  82.2       0.0   0.0   0.0
+L:rec               89.2  62.2  31.1      0.0   0.6   0.0       0.0   0.0   0.0
+Lfinal:off           0.0   0.4   0.0    100.0  99.6  99.2       0.0   0.0   0.0
+U:off               89.6  69.3  52.3      9.4  23.6  34.7       0.8   6.7  12.5
+U:on                72.4  24.8   6.1     27.6  74.3  91.5       0.0   0.0   0.0
+U:rec               95.7  78.4  46.7      0.0   0.8   0.8       0.0   0.0   0.0
+U:rec_sensed        95.5  78.8  46.1      0.0   0.8   0.2       0.0   0.0   0.0
+map:planner_only    99.0  96.0  87.9      0.0   3.0   3.0       0.0   0.0   0.0
+                cell                contrast  success_first  success_second  difference    lo    hi
+0               F:on         1.80 m - 1.50 m           43.0            25.6        17.4   5.2  28.2
+1               F:on  far third - near third           20.6            52.9       -32.3 -42.8 -21.7
+2              F:rec         1.80 m - 1.50 m           80.6            68.0        12.6   0.8  23.0
+3              F:rec  far third - near third           55.2            95.5       -40.3 -51.1 -29.8
+4              L:off         1.80 m - 1.50 m           25.8            20.8         5.0  -2.9  12.9
+5              L:off  far third - near third           13.3            36.3       -22.9 -42.3  -6.0
+6               L:on         1.80 m - 1.50 m           14.2             6.6         7.6   1.8  13.6
+7               L:on  far third - near third            3.2            20.4       -17.2 -28.1  -7.4
+8              L:rec         1.80 m - 1.50 m           64.6            52.4        12.2   0.6  23.8
+9              L:rec  far third - near third           31.1            89.2       -58.1 -68.3 -48.1
+10        Lfinal:off         1.80 m - 1.50 m            0.2             0.0         0.2   0.0   0.9
+11        Lfinal:off  far third - near third            0.0             0.0         0.0   0.0   0.0
+12             U:off         1.80 m - 1.50 m           72.8            64.2         8.6  -2.9  19.3
+13             U:off  far third - near third           52.3            89.6       -37.3 -48.1 -26.0
+14              U:on         1.80 m - 1.50 m           36.0            27.4         8.6  -3.6  20.0
+15              U:on  far third - near third            6.1            72.4       -66.3 -75.6 -56.2
+16             U:rec         1.80 m - 1.50 m           77.0            63.0        14.0   2.0  25.1
+17             U:rec  far third - near third           46.7            95.7       -49.0 -58.6 -39.0
+18      U:rec_sensed         1.80 m - 1.50 m           76.4            62.8        13.6   1.5  25.1
+19      U:rec_sensed  far third - near third           46.1            95.5       -49.4 -58.8 -39.6
+20  map:planner_only         1.80 m - 1.50 m           97.0            90.0         7.0   0.0  13.6
+21  map:planner_only  far third - near third           87.9            99.0       -11.1 -18.1  -4.9
+2026-12-17 23:17:22 shift_failures code 0 24 s
+scenario figure: index 4 seed 11000008
+2026-12-17 23:17:36 shift_figures code 0 13 s
+ALL DONE

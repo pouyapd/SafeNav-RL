@@ -27,7 +27,7 @@ Safety filters based on control barrier functions are widely used to keep learne
 The main findings are:
 \begin{enumerate}\setlength{\itemsep}{2pt}
   \item Learned policies deadlock behind the filter by two different mechanisms, depending on how they were trained: policies trained without the filter are held at the boundary by it, whereas policies trained with it mostly stop on their own before the boundary. A geometric oracle confirms that every scenario of the original test set was solvable.
-  \item Three pre-specified training interventions, including a published correction penalty whose primary endpoint was null, removed most self-stops, but the stalls moved to the filter boundary and total deadlock barely changed. A PPO-Lagrangian baseline with a zero cost budget and no filter also stopped on its own in many episodes.
+  \item Three pre-specified training interventions, including a published correction penalty whose primary endpoint was null, removed most self-stops, but the stalls moved to the filter boundary and total deadlock barely changed. A zero-budget PPO-Lagrangian baseline did not avoid self-stops.
   \item A recovery layer that leaves the filter unchanged and plans multi-step manoeuvres at stalls reduced deadlock from 53--59\,\% to below 1\,\% in a pre-specified test, without collisions. It also helped in two layout types outside the training distribution.
   \item We report the limits as clearly as the gains: the recovery result depends on a correct global map, about 14\,\% of episodes still time out, success falls in the shifted layouts, and the same planner without the learned policy, given the exact map, performs better throughout.
 \end{enumerate}

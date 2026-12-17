@@ -149,7 +149,7 @@ Every edit to the manuscript, supplement, cover letter, highlights and reference
 **27. Manuscript, results**
 
 - Before: (new text)
-- After: \subsection{A constrained policy instead of a filter: PPO-Lagrangian}\label{sec:lag} A filter is one way to impose the margin; a constraint during training is another. We compared the PPO-Lagrangian agents of Section~\ref{sec:setup}, which never saw the filter, with the ten PPO agents (Table~\ref{tab:lag}). \begin{table}[!htbp] \centering\small \caption{PPO-Lagrangian against the PPO agents of this study: expert stage of the test set, 100 scenarios, five seeds (500 episodes per row), rates in \%. Margin violation: episodes with at least one step outside the filter's safe set. Source: \texttt{experiments/ppo\_lagrangian\_v2/results/analysis/rates.csv}.} \label{tab:lag} \resizebox{\linewidth}{ … [8850 more characters, see the tracked-changes PDF]
+- After: \subsection{A constrained policy instead of a filter: PPO-Lagrangian}\label{sec:lag} A filter is one way to impose the margin; a constraint during training is another. We compared the PPO-Lagrangian agents of Section~\ref{sec:setup}, which never saw the filter, with the ten PPO agents (Table~\ref{tab:lag}). \begin{table}[!htbp] \centering\small \caption{PPO-Lagrangian against the PPO agents of this study: expert stage of the test set, 100 scenarios, five seeds (500 episodes per row), rates in \%. Margin violation: episodes with at least one step outside the filter's safe set. Source: \texttt{experiments/ppo\_lagrangian\_v2/results/analysis/rates.csv}.} \label{tab:lag} \resizebox{\linewidth}{ … [9387 more characters, see the tracked-changes PDF]
 
 **28. Manuscript, discussion**
 
@@ -304,7 +304,7 @@ Every edit to the manuscript, supplement, cover letter, highlights and reference
 **58. Cover letter, PPO-Lagrangian**
 
 - Before: (new text)
-- After: A PPO-Lagrangian baseline with a zero cost budget and no filter also stopped on its own in many episodes.
+- After: A zero-budget PPO-Lagrangian baseline did not avoid self-stops.
 
 **59. Cover letter, availability**
 
@@ -319,4 +319,4 @@ Every edit to the manuscript, supplement, cover letter, highlights and reference
 **61. Supplement, new sections S11-S13**
 
 - Before: (new text)
-- After: %===================================================================== \section{Obstacle counts: requested and placed} %===================================================================== The generator skips an obstacle when 200 random positions do not satisfy its distance rules (1.0\,m to other obstacles and to the walls, 1.5\,m to start and goal). The number of obstacles placed is therefore lower than the number requested. An earlier version of this manuscript described the dense sets by the requested number, 15--25. Table~\ref{tab:obst} gives both numbers; every scenario was rebuilt from its seed for this count, and the rebuilt scenarios agree with the stored episode data. The results a … [20549 more characters, see the tracked-changes PDF]
+- After: %===================================================================== \section{Obstacle counts: requested and placed} %===================================================================== The generator skips an obstacle when 200 random positions do not satisfy its distance rules (1.0\,m to other obstacles and to the walls, 1.5\,m to start and goal). The number of obstacles placed is therefore lower than the number requested. An earlier version of this manuscript described the dense sets by the requested number, 15--25. Table~\ref{tab:obst} gives both numbers; every scenario was rebuilt from its seed for this count, and the rebuilt scenarios agree with the stored episode data. The results a … [20559 more characters, see the tracked-changes PDF]

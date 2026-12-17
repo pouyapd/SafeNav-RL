@@ -102,6 +102,19 @@ quoted("fell to 63\\,\\% and 74\\,\\%, and the share of episodes that ran out of
 ok("abstract 39--41 and 63/74", "39--41 points over the filter alone, but success fell to 63\\,\\% and 74\\,\\%" in src["final_manuscript"])
 ok("no collision or violation with the filter", d[~d.cell.str.endswith(":off")][["collision", "margin"]].to_numpy().sum() == 0)
 ok("episodes 45,900", len(d) == 45900 and "45{,}900 episodes" in src["final_manuscript"], len(d))
+# PPO-Lagrangian
+quoted("12--53\\,\\% success in the reference layout", [cube("L:off", "A", "success").mean(axis=1).min(), cube("L:off", "A", "success").mean(axis=1).max()], 0)
+quoted("succeeded in 31.1\\,\\%, 20.0\\,\\% and 24.8\\,\\%", [rate("L:off", k, "success") for k in "ABC"])
+quoted("collided in 11.6\\,\\%, 17.5\\,\\% and 16.4\\,\\%", [rate("L:off", k, "collision") for k in "ABC"])
+quoted("reached 81.3\\,\\%, 57.7\\,\\% and 61.1\\,\\%", [rate("L:rec", k, "success") for k in "ABC"])
+for k, t in (("B", "64.0 points [51.8, 74.8]"), ("C", "45.8 points [32.4, 58.8]")):     # different agents: seeds resampled independently
+    x, y, rng = cube(P0, k, "success"), cube("L:off", k, "success"), np.random.default_rng(99)
+    b = []
+    for _ in range(4000):
+        c = rng.integers(300, size=300)
+        b.append(x[rng.integers(5, size=5)][:, c].mean() - y[rng.integers(5, size=5)][:, c].mean())
+    lo, hi = np.percentile(b, [2.5, 97.5])
+    quoted(t, [x.mean() - y.mean(), (lo, 1.2), (hi, 1.2)])
 # doorway
 door = d.episode_seed.map(lambda s: man[s]["C"]["door_offset_third"])
 wid = d.episode_seed.map(lambda s: man[s]["C"]["door_width_m"])

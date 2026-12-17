@@ -777,7 +777,7 @@ The scenarios of round 4 can all be produced by the training generator. Round 5 
 Method & Success & Collision & Margin violation & Deadlock & Moving timeout & Success, 800 steps \\
 \midrule
 policy w/o, no filter & 93.8 / 84.0 / 70.6 & 0.9 / 5.6 / 6.6 & 51.9 / 67.7 / 40.8 & 5.3 / 10.3 / 22.5 & 0.1 / 0.1 / 0.3 & 93.9 / 84.1 / 71.1 \\
-PPO-Lagrangian, no filter & 28.9 / 17.1 / 25.7 & 6.3 / 9.6 / 9.7 & 20.7 / 26.1 / 23.9 & 62.5 / 72.3 / 61.8 & 2.3 / 0.9 / 2.8 & 30.2 / 17.9 / 26.7 \\
+PPO-Lagrangian, no filter & 31.1 / 20.0 / 24.8 & 11.6 / 17.5 / 16.4 & 30.7 / 36.6 / 33.9 & 51.7 / 59.0 / 48.1 & 5.6 / 3.5 / 10.7 & 34.3 / 21.9 / 27.7 \\
 policy w/o + filter (baseline) & 43.5 / 22.4 / 34.8 & 0 & 0 & 56.2 / 77.4 / 64.1 & 0.3 / 0.2 / 1.1 & 43.5 / 22.4 / 34.9 \\
 policy w/o + filter + C & 86.5 / 63.0 / 73.8 & 0 & 0 & 0.2 / 0.7 / 0.5 & 13.3 / 36.3 / 25.7 & 96.9 / 80.2 / 92.5 \\
 \quad same, sensed map & 85.9 / 62.6 / 73.7 & 0 & 0 & 0.3 / 1.1 / 0.3 & 13.8 / 36.3 / 26.0 & 96.0 / 79.7 / 93.0 \\
@@ -802,6 +802,8 @@ planner only (with the filter) & 97.3 / 87.0 / 94.3 & 0 & 0 & 1.0 / 1.7 / 2.0 & 
 \paragraph{Success fell nevertheless.} Compared with the reference layout, success of C dropped by 23.5 points [17.0, 29.7] in the moderate and by 12.7 points [6.7, 18.6] in the severe shift. In both, 98\,\% of its failures were still moving at the limit, and with 800 steps success was 80.2\,\% and 92.5\,\%. Recovery was needed in 78.7\,\% and 66.5\,\% of the episodes, against 57.5\,\% in the reference, and 92--96\,\% of its activations lowered the remaining path by at least 1\,m. Every episode without an activation succeeded.
 
 \paragraph{Comparison with the other methods.} \emph{The planner on its own was again more successful than C}, by 24.0 points [19.3, 28.9] and 20.5 points [16.2, 25.0]; it uses the exact map at every step. With the sensed map instead of the exact one, the success of C changed by at most 0.6 points in any layout (not resolved). The policy without the filter had a higher success rate than C in the reference and in the moderate shift (93.8\,\% and 84.0\,\%) and a lower one in the severe shift (70.6\,\%). It violated the safety margin in 41--68\,\% of its episodes, and its collisions rose from 0.9\,\% to 5.6\,\% and 6.6\,\%. These comparisons with C have no pre-specified test. Adding the filter removed the collisions and cost 61.6 and 35.8 points of success.
+
+\paragraph{PPO-Lagrangian.} Without the filter, these agents succeeded in 31.1\,\%, 20.0\,\% and 24.8\,\% of the episodes, which is 64.0 points [51.8, 74.8] less than PPO in the moderate and 45.8 points [32.4, 58.8] less in the severe shift (both resolved). They collided in 11.6\,\%, 17.5\,\% and 16.4\,\%; the differences to PPO in collisions are not resolved. The spread over training seeds is large: 12--53\,\% success in the reference layout. With filter and recovery they reached 81.3\,\%, 57.7\,\% and 61.1\,\% (exploratory).
 
 \paragraph{What makes a doorway hard (exploratory).} Behind the wall, the position of the doorway mattered more than its width. From the lower to the upper third of its distance from the straight line, success of C fell by 49.0 points [39.0, 58.6], that of the baseline by 66.3 points [56.2, 75.6] and that of the planner alone by 11.1 points [4.9, 18.1]. A doorway of 1.80\,m instead of 1.50\,m raised success of C by 14.0 points [2.0, 25.1]. Supplementary Section~S13 gives all tests, the rates per seed and the failure analysis.
 

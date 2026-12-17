@@ -20,7 +20,7 @@ Training distribution, round-4 scenarios (200 scenarios, 5 training seeds; plann
 | **PPO + filter + recovery** | F | 86.3 | 0 | 0.2 | 13.5 |
 | Planner only (with the filter) | - | 95.0 | 0 | 3.0 | 2.0 |
 
-All sets: `ablation/ablation_existing_data.csv`. Shift conditions: `../distribution_shift/full/analysis/rates.csv`.
+All sets: `ablation/ablation_existing_data.csv`. Shift conditions: `../distribution_shift/full_v2/analysis/rates.csv`.
 
 **What each part does**
 
@@ -39,6 +39,8 @@ This configuration is not technically meaningful in the present design.
 - Without the filter, planned and executed motion would differ. The safety claim would no longer apply during recovery.
 
 A meaningful version needs a planner that checks collisions itself. That is a new method, not an ablation. **Estimated size if wanted:** 5 agents x 300 scenarios x 3 conditions = 4,500 episodes, plus new planner code and tests. It was not run.
+
+**PPO-Lagrangian under the shifts (corrected agents, `../distribution_shift/full_v2/`).** Success without the filter: 31.1 / 20.0 / 24.8 % in A / B / C, collisions 11.6 / 17.5 / 16.4 %. Success varies strongly between seeds (12–53 % in A). With filter and recovery: 81.3 / 57.7 / 61.1 %.
 
 ## 2. Why robots stop
 

@@ -57,6 +57,9 @@ E = [
  (M, "PPO-Lagrangian: statistics", "round 4 (24) and round 5 (4). Round 5 also has", "round 4 (24), round 5 (4) and the PPO-Lagrangian baseline (5). Round 5 also has"),
  (M, "PPO-Lagrangian: results", "\\subsection{Layouts outside the training distribution}\\label{sec:shift}", SEC.replace("@@ROWS@@", "@@LAGROWS@@") + "\\subsection{Layouts outside the training distribution}\\label{sec:shift}"),
  (M, "PPO-Lagrangian: shift results", "@@NOTHING@@", ""),
+ (M, "PPO-Lagrangian: shift results", "\\paragraph{What makes a doorway hard (exploratory).}",
+     "\\paragraph{PPO-Lagrangian.} Without the filter, these agents succeeded in 31.1\\,\\%, 20.0\\,\\% and 24.8\\,\\% of the episodes, which is 64.0 points [51.8, 74.8] less than PPO in the moderate and 45.8 points [32.4, 58.8] less in the severe shift (both resolved). They collided in 11.6\\,\\%, 17.5\\,\\% and 16.4\\,\\%; the differences to PPO in collisions are not resolved. The spread over training seeds is large: 12--53\\,\\% success in the reference layout. With filter and recovery they reached 81.3\\,\\%, 57.7\\,\\% and 61.1\\,\\% (exploratory).\n\n"
+     "\\paragraph{What makes a doorway hard (exploratory).}"),
  (M, "PPO-Lagrangian: discussion", "\\paragraph{Implications for remedy design.}",
      "\\paragraph{Constraint in training instead of a filter.} The PPO-Lagrangian agents fit the same picture. They were trained to stay outside the margin and never met the filter, yet without it 37\\,\\% and 30\\,\\% of their episodes on the test and the fresh set ended in a self-stop, against 24\\,\\% and 22\\,\\% for the agents trained with the filter (unadjusted intervals exclude zero on the test set only). Self-stops therefore do not require a filter in training: a penalty on entering the margin was accompanied by the same behaviour. This comparison does not identify the cause, because the two training objectives differ in more than one respect. Recovery again removed the deadlock. For the practical choice between the two approaches, the constraint alone gave neither the guarantee of the filter nor the success of unconstrained PPO in this setting.\n\n"
      "\\paragraph{Implications for remedy design.}"),
@@ -67,7 +70,7 @@ E = [
  (M, "PPO-Lagrangian: availability", "The final checkpoints used for the checkpoint-selection analysis are not yet in the public repository.",
      "The final checkpoints used for the checkpoint-selection analysis and those of the PPO-Lagrangian agents are not in the public repository."),
  ("cover_letter.tex", "PPO-Lagrangian", "but the stalls moved to the filter boundary and total deadlock barely changed.",
-     "but the stalls moved to the filter boundary and total deadlock barely changed. A PPO-Lagrangian baseline with a zero cost budget and no filter also stopped on its own in many episodes."),
+     "but the stalls moved to the filter boundary and total deadlock barely changed. A zero-budget PPO-Lagrangian baseline did not avoid self-stops."),
  ("cover_letter.tex", "availability", "Five checkpoints of one secondary analysis are not public (their SHA-256 hashes are recorded).",
      "The final checkpoints used in two secondary analyses are not public (their SHA-256 hashes are recorded)."),
  ("references.bib", "PPO-Lagrangian: references", "@inproceedings{stooke2020pid,",
