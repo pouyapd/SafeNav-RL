@@ -1,0 +1,10 @@
+{
+ "episodes": 45900,
+ "expected": 45900,
+ "complete": true,
+ "duplicates": 0,
+ "filter_collisions": 0,
+ "filter_margin_violations": 0,
+ "filter_min_clearance_m": 0.3000000009794681,
+ "pass": true
+}

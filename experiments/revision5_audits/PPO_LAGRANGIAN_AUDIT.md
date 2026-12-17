@@ -58,14 +58,14 @@ Our protocol and README call our version an "OmniSafe default". That is wrong. T
 | Cost budget | One value (0), by decision. A hard setting for the method |
 | **Implementation** | **Not equal to the reference. The comparison is fair to our variant, not to PPO-Lagrangian** |
 
-## 5. Proposed remedy (not run; needs your approval)
+## 5. Remedy (approved on 17 December 2026)
 
-1. Change one line: `adv_c = self.cadv - self.cadv.mean()`. Write a dated amendment first. Keep the old runs.
-2. Retrain the five seeds with everything else unchanged. Keep cost critics and checkpoints at every validation, and record margin violations in validation.
-3. Repeat the test-set evaluations and the four L cells of the shift experiment. Keep both variants in the results.
+The author approved the correction after reading sections 1 to 4. It is defined in `../ppo_lagrangian_v2/PROTOCOL_AMENDMENT.md`:
 
-**Measured machine time of the first run on this laptop:** 84 min for training (five seeds in parallel), 19 min for the evaluations, 4 min for the analysis. The shift cells are 18,000 of 45,900 episodes.
+1. One statement changes: `adv_c = self.cadv - self.cadv.mean()`. The old experiment is kept, unchanged and marked as superseded.
+2. The five seeds are retrained with everything else unchanged, including the validation and selection rule. Margin violations are still not recorded in validation, because the approval allows only the one change.
+3. The test-set evaluations and the four L cells of the shift experiment are repeated. Both versions are reported.
 
-**Risk of bias.** The old results are known, so the corrected run cannot be called blind. The fix is defined by the two reference implementations, not by our results.
+**Risk of bias.** The old results were known, so the corrected run is not blind. The correction is defined by the two reference implementations, not by our results.
 
-**Until then** the manuscript reports this agent in the supplement as "zero-budget Lagrangian variant with rescaled cost advantages", and it draws no conclusion about PPO-Lagrangian.
+Sections 1 to 4 describe version 1 only.

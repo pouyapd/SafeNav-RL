@@ -157,10 +157,12 @@ def fig_scenarios(d, man, out):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "paper_draft/revision_5/figures"))
-    out = Path(ap.parse_args().out)
-    d = pd.read_csv(HERE / "full/episodes.csv")
+    ap.add_argument("--results", default=str(HERE / "full_v2"))
+    a = ap.parse_args()
+    out, res = Path(a.out), Path(a.results)
+    d = pd.read_csv(res / "episodes.csv")
     d["class"] = d["class"].fillna("")
-    man = json.loads((HERE / "full/manifest.json").read_text(encoding="utf-8"))
+    man = json.loads((res / "manifest.json").read_text(encoding="utf-8"))
     fig_outcomes(d, out, "shift_outcomes", ["U:off", "U:on", "U:rec", "U:rec_sensed", "map:planner_only"], ["PPO", "PPO + filter", "PPO + filter + C", "PPO + filter + C,\nsensed map", "planner only"], 2.6)
     fig_outcomes(d, out, "shift_outcomes_other", ["F:on", "F:rec", "L:off", "L:on", "L:rec", "Lfinal:off"],
                  ["F + filter", "F + filter + recovery", "L", "L + filter", "L + filter + recovery", "L, last checkpoint"], 2.9)

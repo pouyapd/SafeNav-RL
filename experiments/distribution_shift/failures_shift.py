@@ -1,6 +1,8 @@
 """
 failures_shift.py — exploratory failure and doorway analysis of the shift experiment (PROTOCOL.md section 5, "Exploratory").
-Written before the outcomes of the full run were seen. Descriptive; no tests. Reads full/episodes.csv and full/manifest.json.
+Written before the outcomes of the full run were seen. Descriptive; no tests. Reads episodes.csv and manifest.json of a results directory.
+
+    python experiments/distribution_shift/failures_shift.py [results directory, default full]
 """
 import json
 import sys
@@ -14,11 +16,12 @@ sys.path.insert(0, str(HERE.parent / "revision5_audits"))
 from failure_geometry import CATS, features, scenario_bootstrap   # noqa: E402
 
 DEAD = ["filter-blocked", "self-stop", "other stall"]
-out = HERE / "full/analysis/failures"
+RES = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "full"
+out = RES / "analysis/failures"
 out.mkdir(parents=True, exist_ok=True)
 pd.set_option("display.width", 250, "display.max_columns", 40)
-man = {s["seed"]: s for s in json.loads((HERE / "full/manifest.json").read_text(encoding="utf-8"))["scenarios"]}
-d = pd.read_csv(HERE / "full/episodes.csv")
+man = {s["seed"]: s for s in json.loads((RES / "manifest.json").read_text(encoding="utf-8"))["scenarios"]}
+d = pd.read_csv(RES / "episodes.csv")
 d["class"] = d["class"].fillna("")
 rows = []
 for r in d.itertuples():
