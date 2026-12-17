@@ -44,6 +44,7 @@ The new distribution-shift experiment was designed to fill this gap: its scenari
 | Manuscript, Table 6 (row "dense") | No number | Note added |
 | Figures 13 and 14, axis labels | "dense, 15–25 obstacles" | Wrong: redrawn |
 | Supplement | Not stated | Table of placed counts added |
-| `README.md` lines 244 and 290; `paper_draft/minimum_experiments.md` line 33 (public main branch) | "15–25 obstacles" | **Wrong, not changed**: main is protected in this task. Correct them when you next update GitHub |
+| `README.md` lines 244 and 290; `paper_draft/minimum_experiments.md` line 33 | "15–25 obstacles" | Wrong: corrected on the local branch. The public page changes when the author pushes |
+| Public draft `paper_draft/manuscript.tex` (3 places) and its PDF | "15–25 obstacles" | Corrected on the local branch, PDF rebuilt |
 | Round-2 README, round-4 protocol | "15–25 requested obstacles" | Correct; historical records are not edited |
 | Cover letter, highlights | Not mentioned | No change needed |
