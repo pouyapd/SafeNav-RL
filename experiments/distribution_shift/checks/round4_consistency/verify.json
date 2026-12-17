@@ -1,0 +1,46 @@
+{
+ "verify": {
+  "U:off": {
+   "matched": 20,
+   "identical": 20
+  },
+  "U:on": {
+   "matched": 20,
+   "identical": 20
+  },
+  "U:rec": {
+   "matched": 20,
+   "identical": 20
+  },
+  "F:on": {
+   "matched": 20,
+   "identical": 20
+  },
+  "F:rec": {
+   "matched": 20,
+   "identical": 20
+  },
+  "U:rec_sensed": {
+   "matched": 20,
+   "identical": 20
+  },
+  "map:planner_only": {
+   "matched": 20,
+   "identical": 20
+  },
+  "all_identical": true
+ },
+ "run": {
+  "jobs": 1,
+  "parts": 7,
+  "wall_s": 46.38,
+  "cpu_s": 33.39,
+  "peak_mb_per_worker": {
+   "27520": 264.7
+  },
+  "system_cpu_percent_mean": 21.9,
+  "on_mains_power": false,
+  "free_ram_gb_end": 4.52,
+  "finished": "2026-12-17 12:38:20"
+ }
+}

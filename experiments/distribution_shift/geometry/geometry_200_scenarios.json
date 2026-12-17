@@ -1,0 +1,7236 @@
+{
+ "base": 77100000,
+ "n": 200,
+ "tried": 304,
+ "rejected_per_condition": {
+  "A": 1,
+  "B": 71,
+  "C": 43
+ },
+ "wall_s": 23.18,
+ "spec": {
+  "A": {
+   "n": [
+    8,
+    15
+   ],
+   "spacing": 1.0
+  },
+  "B": {
+   "n": [
+    14,
+    18
+   ],
+   "spacing": 0.8
+  },
+  "C": {
+   "n": [
+    3,
+    6
+   ],
+   "spacing": 0.8
+  }
+ },
+ "scenarios": [
+  {
+   "seed": 77100000,
+   "A": {
+    "hash": "8e17d8c4ca0cf8d4",
+    "n_obstacles": 9,
+    "start_goal_m": 5.1953,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6027,
+    "safe_area_fraction": 0.522,
+    "min_gap_m": 1.1251,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "9df697bce65db176",
+    "n_obstacles": 15,
+    "start_goal_m": 5.1953,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1263,
+    "safe_area_fraction": 0.3241,
+    "min_gap_m": 0.8366,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "C": {
+    "hash": "a1e79c0a92eeff42",
+    "n_obstacles": 22,
+    "start_goal_m": 5.1953,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3335,
+    "safe_area_fraction": 0.4934,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100001,
+   "A": {
+    "hash": "8ef0d8fe5972d27c",
+    "n_obstacles": 8,
+    "start_goal_m": 7.8601,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.977,
+    "safe_area_fraction": 0.5293,
+    "min_gap_m": 1.0727,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "8e3d586b0141c7c2",
+    "n_obstacles": 13,
+    "start_goal_m": 7.8601,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.4205,
+    "safe_area_fraction": 0.4118,
+    "min_gap_m": 0.8093,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "a059cb3f3db7aed0",
+    "n_obstacles": 28,
+    "start_goal_m": 7.8601,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.2326,
+    "safe_area_fraction": 0.4292,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9286
+   }
+  },
+  {
+   "seed": 77100002,
+   "A": {
+    "hash": "acc8237f4ecf2b22",
+    "n_obstacles": 11,
+    "start_goal_m": 5.3138,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2092,
+    "safe_area_fraction": 0.507,
+    "min_gap_m": 1.0489,
+    "obstacles_with_gap_below_1p2m": 0.5455
+   },
+   "B": {
+    "hash": "803ecf1a28262217",
+    "n_obstacles": 15,
+    "start_goal_m": 5.3138,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 15.7024,
+    "safe_area_fraction": 0.3642,
+    "min_gap_m": 0.8013,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "a79792514e1048f0",
+    "n_obstacles": 21,
+    "start_goal_m": 5.3138,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3719,
+    "safe_area_fraction": 0.5585,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8095
+   }
+  },
+  {
+   "seed": 77100003,
+   "A": {
+    "hash": "0d57cdca2884706d",
+    "n_obstacles": 9,
+    "start_goal_m": 7.8323,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.0947,
+    "safe_area_fraction": 0.5292,
+    "min_gap_m": 1.1465,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "f7a0f5036064fa89",
+    "n_obstacles": 14,
+    "start_goal_m": 7.8323,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.229,
+    "safe_area_fraction": 0.3877,
+    "min_gap_m": 0.8051,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "c0cd926ed0223c72",
+    "n_obstacles": 25,
+    "start_goal_m": 7.8323,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.7376,
+    "safe_area_fraction": 0.4974,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.96
+   }
+  },
+  {
+   "seed": 77100005,
+   "A": {
+    "hash": "503a4337e43433eb",
+    "n_obstacles": 8,
+    "start_goal_m": 5.6208,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3462,
+    "safe_area_fraction": 0.49,
+    "min_gap_m": 1.0395,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "B": {
+    "hash": "c312c096d2e1be6f",
+    "n_obstacles": 10,
+    "start_goal_m": 5.6208,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3462,
+    "safe_area_fraction": 0.4076,
+    "min_gap_m": 0.8169,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "C": {
+    "hash": "7e22c30c1b111e5b",
+    "n_obstacles": 25,
+    "start_goal_m": 5.6208,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.3012,
+    "safe_area_fraction": 0.5287,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.96
+   }
+  },
+  {
+   "seed": 77100007,
+   "A": {
+    "hash": "d8345574b8346674",
+    "n_obstacles": 8,
+    "start_goal_m": 5.4118,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4249,
+    "safe_area_fraction": 0.5343,
+    "min_gap_m": 1.1887,
+    "obstacles_with_gap_below_1p2m": 0.25
+   },
+   "B": {
+    "hash": "622e3b061e3d5cdb",
+    "n_obstacles": 13,
+    "start_goal_m": 5.4118,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.477,
+    "safe_area_fraction": 0.3756,
+    "min_gap_m": 0.8933,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "5a7ab39a8a41d776",
+    "n_obstacles": 25,
+    "start_goal_m": 5.4118,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2184,
+    "safe_area_fraction": 0.4674,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.92
+   }
+  },
+  {
+   "seed": 77100009,
+   "A": {
+    "hash": "177995272ebee378",
+    "n_obstacles": 11,
+    "start_goal_m": 5.8128,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2406,
+    "safe_area_fraction": 0.4542,
+    "min_gap_m": 1.0274,
+    "obstacles_with_gap_below_1p2m": 0.6364
+   },
+   "B": {
+    "hash": "a07a301346cb88c9",
+    "n_obstacles": 13,
+    "start_goal_m": 5.8128,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5278,
+    "safe_area_fraction": 0.4041,
+    "min_gap_m": 0.8124,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "ff35f9bbd3b742fd",
+    "n_obstacles": 22,
+    "start_goal_m": 5.8128,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6521,
+    "safe_area_fraction": 0.4636,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100013,
+   "A": {
+    "hash": "65881e7ebb1523e7",
+    "n_obstacles": 11,
+    "start_goal_m": 7.1867,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.9861,
+    "safe_area_fraction": 0.4336,
+    "min_gap_m": 1.0116,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   },
+   "B": {
+    "hash": "2189183877100c33",
+    "n_obstacles": 14,
+    "start_goal_m": 7.1867,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.864,
+    "safe_area_fraction": 0.3337,
+    "min_gap_m": 0.8011,
+    "obstacles_with_gap_below_1p2m": 0.9286
+   },
+   "C": {
+    "hash": "9760d46de72b2b80",
+    "n_obstacles": 23,
+    "start_goal_m": 7.1867,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 15.4882,
+    "safe_area_fraction": 0.4698,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9565
+   }
+  },
+  {
+   "seed": 77100016,
+   "A": {
+    "hash": "e21db8872a7519eb",
+    "n_obstacles": 10,
+    "start_goal_m": 5.221,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3713,
+    "safe_area_fraction": 0.4933,
+    "min_gap_m": 1.0316,
+    "obstacles_with_gap_below_1p2m": 0.4
+   },
+   "B": {
+    "hash": "55ee3cda1fafcf74",
+    "n_obstacles": 13,
+    "start_goal_m": 5.221,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4749,
+    "safe_area_fraction": 0.3906,
+    "min_gap_m": 0.8036,
+    "obstacles_with_gap_below_1p2m": 0.6154
+   },
+   "C": {
+    "hash": "3670a6547ce36328",
+    "n_obstacles": 20,
+    "start_goal_m": 5.221,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.895,
+    "safe_area_fraction": 0.5999,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.85
+   }
+  },
+  {
+   "seed": 77100017,
+   "A": {
+    "hash": "06762a75ba8ffd23",
+    "n_obstacles": 8,
+    "start_goal_m": 5.084,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1062,
+    "safe_area_fraction": 0.5155,
+    "min_gap_m": 1.0839,
+    "obstacles_with_gap_below_1p2m": 0.25
+   },
+   "B": {
+    "hash": "369dc57e75a542d1",
+    "n_obstacles": 13,
+    "start_goal_m": 5.084,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6042,
+    "safe_area_fraction": 0.3465,
+    "min_gap_m": 0.8024,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "7396ed7452fb4a01",
+    "n_obstacles": 28,
+    "start_goal_m": 5.084,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.9219,
+    "safe_area_fraction": 0.4519,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   }
+  },
+  {
+   "seed": 77100018,
+   "A": {
+    "hash": "219eba3937c17422",
+    "n_obstacles": 10,
+    "start_goal_m": 5.7522,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3956,
+    "safe_area_fraction": 0.5109,
+    "min_gap_m": 1.1126,
+    "obstacles_with_gap_below_1p2m": 0.3
+   },
+   "B": {
+    "hash": "5a0766c449a4f99d",
+    "n_obstacles": 13,
+    "start_goal_m": 5.7522,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3663,
+    "safe_area_fraction": 0.432,
+    "min_gap_m": 0.8608,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "314d4b1519f17ab7",
+    "n_obstacles": 27,
+    "start_goal_m": 5.7522,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 15.5853,
+    "safe_area_fraction": 0.4495,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.963
+   }
+  },
+  {
+   "seed": 77100019,
+   "A": {
+    "hash": "607573dca583fefd",
+    "n_obstacles": 10,
+    "start_goal_m": 5.0354,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8314,
+    "safe_area_fraction": 0.4713,
+    "min_gap_m": 1.039,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "B": {
+    "hash": "cad1841fbdf36293",
+    "n_obstacles": 11,
+    "start_goal_m": 5.0354,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8314,
+    "safe_area_fraction": 0.4076,
+    "min_gap_m": 0.815,
+    "obstacles_with_gap_below_1p2m": 0.6364
+   },
+   "C": {
+    "hash": "a346808b2a7cc03f",
+    "n_obstacles": 21,
+    "start_goal_m": 5.0354,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2355,
+    "safe_area_fraction": 0.5929,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100020,
+   "A": {
+    "hash": "04b9c18c2b5ae655",
+    "n_obstacles": 11,
+    "start_goal_m": 7.0684,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.0335,
+    "safe_area_fraction": 0.4848,
+    "min_gap_m": 1.0018,
+    "obstacles_with_gap_below_1p2m": 0.4545
+   },
+   "B": {
+    "hash": "6292c726664cd2e5",
+    "n_obstacles": 12,
+    "start_goal_m": 7.0684,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.0749,
+    "safe_area_fraction": 0.4187,
+    "min_gap_m": 0.8494,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "C": {
+    "hash": "6a52ada5f6c60dc4",
+    "n_obstacles": 20,
+    "start_goal_m": 7.0684,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.2826,
+    "safe_area_fraction": 0.6095,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.95
+   }
+  },
+  {
+   "seed": 77100021,
+   "A": {
+    "hash": "5ee71703b632d02e",
+    "n_obstacles": 8,
+    "start_goal_m": 5.1958,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.1355,
+    "safe_area_fraction": 0.5428,
+    "min_gap_m": 1.0898,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "B": {
+    "hash": "bf8fda6cda30ceab",
+    "n_obstacles": 14,
+    "start_goal_m": 5.1958,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9935,
+    "safe_area_fraction": 0.3622,
+    "min_gap_m": 0.8884,
+    "obstacles_with_gap_below_1p2m": 0.9286
+   },
+   "C": {
+    "hash": "6e6751ed7be86fa6",
+    "n_obstacles": 23,
+    "start_goal_m": 5.1958,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2627,
+    "safe_area_fraction": 0.5047,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9565
+   }
+  },
+  {
+   "seed": 77100022,
+   "A": {
+    "hash": "439de45afa00f561",
+    "n_obstacles": 10,
+    "start_goal_m": 5.5575,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3935,
+    "safe_area_fraction": 0.5154,
+    "min_gap_m": 1.0116,
+    "obstacles_with_gap_below_1p2m": 0.4
+   },
+   "B": {
+    "hash": "d55b41a37f0dbda0",
+    "n_obstacles": 14,
+    "start_goal_m": 5.5575,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3935,
+    "safe_area_fraction": 0.3752,
+    "min_gap_m": 0.8274,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "2f501d7a441caa5d",
+    "n_obstacles": 23,
+    "start_goal_m": 5.5575,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.0669,
+    "safe_area_fraction": 0.4923,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8261
+   }
+  },
+  {
+   "seed": 77100023,
+   "A": {
+    "hash": "2a9692f34910a441",
+    "n_obstacles": 7,
+    "start_goal_m": 5.5498,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3435,
+    "safe_area_fraction": 0.5526,
+    "min_gap_m": 1.0127,
+    "obstacles_with_gap_below_1p2m": 0.7143
+   },
+   "B": {
+    "hash": "c349ae82dd859650",
+    "n_obstacles": 12,
+    "start_goal_m": 5.5498,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.3234,
+    "safe_area_fraction": 0.4014,
+    "min_gap_m": 0.8624,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "c653157008053157",
+    "n_obstacles": 21,
+    "start_goal_m": 5.5498,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3642,
+    "safe_area_fraction": 0.534,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8095
+   }
+  },
+  {
+   "seed": 77100025,
+   "A": {
+    "hash": "f859708f76e15bce",
+    "n_obstacles": 10,
+    "start_goal_m": 5.3439,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2441,
+    "safe_area_fraction": 0.5092,
+    "min_gap_m": 1.1103,
+    "obstacles_with_gap_below_1p2m": 0.2
+   },
+   "B": {
+    "hash": "aa8d4883367e1dbe",
+    "n_obstacles": 14,
+    "start_goal_m": 5.3439,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.1855,
+    "safe_area_fraction": 0.3559,
+    "min_gap_m": 0.8479,
+    "obstacles_with_gap_below_1p2m": 0.5714
+   },
+   "C": {
+    "hash": "69534a12f1b2f352",
+    "n_obstacles": 25,
+    "start_goal_m": 5.3439,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1056,
+    "safe_area_fraction": 0.4736,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.96
+   }
+  },
+  {
+   "seed": 77100026,
+   "A": {
+    "hash": "58a3734319438515",
+    "n_obstacles": 8,
+    "start_goal_m": 6.6671,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.2012,
+    "safe_area_fraction": 0.5758,
+    "min_gap_m": 1.01,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "2b9fb5bcf7833a47",
+    "n_obstacles": 15,
+    "start_goal_m": 6.6671,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.1598,
+    "safe_area_fraction": 0.3796,
+    "min_gap_m": 0.8342,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "a35194c06bb3fa9b",
+    "n_obstacles": 21,
+    "start_goal_m": 6.6671,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.4033,
+    "safe_area_fraction": 0.4918,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9524
+   }
+  },
+  {
+   "seed": 77100027,
+   "A": {
+    "hash": "5efb463b5af36d54",
+    "n_obstacles": 8,
+    "start_goal_m": 5.714,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2891,
+    "safe_area_fraction": 0.5598,
+    "min_gap_m": 1.1038,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "7941978e134bd3a6",
+    "n_obstacles": 14,
+    "start_goal_m": 5.714,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.1826,
+    "safe_area_fraction": 0.3952,
+    "min_gap_m": 0.803,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "f3000f1f325860d6",
+    "n_obstacles": 21,
+    "start_goal_m": 5.714,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.5397,
+    "safe_area_fraction": 0.5169,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   }
+  },
+  {
+   "seed": 77100028,
+   "A": {
+    "hash": "01701b9967d7d0c1",
+    "n_obstacles": 11,
+    "start_goal_m": 6.3421,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1912,
+    "safe_area_fraction": 0.506,
+    "min_gap_m": 1.0928,
+    "obstacles_with_gap_below_1p2m": 0.3636
+   },
+   "B": {
+    "hash": "2499bd2a38c2e126",
+    "n_obstacles": 14,
+    "start_goal_m": 6.3421,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.082,
+    "safe_area_fraction": 0.4117,
+    "min_gap_m": 0.8052,
+    "obstacles_with_gap_below_1p2m": 0.6429
+   },
+   "C": {
+    "hash": "2f9fbfe15bc86dbe",
+    "n_obstacles": 27,
+    "start_goal_m": 6.3421,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.6249,
+    "safe_area_fraction": 0.4702,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8519
+   }
+  },
+  {
+   "seed": 77100029,
+   "A": {
+    "hash": "38628522d73b296c",
+    "n_obstacles": 9,
+    "start_goal_m": 6.5743,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5598,
+    "safe_area_fraction": 0.5109,
+    "min_gap_m": 1.2639,
+    "obstacles_with_gap_below_1p2m": 0.0
+   },
+   "B": {
+    "hash": "b4c179c20b590aaf",
+    "n_obstacles": 12,
+    "start_goal_m": 6.5743,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.4749,
+    "safe_area_fraction": 0.4398,
+    "min_gap_m": 0.8483,
+    "obstacles_with_gap_below_1p2m": 0.5833
+   },
+   "C": {
+    "hash": "e9aa305a244e8f5b",
+    "n_obstacles": 22,
+    "start_goal_m": 6.5743,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5598,
+    "safe_area_fraction": 0.5695,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100030,
+   "A": {
+    "hash": "e0e1bc968df4430f",
+    "n_obstacles": 9,
+    "start_goal_m": 6.6785,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.5746,
+    "safe_area_fraction": 0.4851,
+    "min_gap_m": 1.0108,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "cedb6cfc56d47f26",
+    "n_obstacles": 12,
+    "start_goal_m": 6.6785,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 15.8453,
+    "safe_area_fraction": 0.3851,
+    "min_gap_m": 0.9066,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   },
+   "C": {
+    "hash": "3ca2d67816b10edb",
+    "n_obstacles": 20,
+    "start_goal_m": 6.6785,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7799,
+    "safe_area_fraction": 0.5843,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9
+   }
+  },
+  {
+   "seed": 77100031,
+   "A": {
+    "hash": "d43009f89d70eee2",
+    "n_obstacles": 9,
+    "start_goal_m": 5.7993,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8184,
+    "safe_area_fraction": 0.4771,
+    "min_gap_m": 1.0056,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "bcf11d54a98b3062",
+    "n_obstacles": 13,
+    "start_goal_m": 5.7993,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.842,
+    "safe_area_fraction": 0.3296,
+    "min_gap_m": 0.8341,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "c5063d956cd29570",
+    "n_obstacles": 27,
+    "start_goal_m": 5.7993,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.7669,
+    "safe_area_fraction": 0.4455,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8889
+   }
+  },
+  {
+   "seed": 77100032,
+   "A": {
+    "hash": "039c4bafb157b137",
+    "n_obstacles": 9,
+    "start_goal_m": 5.3328,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0157,
+    "safe_area_fraction": 0.5096,
+    "min_gap_m": 1.0492,
+    "obstacles_with_gap_below_1p2m": 0.7778
+   },
+   "B": {
+    "hash": "558164253a245e14",
+    "n_obstacles": 13,
+    "start_goal_m": 5.3328,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6755,
+    "safe_area_fraction": 0.3946,
+    "min_gap_m": 0.8062,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "54a4e4a39a9c3cb3",
+    "n_obstacles": 19,
+    "start_goal_m": 5.3328,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1462,
+    "safe_area_fraction": 0.5917,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8421
+   }
+  },
+  {
+   "seed": 77100034,
+   "A": {
+    "hash": "9345be89cd794913",
+    "n_obstacles": 8,
+    "start_goal_m": 6.2624,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3613,
+    "safe_area_fraction": 0.5308,
+    "min_gap_m": 1.0309,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "0c2a314d9f034b8d",
+    "n_obstacles": 12,
+    "start_goal_m": 6.2624,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9855,
+    "safe_area_fraction": 0.4078,
+    "min_gap_m": 0.8194,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   },
+   "C": {
+    "hash": "36e077ca653b3a00",
+    "n_obstacles": 23,
+    "start_goal_m": 6.2624,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.0539,
+    "safe_area_fraction": 0.5489,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8261
+   }
+  },
+  {
+   "seed": 77100037,
+   "A": {
+    "hash": "0611d9097ca5b3bd",
+    "n_obstacles": 9,
+    "start_goal_m": 5.8006,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5512,
+    "safe_area_fraction": 0.5296,
+    "min_gap_m": 1.0013,
+    "obstacles_with_gap_below_1p2m": 0.8889
+   },
+   "B": {
+    "hash": "1efe36600b47aebb",
+    "n_obstacles": 12,
+    "start_goal_m": 5.8006,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 21.356,
+    "safe_area_fraction": 0.4301,
+    "min_gap_m": 0.8376,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   },
+   "C": {
+    "hash": "a9180da684791d3f",
+    "n_obstacles": 22,
+    "start_goal_m": 5.8006,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7228,
+    "safe_area_fraction": 0.4804,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100042,
+   "A": {
+    "hash": "6531a9096d31fb51",
+    "n_obstacles": 9,
+    "start_goal_m": 5.7225,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6184,
+    "safe_area_fraction": 0.5186,
+    "min_gap_m": 1.1408,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "750acdc552c18360",
+    "n_obstacles": 13,
+    "start_goal_m": 5.7225,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8234,
+    "safe_area_fraction": 0.412,
+    "min_gap_m": 0.8742,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "862396a11041ddb3",
+    "n_obstacles": 23,
+    "start_goal_m": 5.7225,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7062,
+    "safe_area_fraction": 0.5546,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.913
+   }
+  },
+  {
+   "seed": 77100044,
+   "A": {
+    "hash": "7410851d7402c6ff",
+    "n_obstacles": 9,
+    "start_goal_m": 5.7738,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6799,
+    "safe_area_fraction": 0.4657,
+    "min_gap_m": 1.0979,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "7e9f5417e43fa797",
+    "n_obstacles": 12,
+    "start_goal_m": 5.7738,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.1406,
+    "safe_area_fraction": 0.3715,
+    "min_gap_m": 0.8081,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   },
+   "C": {
+    "hash": "a425739a0ff2af48",
+    "n_obstacles": 20,
+    "start_goal_m": 5.7738,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.9004,
+    "safe_area_fraction": 0.5788,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.95
+   }
+  },
+  {
+   "seed": 77100046,
+   "A": {
+    "hash": "4d641ec13070dfbf",
+    "n_obstacles": 9,
+    "start_goal_m": 5.0085,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8956,
+    "safe_area_fraction": 0.516,
+    "min_gap_m": 1.1467,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "eb9c409eb6b80e15",
+    "n_obstacles": 12,
+    "start_goal_m": 5.0085,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8956,
+    "safe_area_fraction": 0.385,
+    "min_gap_m": 0.9105,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "C": {
+    "hash": "71a8ce657b4654ce",
+    "n_obstacles": 24,
+    "start_goal_m": 5.0085,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5684,
+    "safe_area_fraction": 0.4567,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.7917
+   }
+  },
+  {
+   "seed": 77100048,
+   "A": {
+    "hash": "27db365aa64d0c85",
+    "n_obstacles": 9,
+    "start_goal_m": 5.2907,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6198,
+    "safe_area_fraction": 0.5163,
+    "min_gap_m": 1.1113,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "6ac5641a889b4d05",
+    "n_obstacles": 12,
+    "start_goal_m": 5.2907,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.2397,
+    "safe_area_fraction": 0.4412,
+    "min_gap_m": 0.8163,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "C": {
+    "hash": "f94c77d612623263",
+    "n_obstacles": 28,
+    "start_goal_m": 5.2907,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0926,
+    "safe_area_fraction": 0.4748,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9643
+   }
+  },
+  {
+   "seed": 77100049,
+   "A": {
+    "hash": "915410e2a28b0c24",
+    "n_obstacles": 10,
+    "start_goal_m": 5.5516,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3583,
+    "safe_area_fraction": 0.4853,
+    "min_gap_m": 1.0439,
+    "obstacles_with_gap_below_1p2m": 0.7
+   },
+   "B": {
+    "hash": "606b2dd8dccf342c",
+    "n_obstacles": 15,
+    "start_goal_m": 5.5516,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5835,
+    "safe_area_fraction": 0.3365,
+    "min_gap_m": 0.8175,
+    "obstacles_with_gap_below_1p2m": 0.7333
+   },
+   "C": {
+    "hash": "545f8518daeb0211",
+    "n_obstacles": 21,
+    "start_goal_m": 5.5516,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.5225,
+    "safe_area_fraction": 0.5501,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8095
+   }
+  },
+  {
+   "seed": 77100050,
+   "A": {
+    "hash": "1f901985a9061e8c",
+    "n_obstacles": 8,
+    "start_goal_m": 5.5508,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4648,
+    "safe_area_fraction": 0.5368,
+    "min_gap_m": 1.0122,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "4ef3b950689e2d13",
+    "n_obstacles": 12,
+    "start_goal_m": 5.5508,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4648,
+    "safe_area_fraction": 0.4131,
+    "min_gap_m": 0.8197,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "C": {
+    "hash": "761fdd2d000bc34b",
+    "n_obstacles": 26,
+    "start_goal_m": 5.5508,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4062,
+    "safe_area_fraction": 0.4129,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   }
+  },
+  {
+   "seed": 77100052,
+   "A": {
+    "hash": "c5522010b802b9c7",
+    "n_obstacles": 11,
+    "start_goal_m": 5.6822,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3926,
+    "safe_area_fraction": 0.5004,
+    "min_gap_m": 1.0214,
+    "obstacles_with_gap_below_1p2m": 0.5455
+   },
+   "B": {
+    "hash": "4c98396a672389d9",
+    "n_obstacles": 14,
+    "start_goal_m": 5.6822,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5876,
+    "safe_area_fraction": 0.4056,
+    "min_gap_m": 0.854,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "153d00dca9788a30",
+    "n_obstacles": 23,
+    "start_goal_m": 5.6822,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 15.264,
+    "safe_area_fraction": 0.4702,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.913
+   }
+  },
+  {
+   "seed": 77100053,
+   "A": {
+    "hash": "0515b442e2994133",
+    "n_obstacles": 9,
+    "start_goal_m": 5.4856,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6491,
+    "safe_area_fraction": 0.4904,
+    "min_gap_m": 1.0803,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "ab957adc10ac0b1a",
+    "n_obstacles": 13,
+    "start_goal_m": 5.4856,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.7997,
+    "safe_area_fraction": 0.3722,
+    "min_gap_m": 0.8532,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "f81573504001df51",
+    "n_obstacles": 26,
+    "start_goal_m": 5.4856,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 14.1841,
+    "safe_area_fraction": 0.4572,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   }
+  },
+  {
+   "seed": 77100054,
+   "A": {
+    "hash": "5945a96049de540e",
+    "n_obstacles": 9,
+    "start_goal_m": 5.4829,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2192,
+    "safe_area_fraction": 0.522,
+    "min_gap_m": 1.0978,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "520d5056fbe5be49",
+    "n_obstacles": 13,
+    "start_goal_m": 5.4829,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.6719,
+    "safe_area_fraction": 0.3991,
+    "min_gap_m": 0.8045,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "2e1a3887f051e26b",
+    "n_obstacles": 22,
+    "start_goal_m": 5.4829,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.592,
+    "safe_area_fraction": 0.4835,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100055,
+   "A": {
+    "hash": "2513ef87af74300f",
+    "n_obstacles": 8,
+    "start_goal_m": 5.8937,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8012,
+    "safe_area_fraction": 0.5514,
+    "min_gap_m": 1.016,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "67727add8c4f340e",
+    "n_obstacles": 13,
+    "start_goal_m": 5.8937,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.7326,
+    "safe_area_fraction": 0.3813,
+    "min_gap_m": 0.8446,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "50e1fc988793cdc8",
+    "n_obstacles": 24,
+    "start_goal_m": 5.8937,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8305,
+    "safe_area_fraction": 0.5265,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   }
+  },
+  {
+   "seed": 77100057,
+   "A": {
+    "hash": "21388d8b29523e44",
+    "n_obstacles": 9,
+    "start_goal_m": 5.3551,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.3004,
+    "safe_area_fraction": 0.5293,
+    "min_gap_m": 1.0031,
+    "obstacles_with_gap_below_1p2m": 0.7778
+   },
+   "B": {
+    "hash": "a8a0c78ca6e42afe",
+    "n_obstacles": 15,
+    "start_goal_m": 5.3551,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8613,
+    "safe_area_fraction": 0.3943,
+    "min_gap_m": 0.8408,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "C": {
+    "hash": "d75549fbf94f1f4b",
+    "n_obstacles": 21,
+    "start_goal_m": 5.3551,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5006,
+    "safe_area_fraction": 0.5579,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9524
+   }
+  },
+  {
+   "seed": 77100059,
+   "A": {
+    "hash": "4df3e6a50280103c",
+    "n_obstacles": 9,
+    "start_goal_m": 6.9826,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9926,
+    "safe_area_fraction": 0.5061,
+    "min_gap_m": 1.0275,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "999ffe26958ec05a",
+    "n_obstacles": 13,
+    "start_goal_m": 6.9826,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.2926,
+    "safe_area_fraction": 0.4041,
+    "min_gap_m": 0.9072,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "f361ed13fcdb0ae3",
+    "n_obstacles": 23,
+    "start_goal_m": 6.9826,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.2675,
+    "safe_area_fraction": 0.5681,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.913
+   }
+  },
+  {
+   "seed": 77100060,
+   "A": {
+    "hash": "93d8c9ee1221ae5f",
+    "n_obstacles": 8,
+    "start_goal_m": 5.9762,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.742,
+    "safe_area_fraction": 0.5352,
+    "min_gap_m": 1.0395,
+    "obstacles_with_gap_below_1p2m": 0.875
+   },
+   "B": {
+    "hash": "984f549216c4e103",
+    "n_obstacles": 11,
+    "start_goal_m": 5.9762,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8891,
+    "safe_area_fraction": 0.4397,
+    "min_gap_m": 0.8799,
+    "obstacles_with_gap_below_1p2m": 0.4545
+   },
+   "C": {
+    "hash": "f120599d5173d06f",
+    "n_obstacles": 25,
+    "start_goal_m": 5.9762,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.6613,
+    "safe_area_fraction": 0.5239,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.92
+   }
+  },
+  {
+   "seed": 77100061,
+   "A": {
+    "hash": "56f0b28e9ae6b2ed",
+    "n_obstacles": 10,
+    "start_goal_m": 5.8455,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8048,
+    "safe_area_fraction": 0.4535,
+    "min_gap_m": 1.0022,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "2b3197eda430b50c",
+    "n_obstacles": 13,
+    "start_goal_m": 5.8455,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.2512,
+    "safe_area_fraction": 0.3817,
+    "min_gap_m": 0.8729,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "6872d3b96d1c0894",
+    "n_obstacles": 26,
+    "start_goal_m": 5.8455,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4826,
+    "safe_area_fraction": 0.5152,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8846
+   }
+  },
+  {
+   "seed": 77100063,
+   "A": {
+    "hash": "e246d6307b33defd",
+    "n_obstacles": 10,
+    "start_goal_m": 5.3601,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4284,
+    "safe_area_fraction": 0.48,
+    "min_gap_m": 1.063,
+    "obstacles_with_gap_below_1p2m": 0.6
+   },
+   "B": {
+    "hash": "4b21f10a17a52b2b",
+    "n_obstacles": 14,
+    "start_goal_m": 5.3601,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3784,
+    "safe_area_fraction": 0.3913,
+    "min_gap_m": 0.8287,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "422fb4e849445d28",
+    "n_obstacles": 24,
+    "start_goal_m": 5.3601,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8491,
+    "safe_area_fraction": 0.4764,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9583
+   }
+  },
+  {
+   "seed": 77100064,
+   "A": {
+    "hash": "bb749c63d567d6a5",
+    "n_obstacles": 9,
+    "start_goal_m": 5.5573,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4012,
+    "safe_area_fraction": 0.5211,
+    "min_gap_m": 1.1193,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "95801c575b2fbe61",
+    "n_obstacles": 13,
+    "start_goal_m": 5.5573,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7299,
+    "safe_area_fraction": 0.4143,
+    "min_gap_m": 0.805,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "c3c198d23a9626b4",
+    "n_obstacles": 26,
+    "start_goal_m": 5.5573,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6385,
+    "safe_area_fraction": 0.4406,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9615
+   }
+  },
+  {
+   "seed": 77100066,
+   "A": {
+    "hash": "bcca2494c6e064f8",
+    "n_obstacles": 10,
+    "start_goal_m": 6.5649,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1397,
+    "safe_area_fraction": 0.5228,
+    "min_gap_m": 1.1698,
+    "obstacles_with_gap_below_1p2m": 0.2
+   },
+   "B": {
+    "hash": "9d3fe0bf897b98e6",
+    "n_obstacles": 14,
+    "start_goal_m": 6.5649,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2276,
+    "safe_area_fraction": 0.37,
+    "min_gap_m": 0.833,
+    "obstacles_with_gap_below_1p2m": 0.7143
+   },
+   "C": {
+    "hash": "4e34717478a8097a",
+    "n_obstacles": 26,
+    "start_goal_m": 6.5649,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7755,
+    "safe_area_fraction": 0.4963,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100067,
+   "A": {
+    "hash": "a9e9d0802d3f6998",
+    "n_obstacles": 8,
+    "start_goal_m": 5.4723,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3728,
+    "safe_area_fraction": 0.5532,
+    "min_gap_m": 1.0551,
+    "obstacles_with_gap_below_1p2m": 0.875
+   },
+   "B": {
+    "hash": "9d2c3adbdf7b8f97",
+    "n_obstacles": 14,
+    "start_goal_m": 5.4723,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7619,
+    "safe_area_fraction": 0.3996,
+    "min_gap_m": 0.8123,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "b575cecf33e8af75",
+    "n_obstacles": 20,
+    "start_goal_m": 5.4723,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6627,
+    "safe_area_fraction": 0.5882,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.85
+   }
+  },
+  {
+   "seed": 77100068,
+   "A": {
+    "hash": "b4111131cbad314a",
+    "n_obstacles": 11,
+    "start_goal_m": 5.4925,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6406,
+    "safe_area_fraction": 0.4691,
+    "min_gap_m": 1.035,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "f709e41e6bfeee93",
+    "n_obstacles": 14,
+    "start_goal_m": 5.4925,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.574,
+    "safe_area_fraction": 0.3394,
+    "min_gap_m": 0.8311,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "b7f5eee21c8df7c1",
+    "n_obstacles": 24,
+    "start_goal_m": 5.4925,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3477,
+    "safe_area_fraction": 0.4725,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9583
+   }
+  },
+  {
+   "seed": 77100070,
+   "A": {
+    "hash": "3474fa8d0f14f0b7",
+    "n_obstacles": 9,
+    "start_goal_m": 5.2252,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.7707,
+    "safe_area_fraction": 0.5253,
+    "min_gap_m": 1.0515,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "b9036c41023fdb05",
+    "n_obstacles": 13,
+    "start_goal_m": 5.2252,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7527,
+    "safe_area_fraction": 0.3971,
+    "min_gap_m": 0.8009,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "4ef9aa975f5cfe56",
+    "n_obstacles": 23,
+    "start_goal_m": 5.2252,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.6983,
+    "safe_area_fraction": 0.4793,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.913
+   }
+  },
+  {
+   "seed": 77100071,
+   "A": {
+    "hash": "fb45eb2197d9584d",
+    "n_obstacles": 9,
+    "start_goal_m": 5.3734,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0213,
+    "safe_area_fraction": 0.5037,
+    "min_gap_m": 1.0219,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "4d87899012278ac7",
+    "n_obstacles": 14,
+    "start_goal_m": 5.3734,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.8169,
+    "safe_area_fraction": 0.3752,
+    "min_gap_m": 0.8059,
+    "obstacles_with_gap_below_1p2m": 0.9286
+   },
+   "C": {
+    "hash": "5f8088723b4c9b4c",
+    "n_obstacles": 26,
+    "start_goal_m": 5.3734,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.9906,
+    "safe_area_fraction": 0.474,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   }
+  },
+  {
+   "seed": 77100073,
+   "A": {
+    "hash": "2b19d7cdafcacf64",
+    "n_obstacles": 8,
+    "start_goal_m": 6.5344,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6962,
+    "safe_area_fraction": 0.5294,
+    "min_gap_m": 1.0987,
+    "obstacles_with_gap_below_1p2m": 0.25
+   },
+   "B": {
+    "hash": "3461537896432e14",
+    "n_obstacles": 12,
+    "start_goal_m": 6.5344,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.0433,
+    "safe_area_fraction": 0.3961,
+    "min_gap_m": 0.845,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   },
+   "C": {
+    "hash": "5e7be1b582a54be7",
+    "n_obstacles": 26,
+    "start_goal_m": 6.5344,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.0426,
+    "safe_area_fraction": 0.4794,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8077
+   }
+  },
+  {
+   "seed": 77100075,
+   "A": {
+    "hash": "003b19588aa97165",
+    "n_obstacles": 9,
+    "start_goal_m": 5.0504,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2006,
+    "safe_area_fraction": 0.5037,
+    "min_gap_m": 1.0354,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "e28720602bdf3571",
+    "n_obstacles": 13,
+    "start_goal_m": 5.0504,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1341,
+    "safe_area_fraction": 0.3829,
+    "min_gap_m": 0.8177,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "99170f8c98e24446",
+    "n_obstacles": 19,
+    "start_goal_m": 5.0504,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.242,
+    "safe_area_fraction": 0.6139,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100077,
+   "A": {
+    "hash": "af3d29e523dccd04",
+    "n_obstacles": 7,
+    "start_goal_m": 5.2778,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1349,
+    "safe_area_fraction": 0.5348,
+    "min_gap_m": 1.0537,
+    "obstacles_with_gap_below_1p2m": 0.2857
+   },
+   "B": {
+    "hash": "20ab6d98985c6c1d",
+    "n_obstacles": 13,
+    "start_goal_m": 5.2778,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1349,
+    "safe_area_fraction": 0.3937,
+    "min_gap_m": 0.8407,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "e31598cc716b80be",
+    "n_obstacles": 23,
+    "start_goal_m": 5.2778,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.0805,
+    "safe_area_fraction": 0.4675,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8261
+   }
+  },
+  {
+   "seed": 77100078,
+   "A": {
+    "hash": "f77026a038bc1c54",
+    "n_obstacles": 9,
+    "start_goal_m": 5.4573,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.377,
+    "safe_area_fraction": 0.5483,
+    "min_gap_m": 1.0918,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "bc8aee42ffdd6a4a",
+    "n_obstacles": 12,
+    "start_goal_m": 5.4573,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3477,
+    "safe_area_fraction": 0.4261,
+    "min_gap_m": 0.8305,
+    "obstacles_with_gap_below_1p2m": 0.5833
+   },
+   "C": {
+    "hash": "1f3ada01c07ef943",
+    "n_obstacles": 26,
+    "start_goal_m": 5.4573,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.1406,
+    "safe_area_fraction": 0.421,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9615
+   }
+  },
+  {
+   "seed": 77100080,
+   "A": {
+    "hash": "3513198a63fc29ce",
+    "n_obstacles": 8,
+    "start_goal_m": 5.3516,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7441,
+    "safe_area_fraction": 0.5376,
+    "min_gap_m": 1.0599,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "B": {
+    "hash": "afad56b5471ba8fe",
+    "n_obstacles": 12,
+    "start_goal_m": 5.3516,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 18.5323,
+    "safe_area_fraction": 0.4044,
+    "min_gap_m": 0.8095,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   },
+   "C": {
+    "hash": "e0a2a10057c11175",
+    "n_obstacles": 24,
+    "start_goal_m": 5.3516,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2577,
+    "safe_area_fraction": 0.4865,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   }
+  },
+  {
+   "seed": 77100082,
+   "A": {
+    "hash": "e38899dc63b25ca5",
+    "n_obstacles": 10,
+    "start_goal_m": 5.9151,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 16.2054,
+    "safe_area_fraction": 0.4629,
+    "min_gap_m": 1.0127,
+    "obstacles_with_gap_below_1p2m": 0.9
+   },
+   "B": {
+    "hash": "853f8ff99ecbde99",
+    "n_obstacles": 13,
+    "start_goal_m": 5.9151,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.4855,
+    "safe_area_fraction": 0.4183,
+    "min_gap_m": 0.8073,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "2bff5b2ac25b999b",
+    "n_obstacles": 21,
+    "start_goal_m": 5.9151,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.4583,
+    "safe_area_fraction": 0.5405,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   }
+  },
+  {
+   "seed": 77100083,
+   "A": {
+    "hash": "b2c0fe1710cf4a87",
+    "n_obstacles": 10,
+    "start_goal_m": 5.8599,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7462,
+    "safe_area_fraction": 0.4826,
+    "min_gap_m": 1.0167,
+    "obstacles_with_gap_below_1p2m": 0.7
+   },
+   "B": {
+    "hash": "37c7400cf2dc8246",
+    "n_obstacles": 15,
+    "start_goal_m": 5.8599,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.4947,
+    "safe_area_fraction": 0.3467,
+    "min_gap_m": 0.8078,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "4b72c911880a1848",
+    "n_obstacles": 30,
+    "start_goal_m": 5.8599,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.637,
+    "safe_area_fraction": 0.4461,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9
+   }
+  },
+  {
+   "seed": 77100084,
+   "A": {
+    "hash": "fecc679bcb5a6bf8",
+    "n_obstacles": 10,
+    "start_goal_m": 5.8087,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2734,
+    "safe_area_fraction": 0.4738,
+    "min_gap_m": 1.02,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "c9392c6adc7da403",
+    "n_obstacles": 11,
+    "start_goal_m": 5.8087,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7456,
+    "safe_area_fraction": 0.372,
+    "min_gap_m": 0.8953,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   },
+   "C": {
+    "hash": "afeeee74152e62c8",
+    "n_obstacles": 23,
+    "start_goal_m": 5.8087,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7456,
+    "safe_area_fraction": 0.5082,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.7826
+   }
+  },
+  {
+   "seed": 77100085,
+   "A": {
+    "hash": "d3e149214f535a3e",
+    "n_obstacles": 9,
+    "start_goal_m": 5.8756,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8971,
+    "safe_area_fraction": 0.4993,
+    "min_gap_m": 1.0369,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "da9e437ef04828c4",
+    "n_obstacles": 13,
+    "start_goal_m": 5.8756,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0627,
+    "safe_area_fraction": 0.3777,
+    "min_gap_m": 0.8018,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "771b28c0af1dbdbf",
+    "n_obstacles": 23,
+    "start_goal_m": 5.8756,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5657,
+    "safe_area_fraction": 0.4593,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.913
+   }
+  },
+  {
+   "seed": 77100086,
+   "A": {
+    "hash": "998c343d7153dbd9",
+    "n_obstacles": 8,
+    "start_goal_m": 5.0613,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.932,
+    "safe_area_fraction": 0.5645,
+    "min_gap_m": 1.0589,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "8089954b38c7600a",
+    "n_obstacles": 13,
+    "start_goal_m": 5.0613,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.0255,
+    "safe_area_fraction": 0.3937,
+    "min_gap_m": 0.8641,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "ac417fc1283de308",
+    "n_obstacles": 24,
+    "start_goal_m": 5.0613,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.932,
+    "safe_area_fraction": 0.5151,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.875
+   }
+  },
+  {
+   "seed": 77100088,
+   "A": {
+    "hash": "b305c2f8226b6ba8",
+    "n_obstacles": 7,
+    "start_goal_m": 6.2682,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1083,
+    "safe_area_fraction": 0.54,
+    "min_gap_m": 1.3451,
+    "obstacles_with_gap_below_1p2m": 0.0
+   },
+   "B": {
+    "hash": "914e3316e6f3c13a",
+    "n_obstacles": 12,
+    "start_goal_m": 6.2682,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.9648,
+    "safe_area_fraction": 0.3983,
+    "min_gap_m": 0.8227,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   },
+   "C": {
+    "hash": "422ade0dd1827a6d",
+    "n_obstacles": 29,
+    "start_goal_m": 6.2682,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0205,
+    "safe_area_fraction": 0.4392,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8966
+   }
+  },
+  {
+   "seed": 77100089,
+   "A": {
+    "hash": "9207cdd7dd1ae782",
+    "n_obstacles": 10,
+    "start_goal_m": 6.5647,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5835,
+    "safe_area_fraction": 0.5031,
+    "min_gap_m": 1.035,
+    "obstacles_with_gap_below_1p2m": 0.4
+   },
+   "B": {
+    "hash": "17067c0c1b535650",
+    "n_obstacles": 15,
+    "start_goal_m": 6.5647,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.6462,
+    "safe_area_fraction": 0.3479,
+    "min_gap_m": 0.9221,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "3119b1a3f8038883",
+    "n_obstacles": 22,
+    "start_goal_m": 6.5647,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.4912,
+    "safe_area_fraction": 0.5236,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8182
+   }
+  },
+  {
+   "seed": 77100090,
+   "A": {
+    "hash": "7032744ee418e420",
+    "n_obstacles": 9,
+    "start_goal_m": 6.7511,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8426,
+    "safe_area_fraction": 0.5232,
+    "min_gap_m": 1.0754,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "c61ed6aa972387d3",
+    "n_obstacles": 14,
+    "start_goal_m": 6.7511,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.0104,
+    "safe_area_fraction": 0.3776,
+    "min_gap_m": 0.821,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "ec86403fc52dd265",
+    "n_obstacles": 24,
+    "start_goal_m": 6.7511,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.2527,
+    "safe_area_fraction": 0.5026,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.875
+   }
+  },
+  {
+   "seed": 77100092,
+   "A": {
+    "hash": "e022e4bcf7f67219",
+    "n_obstacles": 8,
+    "start_goal_m": 5.564,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4956,
+    "safe_area_fraction": 0.5109,
+    "min_gap_m": 1.0397,
+    "obstacles_with_gap_below_1p2m": 0.25
+   },
+   "B": {
+    "hash": "7dd3e6e1c56d1b9b",
+    "n_obstacles": 13,
+    "start_goal_m": 5.564,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4956,
+    "safe_area_fraction": 0.368,
+    "min_gap_m": 0.8138,
+    "obstacles_with_gap_below_1p2m": 0.6923
+   },
+   "C": {
+    "hash": "3be68107eb5d1c44",
+    "n_obstacles": 20,
+    "start_goal_m": 5.564,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.3154,
+    "safe_area_fraction": 0.5778,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9
+   }
+  },
+  {
+   "seed": 77100095,
+   "A": {
+    "hash": "7a5bf00fab7d86cc",
+    "n_obstacles": 8,
+    "start_goal_m": 5.5809,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4056,
+    "safe_area_fraction": 0.5453,
+    "min_gap_m": 1.1087,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "c044d37170aff276",
+    "n_obstacles": 11,
+    "start_goal_m": 5.5809,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5556,
+    "safe_area_fraction": 0.443,
+    "min_gap_m": 0.8793,
+    "obstacles_with_gap_below_1p2m": 0.4545
+   },
+   "C": {
+    "hash": "aabcd13d4e8786fb",
+    "n_obstacles": 22,
+    "start_goal_m": 5.5809,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4056,
+    "safe_area_fraction": 0.5358,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100096,
+   "A": {
+    "hash": "90587bf677798f6e",
+    "n_obstacles": 9,
+    "start_goal_m": 6.6136,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7048,
+    "safe_area_fraction": 0.4956,
+    "min_gap_m": 1.078,
+    "obstacles_with_gap_below_1p2m": 0.3333
+   },
+   "B": {
+    "hash": "6a55d2482e086a50",
+    "n_obstacles": 13,
+    "start_goal_m": 6.6136,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.137,
+    "safe_area_fraction": 0.3787,
+    "min_gap_m": 0.8071,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "4857b0eb8f7a3a47",
+    "n_obstacles": 27,
+    "start_goal_m": 6.6136,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.587,
+    "safe_area_fraction": 0.4477,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8519
+   }
+  },
+  {
+   "seed": 77100098,
+   "A": {
+    "hash": "cf8fe6ea52ad0af8",
+    "n_obstacles": 10,
+    "start_goal_m": 5.1119,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.6462,
+    "safe_area_fraction": 0.4759,
+    "min_gap_m": 1.0031,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "B": {
+    "hash": "c2667b26ae829372",
+    "n_obstacles": 12,
+    "start_goal_m": 5.1119,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 14.406,
+    "safe_area_fraction": 0.4066,
+    "min_gap_m": 0.8294,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "28f49a49302904f4",
+    "n_obstacles": 23,
+    "start_goal_m": 5.1119,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4077,
+    "safe_area_fraction": 0.5184,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8696
+   }
+  },
+  {
+   "seed": 77100103,
+   "A": {
+    "hash": "6b31e3a1775a965b",
+    "n_obstacles": 10,
+    "start_goal_m": 5.0062,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.542,
+    "safe_area_fraction": 0.4755,
+    "min_gap_m": 1.0454,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "aa48a5a9a874e3a1",
+    "n_obstacles": 15,
+    "start_goal_m": 5.0062,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1698,
+    "safe_area_fraction": 0.3448,
+    "min_gap_m": 0.8378,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "0367752b0d7655d8",
+    "n_obstacles": 25,
+    "start_goal_m": 5.0062,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.6198,
+    "safe_area_fraction": 0.557,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.88
+   }
+  },
+  {
+   "seed": 77100104,
+   "A": {
+    "hash": "896ad275b12134b3",
+    "n_obstacles": 10,
+    "start_goal_m": 6.7025,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.9962,
+    "safe_area_fraction": 0.4844,
+    "min_gap_m": 1.0855,
+    "obstacles_with_gap_below_1p2m": 0.6
+   },
+   "B": {
+    "hash": "7a32640991acd150",
+    "n_obstacles": 14,
+    "start_goal_m": 6.7025,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.0361,
+    "safe_area_fraction": 0.3832,
+    "min_gap_m": 0.812,
+    "obstacles_with_gap_below_1p2m": 0.7143
+   },
+   "C": {
+    "hash": "0c0b2f8b4b8067ba",
+    "n_obstacles": 22,
+    "start_goal_m": 6.7025,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.9412,
+    "safe_area_fraction": 0.5471,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100105,
+   "A": {
+    "hash": "6c422f4d453455f4",
+    "n_obstacles": 10,
+    "start_goal_m": 5.4964,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7527,
+    "safe_area_fraction": 0.4806,
+    "min_gap_m": 1.1075,
+    "obstacles_with_gap_below_1p2m": 0.4
+   },
+   "B": {
+    "hash": "3e99d3cc34379c25",
+    "n_obstacles": 14,
+    "start_goal_m": 5.4964,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8406,
+    "safe_area_fraction": 0.382,
+    "min_gap_m": 0.8226,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "4f07e173b2734235",
+    "n_obstacles": 25,
+    "start_goal_m": 5.4964,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1376,
+    "safe_area_fraction": 0.524,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.88
+   }
+  },
+  {
+   "seed": 77100106,
+   "A": {
+    "hash": "54b74bcc113aeaec",
+    "n_obstacles": 8,
+    "start_goal_m": 5.4675,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4163,
+    "safe_area_fraction": 0.5569,
+    "min_gap_m": 1.1227,
+    "obstacles_with_gap_below_1p2m": 0.875
+   },
+   "B": {
+    "hash": "0a4e983d19443326",
+    "n_obstacles": 13,
+    "start_goal_m": 5.4675,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.237,
+    "safe_area_fraction": 0.3896,
+    "min_gap_m": 0.801,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "6038077af63fa712",
+    "n_obstacles": 21,
+    "start_goal_m": 5.4675,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4991,
+    "safe_area_fraction": 0.5651,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100107,
+   "A": {
+    "hash": "d2f0c3980917f123",
+    "n_obstacles": 9,
+    "start_goal_m": 5.0181,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.7891,
+    "safe_area_fraction": 0.5188,
+    "min_gap_m": 1.0258,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "4f37f0f6b4bd8ea3",
+    "n_obstacles": 13,
+    "start_goal_m": 5.0181,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8648,
+    "safe_area_fraction": 0.3884,
+    "min_gap_m": 0.8256,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "32d6fc2ef0d06dfa",
+    "n_obstacles": 23,
+    "start_goal_m": 5.0181,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8355,
+    "safe_area_fraction": 0.556,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9565
+   }
+  },
+  {
+   "seed": 77100108,
+   "A": {
+    "hash": "f54faf12b33e039e",
+    "n_obstacles": 8,
+    "start_goal_m": 5.3598,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1971,
+    "safe_area_fraction": 0.5753,
+    "min_gap_m": 1.0256,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "1329d38256fb195f",
+    "n_obstacles": 14,
+    "start_goal_m": 5.3598,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1971,
+    "safe_area_fraction": 0.4057,
+    "min_gap_m": 0.8058,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "c4d21033b6959c47",
+    "n_obstacles": 22,
+    "start_goal_m": 5.3598,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.8669,
+    "safe_area_fraction": 0.5232,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100109,
+   "A": {
+    "hash": "291bcb8c338859bd",
+    "n_obstacles": 10,
+    "start_goal_m": 6.3297,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8113,
+    "safe_area_fraction": 0.4753,
+    "min_gap_m": 1.1182,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "7e32850d4664c0d8",
+    "n_obstacles": 16,
+    "start_goal_m": 6.3297,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.782,
+    "safe_area_fraction": 0.3431,
+    "min_gap_m": 0.8408,
+    "obstacles_with_gap_below_1p2m": 0.9375
+   },
+   "C": {
+    "hash": "e82cd5d8c30e1606",
+    "n_obstacles": 23,
+    "start_goal_m": 6.3297,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.6299,
+    "safe_area_fraction": 0.522,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.913
+   }
+  },
+  {
+   "seed": 77100110,
+   "A": {
+    "hash": "9c3437902f2ddd9a",
+    "n_obstacles": 10,
+    "start_goal_m": 5.8396,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3527,
+    "safe_area_fraction": 0.464,
+    "min_gap_m": 1.0122,
+    "obstacles_with_gap_below_1p2m": 0.9
+   },
+   "B": {
+    "hash": "09b08ff516d4fb68",
+    "n_obstacles": 12,
+    "start_goal_m": 5.8396,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5062,
+    "safe_area_fraction": 0.3612,
+    "min_gap_m": 0.8129,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   },
+   "C": {
+    "hash": "6321223f59b9eaa1",
+    "n_obstacles": 20,
+    "start_goal_m": 5.8396,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.7554,
+    "safe_area_fraction": 0.5114,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.85
+   }
+  },
+  {
+   "seed": 77100111,
+   "A": {
+    "hash": "abbed21250116f4c",
+    "n_obstacles": 8,
+    "start_goal_m": 5.8814,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.337,
+    "safe_area_fraction": 0.5373,
+    "min_gap_m": 1.1141,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "2827f177a3ba012a",
+    "n_obstacles": 12,
+    "start_goal_m": 5.8814,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8527,
+    "safe_area_fraction": 0.4323,
+    "min_gap_m": 0.8084,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "C": {
+    "hash": "67b9776e75ba0d17",
+    "n_obstacles": 23,
+    "start_goal_m": 5.8814,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.2397,
+    "safe_area_fraction": 0.5466,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.913
+   }
+  },
+  {
+   "seed": 77100112,
+   "A": {
+    "hash": "448d40d566f51513",
+    "n_obstacles": 8,
+    "start_goal_m": 5.4332,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7906,
+    "safe_area_fraction": 0.5521,
+    "min_gap_m": 1.0216,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "97e1c610b4b7a7a4",
+    "n_obstacles": 14,
+    "start_goal_m": 5.4332,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0864,
+    "safe_area_fraction": 0.3905,
+    "min_gap_m": 0.8156,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "36e39021d9fc0d99",
+    "n_obstacles": 22,
+    "start_goal_m": 5.4332,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4178,
+    "safe_area_fraction": 0.4513,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100113,
+   "A": {
+    "hash": "72af37940a6d0ff7",
+    "n_obstacles": 7,
+    "start_goal_m": 6.3475,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3477,
+    "safe_area_fraction": 0.5615,
+    "min_gap_m": 1.4302,
+    "obstacles_with_gap_below_1p2m": 0.0
+   },
+   "B": {
+    "hash": "2498778fa1f3c1f7",
+    "n_obstacles": 15,
+    "start_goal_m": 6.3475,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.4648,
+    "safe_area_fraction": 0.3165,
+    "min_gap_m": 0.861,
+    "obstacles_with_gap_below_1p2m": 0.9333
+   },
+   "C": {
+    "hash": "b263a712ac2d7617",
+    "n_obstacles": 24,
+    "start_goal_m": 6.3475,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3477,
+    "safe_area_fraction": 0.5188,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.7917
+   }
+  },
+  {
+   "seed": 77100114,
+   "A": {
+    "hash": "a224d59431af84d5",
+    "n_obstacles": 11,
+    "start_goal_m": 5.9861,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7249,
+    "safe_area_fraction": 0.4721,
+    "min_gap_m": 1.0429,
+    "obstacles_with_gap_below_1p2m": 0.5455
+   },
+   "B": {
+    "hash": "348749950ef217a7",
+    "n_obstacles": 13,
+    "start_goal_m": 5.9861,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.9146,
+    "safe_area_fraction": 0.3963,
+    "min_gap_m": 0.861,
+    "obstacles_with_gap_below_1p2m": 0.6154
+   },
+   "C": {
+    "hash": "91430a7376403ad3",
+    "n_obstacles": 26,
+    "start_goal_m": 5.9861,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.8548,
+    "safe_area_fraction": 0.4734,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8077
+   }
+  },
+  {
+   "seed": 77100116,
+   "A": {
+    "hash": "33fbb5e5fdac60fc",
+    "n_obstacles": 9,
+    "start_goal_m": 5.8476,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8991,
+    "safe_area_fraction": 0.5408,
+    "min_gap_m": 1.0746,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "c5b89b6bc009dc58",
+    "n_obstacles": 15,
+    "start_goal_m": 5.8476,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8163,
+    "safe_area_fraction": 0.3436,
+    "min_gap_m": 0.8206,
+    "obstacles_with_gap_below_1p2m": 0.9333
+   },
+   "C": {
+    "hash": "6128593cdeff87b9",
+    "n_obstacles": 24,
+    "start_goal_m": 5.8476,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 14.456,
+    "safe_area_fraction": 0.5074,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9583
+   }
+  },
+  {
+   "seed": 77100119,
+   "A": {
+    "hash": "8512cfbf467ce910",
+    "n_obstacles": 9,
+    "start_goal_m": 6.3348,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8648,
+    "safe_area_fraction": 0.4953,
+    "min_gap_m": 1.0179,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "b2f52747a057b62c",
+    "n_obstacles": 15,
+    "start_goal_m": 6.3348,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.6341,
+    "safe_area_fraction": 0.314,
+    "min_gap_m": 0.8125,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "f542657cf5cee3df",
+    "n_obstacles": 21,
+    "start_goal_m": 6.3348,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2521,
+    "safe_area_fraction": 0.5324,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9524
+   }
+  },
+  {
+   "seed": 77100121,
+   "A": {
+    "hash": "ae331ce01e572a8e",
+    "n_obstacles": 9,
+    "start_goal_m": 6.2466,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.5349,
+    "safe_area_fraction": 0.5053,
+    "min_gap_m": 1.04,
+    "obstacles_with_gap_below_1p2m": 0.7778
+   },
+   "B": {
+    "hash": "22dee1b3b368090a",
+    "n_obstacles": 14,
+    "start_goal_m": 6.2466,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2491,
+    "safe_area_fraction": 0.3761,
+    "min_gap_m": 0.8392,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "2dd8b50c592f81f6",
+    "n_obstacles": 22,
+    "start_goal_m": 6.2466,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2491,
+    "safe_area_fraction": 0.4932,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8182
+   }
+  },
+  {
+   "seed": 77100122,
+   "A": {
+    "hash": "7767172a770f1751",
+    "n_obstacles": 10,
+    "start_goal_m": 6.0763,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1991,
+    "safe_area_fraction": 0.5158,
+    "min_gap_m": 1.0057,
+    "obstacles_with_gap_below_1p2m": 0.6
+   },
+   "B": {
+    "hash": "01346df2070a3a3e",
+    "n_obstacles": 14,
+    "start_goal_m": 6.0763,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.1598,
+    "safe_area_fraction": 0.4012,
+    "min_gap_m": 0.8143,
+    "obstacles_with_gap_below_1p2m": 0.7143
+   },
+   "C": {
+    "hash": "a5707132e8f7af5e",
+    "n_obstacles": 21,
+    "start_goal_m": 6.0763,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0335,
+    "safe_area_fraction": 0.5435,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100123,
+   "A": {
+    "hash": "473c6933dd25b8a8",
+    "n_obstacles": 10,
+    "start_goal_m": 6.5824,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.2598,
+    "safe_area_fraction": 0.4833,
+    "min_gap_m": 1.1648,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "d7b8c344bc8e8719",
+    "n_obstacles": 13,
+    "start_goal_m": 6.5824,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.9261,
+    "safe_area_fraction": 0.3929,
+    "min_gap_m": 0.8362,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "88b7240085e072bc",
+    "n_obstacles": 22,
+    "start_goal_m": 6.5824,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9698,
+    "safe_area_fraction": 0.5249,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100124,
+   "A": {
+    "hash": "037293aed3f6ae8e",
+    "n_obstacles": 11,
+    "start_goal_m": 5.1581,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1471,
+    "safe_area_fraction": 0.492,
+    "min_gap_m": 1.003,
+    "obstacles_with_gap_below_1p2m": 0.4545
+   },
+   "B": {
+    "hash": "3f57ed594dafde15",
+    "n_obstacles": 12,
+    "start_goal_m": 5.1581,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.3861,
+    "safe_area_fraction": 0.3807,
+    "min_gap_m": 0.8709,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "C": {
+    "hash": "b6a8226044a130c0",
+    "n_obstacles": 22,
+    "start_goal_m": 5.1581,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0228,
+    "safe_area_fraction": 0.4747,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100125,
+   "A": {
+    "hash": "737bee3f1d710756",
+    "n_obstacles": 9,
+    "start_goal_m": 5.7749,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8219,
+    "safe_area_fraction": 0.5437,
+    "min_gap_m": 1.061,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "390c2abb3069c40c",
+    "n_obstacles": 14,
+    "start_goal_m": 5.7749,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.4412,
+    "safe_area_fraction": 0.3794,
+    "min_gap_m": 0.8049,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "2f683fcd9b429e6d",
+    "n_obstacles": 27,
+    "start_goal_m": 5.7749,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0855,
+    "safe_area_fraction": 0.5248,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9259
+   }
+  },
+  {
+   "seed": 77100126,
+   "A": {
+    "hash": "913cea512587f01c",
+    "n_obstacles": 7,
+    "start_goal_m": 6.7502,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8805,
+    "safe_area_fraction": 0.5629,
+    "min_gap_m": 1.1315,
+    "obstacles_with_gap_below_1p2m": 0.2857
+   },
+   "B": {
+    "hash": "9926267c2def9897",
+    "n_obstacles": 13,
+    "start_goal_m": 6.7502,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 17.3838,
+    "safe_area_fraction": 0.4097,
+    "min_gap_m": 0.8259,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "53af975b4dc32482",
+    "n_obstacles": 23,
+    "start_goal_m": 6.7502,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7462,
+    "safe_area_fraction": 0.4986,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8696
+   }
+  },
+  {
+   "seed": 77100127,
+   "A": {
+    "hash": "c4febe7755567304",
+    "n_obstacles": 10,
+    "start_goal_m": 6.1163,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7536,
+    "safe_area_fraction": 0.4611,
+    "min_gap_m": 1.1309,
+    "obstacles_with_gap_below_1p2m": 0.4
+   },
+   "B": {
+    "hash": "73385287063db10b",
+    "n_obstacles": 13,
+    "start_goal_m": 6.1163,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.3705,
+    "safe_area_fraction": 0.3654,
+    "min_gap_m": 0.8064,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "099f1b7ef83f40f1",
+    "n_obstacles": 19,
+    "start_goal_m": 6.1163,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9341,
+    "safe_area_fraction": 0.5589,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8421
+   }
+  },
+  {
+   "seed": 77100128,
+   "A": {
+    "hash": "02eee745701151d7",
+    "n_obstacles": 10,
+    "start_goal_m": 5.1036,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1471,
+    "safe_area_fraction": 0.4987,
+    "min_gap_m": 1.026,
+    "obstacles_with_gap_below_1p2m": 0.4
+   },
+   "B": {
+    "hash": "7ee22951e9aeaf44",
+    "n_obstacles": 12,
+    "start_goal_m": 5.1036,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2713,
+    "safe_area_fraction": 0.4049,
+    "min_gap_m": 0.8123,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "d86e3af68b2933eb",
+    "n_obstacles": 20,
+    "start_goal_m": 5.1036,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.0341,
+    "safe_area_fraction": 0.551,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9
+   }
+  },
+  {
+   "seed": 77100129,
+   "A": {
+    "hash": "fea126c87e7b4daf",
+    "n_obstacles": 10,
+    "start_goal_m": 6.4182,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7512,
+    "safe_area_fraction": 0.4774,
+    "min_gap_m": 1.0915,
+    "obstacles_with_gap_below_1p2m": 0.4
+   },
+   "B": {
+    "hash": "746e4593ae9ca855",
+    "n_obstacles": 15,
+    "start_goal_m": 6.4182,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.8876,
+    "safe_area_fraction": 0.3251,
+    "min_gap_m": 0.8751,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "C": {
+    "hash": "3b7873f6b908f8c1",
+    "n_obstacles": 25,
+    "start_goal_m": 6.4182,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.1326,
+    "safe_area_fraction": 0.5114,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.92
+   }
+  },
+  {
+   "seed": 77100132,
+   "A": {
+    "hash": "2da2c4805a3fbace",
+    "n_obstacles": 10,
+    "start_goal_m": 5.9931,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.9263,
+    "safe_area_fraction": 0.4809,
+    "min_gap_m": 1.0409,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "B": {
+    "hash": "154a3d47348057f0",
+    "n_obstacles": 13,
+    "start_goal_m": 5.9931,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.9263,
+    "safe_area_fraction": 0.3853,
+    "min_gap_m": 0.8824,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "2627895e21b2eda7",
+    "n_obstacles": 21,
+    "start_goal_m": 5.9931,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3406,
+    "safe_area_fraction": 0.538,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100134,
+   "A": {
+    "hash": "3f9451efc3e41420",
+    "n_obstacles": 7,
+    "start_goal_m": 6.8474,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.2042,
+    "safe_area_fraction": 0.5399,
+    "min_gap_m": 1.0386,
+    "obstacles_with_gap_below_1p2m": 0.2857
+   },
+   "B": {
+    "hash": "df4fadb5e26eea0f",
+    "n_obstacles": 11,
+    "start_goal_m": 6.8474,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7412,
+    "safe_area_fraction": 0.444,
+    "min_gap_m": 0.8118,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   },
+   "C": {
+    "hash": "b6b748a5ab82e7fe",
+    "n_obstacles": 27,
+    "start_goal_m": 6.8474,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.2104,
+    "safe_area_fraction": 0.4789,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8148
+   }
+  },
+  {
+   "seed": 77100136,
+   "A": {
+    "hash": "1eb11399d1a2482a",
+    "n_obstacles": 8,
+    "start_goal_m": 6.6656,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6477,
+    "safe_area_fraction": 0.5028,
+    "min_gap_m": 1.0048,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "B": {
+    "hash": "0a8ac9939b8f7c49",
+    "n_obstacles": 13,
+    "start_goal_m": 6.6656,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 15.4524,
+    "safe_area_fraction": 0.3796,
+    "min_gap_m": 0.809,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "5576c909dc963ee4",
+    "n_obstacles": 22,
+    "start_goal_m": 6.6656,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.637,
+    "safe_area_fraction": 0.5105,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100137,
+   "A": {
+    "hash": "895c4db14375981b",
+    "n_obstacles": 8,
+    "start_goal_m": 5.7068,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5426,
+    "safe_area_fraction": 0.564,
+    "min_gap_m": 1.0161,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "d2d9095d65322059",
+    "n_obstacles": 13,
+    "start_goal_m": 5.7068,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5127,
+    "safe_area_fraction": 0.3909,
+    "min_gap_m": 0.8024,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "045d92e68cfaaa33",
+    "n_obstacles": 25,
+    "start_goal_m": 5.7068,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5719,
+    "safe_area_fraction": 0.5115,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.92
+   }
+  },
+  {
+   "seed": 77100138,
+   "A": {
+    "hash": "34db443f85a51ada",
+    "n_obstacles": 10,
+    "start_goal_m": 5.0021,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1127,
+    "safe_area_fraction": 0.4726,
+    "min_gap_m": 1.0858,
+    "obstacles_with_gap_below_1p2m": 0.6
+   },
+   "B": {
+    "hash": "1e13ae3fa9928dd8",
+    "n_obstacles": 12,
+    "start_goal_m": 5.0021,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2542,
+    "safe_area_fraction": 0.3694,
+    "min_gap_m": 0.8506,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   },
+   "C": {
+    "hash": "dbd068ac6f39c21f",
+    "n_obstacles": 23,
+    "start_goal_m": 5.0021,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.2296,
+    "safe_area_fraction": 0.4532,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8696
+   }
+  },
+  {
+   "seed": 77100139,
+   "A": {
+    "hash": "92545f1569808648",
+    "n_obstacles": 9,
+    "start_goal_m": 6.1969,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1577,
+    "safe_area_fraction": 0.52,
+    "min_gap_m": 1.0554,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "b019c61c987eb6c0",
+    "n_obstacles": 11,
+    "start_goal_m": 6.1969,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1577,
+    "safe_area_fraction": 0.4291,
+    "min_gap_m": 0.9608,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "C": {
+    "hash": "3768e35643ae351a",
+    "n_obstacles": 24,
+    "start_goal_m": 6.1969,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1577,
+    "safe_area_fraction": 0.4828,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   }
+  },
+  {
+   "seed": 77100140,
+   "A": {
+    "hash": "7f8d6acff44ab534",
+    "n_obstacles": 10,
+    "start_goal_m": 5.3274,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0985,
+    "safe_area_fraction": 0.503,
+    "min_gap_m": 1.0047,
+    "obstacles_with_gap_below_1p2m": 0.6
+   },
+   "B": {
+    "hash": "b103735d73f7a242",
+    "n_obstacles": 13,
+    "start_goal_m": 5.3274,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.932,
+    "safe_area_fraction": 0.3705,
+    "min_gap_m": 0.8034,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "0866314b57f7c6d0",
+    "n_obstacles": 23,
+    "start_goal_m": 5.3274,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 15.4681,
+    "safe_area_fraction": 0.4824,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.913
+   }
+  },
+  {
+   "seed": 77100141,
+   "A": {
+    "hash": "e1921d745ef2a67b",
+    "n_obstacles": 12,
+    "start_goal_m": 6.8417,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6361,
+    "safe_area_fraction": 0.4105,
+    "min_gap_m": 1.031,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "B": {
+    "hash": "5639a65ec2d8ff44",
+    "n_obstacles": 13,
+    "start_goal_m": 6.8417,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.5983,
+    "safe_area_fraction": 0.371,
+    "min_gap_m": 0.8205,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "56096665819f583e",
+    "n_obstacles": 24,
+    "start_goal_m": 6.8417,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.3406,
+    "safe_area_fraction": 0.5192,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   }
+  },
+  {
+   "seed": 77100142,
+   "A": {
+    "hash": "ae2db211158ff92b",
+    "n_obstacles": 9,
+    "start_goal_m": 6.5316,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3876,
+    "safe_area_fraction": 0.4891,
+    "min_gap_m": 1.0218,
+    "obstacles_with_gap_below_1p2m": 0.7778
+   },
+   "B": {
+    "hash": "424e37225ba54bdb",
+    "n_obstacles": 13,
+    "start_goal_m": 6.5316,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.7654,
+    "safe_area_fraction": 0.3711,
+    "min_gap_m": 0.8214,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "941fbf1b76966c5b",
+    "n_obstacles": 24,
+    "start_goal_m": 6.5316,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9062,
+    "safe_area_fraction": 0.5353,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100145,
+   "A": {
+    "hash": "d993115b7ba77293",
+    "n_obstacles": 8,
+    "start_goal_m": 5.3224,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2113,
+    "safe_area_fraction": 0.5228,
+    "min_gap_m": 1.2213,
+    "obstacles_with_gap_below_1p2m": 0.0
+   },
+   "B": {
+    "hash": "f08ebd944ad478f8",
+    "n_obstacles": 12,
+    "start_goal_m": 5.3224,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2113,
+    "safe_area_fraction": 0.3781,
+    "min_gap_m": 0.8229,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "C": {
+    "hash": "109f9c16c89eaaae",
+    "n_obstacles": 22,
+    "start_goal_m": 5.3224,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2113,
+    "safe_area_fraction": 0.5167,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100147,
+   "A": {
+    "hash": "59acafcbf3350e97",
+    "n_obstacles": 11,
+    "start_goal_m": 6.0069,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7663,
+    "safe_area_fraction": 0.4868,
+    "min_gap_m": 1.1147,
+    "obstacles_with_gap_below_1p2m": 0.3636
+   },
+   "B": {
+    "hash": "0a55466cbc01cf95",
+    "n_obstacles": 15,
+    "start_goal_m": 6.0069,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.1589,
+    "safe_area_fraction": 0.3509,
+    "min_gap_m": 0.8586,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "bb217e2f0cbf98b7",
+    "n_obstacles": 24,
+    "start_goal_m": 6.0069,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.8989,
+    "safe_area_fraction": 0.5591,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100148,
+   "A": {
+    "hash": "325bb8f0ea0f3576",
+    "n_obstacles": 10,
+    "start_goal_m": 5.0831,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1406,
+    "safe_area_fraction": 0.5285,
+    "min_gap_m": 1.148,
+    "obstacles_with_gap_below_1p2m": 0.2
+   },
+   "B": {
+    "hash": "ded85c41abb83e3a",
+    "n_obstacles": 15,
+    "start_goal_m": 5.0831,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9148,
+    "safe_area_fraction": 0.3583,
+    "min_gap_m": 0.8385,
+    "obstacles_with_gap_below_1p2m": 0.7333
+   },
+   "C": {
+    "hash": "1014c4da1064ac0b",
+    "n_obstacles": 25,
+    "start_goal_m": 5.0831,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9062,
+    "safe_area_fraction": 0.5247,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.84
+   }
+  },
+  {
+   "seed": 77100151,
+   "A": {
+    "hash": "a3ff08732d460f60",
+    "n_obstacles": 8,
+    "start_goal_m": 5.0002,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8749,
+    "safe_area_fraction": 0.5586,
+    "min_gap_m": 1.1,
+    "obstacles_with_gap_below_1p2m": 0.25
+   },
+   "B": {
+    "hash": "841a5a213d821874",
+    "n_obstacles": 13,
+    "start_goal_m": 5.0002,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8749,
+    "safe_area_fraction": 0.3933,
+    "min_gap_m": 0.8236,
+    "obstacles_with_gap_below_1p2m": 0.6923
+   },
+   "C": {
+    "hash": "10316c1fcb5409fe",
+    "n_obstacles": 22,
+    "start_goal_m": 5.0002,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.2512,
+    "safe_area_fraction": 0.4734,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100152,
+   "A": {
+    "hash": "8768e88b7f5a7a6b",
+    "n_obstacles": 8,
+    "start_goal_m": 5.0124,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8648,
+    "safe_area_fraction": 0.5796,
+    "min_gap_m": 1.0091,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "d2abfd4e43d196fa",
+    "n_obstacles": 14,
+    "start_goal_m": 5.0124,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8734,
+    "safe_area_fraction": 0.3916,
+    "min_gap_m": 0.8027,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "c83b939e0da030f8",
+    "n_obstacles": 24,
+    "start_goal_m": 5.0124,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.369,
+    "safe_area_fraction": 0.5373,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9583
+   }
+  },
+  {
+   "seed": 77100154,
+   "A": {
+    "hash": "d31c643cb76154f4",
+    "n_obstacles": 10,
+    "start_goal_m": 5.046,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9763,
+    "safe_area_fraction": 0.4563,
+    "min_gap_m": 1.0432,
+    "obstacles_with_gap_below_1p2m": 0.4
+   },
+   "B": {
+    "hash": "111b7d40eb317f44",
+    "n_obstacles": 16,
+    "start_goal_m": 5.046,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.2033,
+    "safe_area_fraction": 0.3138,
+    "min_gap_m": 0.8089,
+    "obstacles_with_gap_below_1p2m": 0.875
+   },
+   "C": {
+    "hash": "4169312682a24dc9",
+    "n_obstacles": 19,
+    "start_goal_m": 5.046,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8107,
+    "safe_area_fraction": 0.5568,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9474
+   }
+  },
+  {
+   "seed": 77100156,
+   "A": {
+    "hash": "d6f47bf89073726e",
+    "n_obstacles": 11,
+    "start_goal_m": 6.2282,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.3412,
+    "safe_area_fraction": 0.4279,
+    "min_gap_m": 1.0329,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "ce0491e2340af440",
+    "n_obstacles": 13,
+    "start_goal_m": 6.2282,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5562,
+    "safe_area_fraction": 0.386,
+    "min_gap_m": 0.8166,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "69097d8f60aa5ff5",
+    "n_obstacles": 21,
+    "start_goal_m": 6.2282,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.142,
+    "safe_area_fraction": 0.5599,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100158,
+   "A": {
+    "hash": "a31b1f7f038761eb",
+    "n_obstacles": 9,
+    "start_goal_m": 5.2914,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1885,
+    "safe_area_fraction": 0.5328,
+    "min_gap_m": 1.0223,
+    "obstacles_with_gap_below_1p2m": 0.3333
+   },
+   "B": {
+    "hash": "2e9384125b7ae19b",
+    "n_obstacles": 13,
+    "start_goal_m": 5.2914,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1471,
+    "safe_area_fraction": 0.4193,
+    "min_gap_m": 0.8009,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "6096c20cda83e74f",
+    "n_obstacles": 21,
+    "start_goal_m": 5.2914,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.2326,
+    "safe_area_fraction": 0.5457,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100159,
+   "A": {
+    "hash": "95e83ddfd494fbe4",
+    "n_obstacles": 10,
+    "start_goal_m": 5.733,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4157,
+    "safe_area_fraction": 0.4947,
+    "min_gap_m": 1.0016,
+    "obstacles_with_gap_below_1p2m": 0.6
+   },
+   "B": {
+    "hash": "1021f142267d1a58",
+    "n_obstacles": 13,
+    "start_goal_m": 5.733,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6583,
+    "safe_area_fraction": 0.3724,
+    "min_gap_m": 0.8299,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "8a47dda815e182b6",
+    "n_obstacles": 21,
+    "start_goal_m": 5.733,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4036,
+    "safe_area_fraction": 0.4955,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100160,
+   "A": {
+    "hash": "195bc57fcc9cf554",
+    "n_obstacles": 8,
+    "start_goal_m": 5.6168,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2243,
+    "safe_area_fraction": 0.5213,
+    "min_gap_m": 1.1878,
+    "obstacles_with_gap_below_1p2m": 0.25
+   },
+   "B": {
+    "hash": "d37c44cc679d3aee",
+    "n_obstacles": 12,
+    "start_goal_m": 5.6168,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.1462,
+    "safe_area_fraction": 0.3917,
+    "min_gap_m": 0.8174,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   },
+   "C": {
+    "hash": "7b35a902009b5ca2",
+    "n_obstacles": 20,
+    "start_goal_m": 5.6168,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2121,
+    "safe_area_fraction": 0.5782,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.85
+   }
+  },
+  {
+   "seed": 77100162,
+   "A": {
+    "hash": "edd4ec5f5f4b4aa8",
+    "n_obstacles": 11,
+    "start_goal_m": 5.3479,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.382,
+    "safe_area_fraction": 0.4891,
+    "min_gap_m": 1.0436,
+    "obstacles_with_gap_below_1p2m": 0.5455
+   },
+   "B": {
+    "hash": "7a9d421334232804",
+    "n_obstacles": 13,
+    "start_goal_m": 5.3479,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4627,
+    "safe_area_fraction": 0.4153,
+    "min_gap_m": 0.8445,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "53e9969f7ce9ee1a",
+    "n_obstacles": 23,
+    "start_goal_m": 5.3479,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8598,
+    "safe_area_fraction": 0.5249,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9565
+   }
+  },
+  {
+   "seed": 77100165,
+   "A": {
+    "hash": "74649add2b85f933",
+    "n_obstacles": 11,
+    "start_goal_m": 6.7138,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.832,
+    "safe_area_fraction": 0.5115,
+    "min_gap_m": 1.0103,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "b11531c236c25052",
+    "n_obstacles": 16,
+    "start_goal_m": 6.7138,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.877,
+    "safe_area_fraction": 0.3717,
+    "min_gap_m": 0.8075,
+    "obstacles_with_gap_below_1p2m": 0.875
+   },
+   "C": {
+    "hash": "77a71bca7e6f7129",
+    "n_obstacles": 27,
+    "start_goal_m": 6.7138,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.4861,
+    "safe_area_fraction": 0.5353,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.963
+   }
+  },
+  {
+   "seed": 77100166,
+   "A": {
+    "hash": "f71b199ac16e2a1b",
+    "n_obstacles": 9,
+    "start_goal_m": 5.4226,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0042,
+    "safe_area_fraction": 0.5035,
+    "min_gap_m": 1.1224,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "4b14885abde74e6a",
+    "n_obstacles": 12,
+    "start_goal_m": 5.4226,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5213,
+    "safe_area_fraction": 0.3978,
+    "min_gap_m": 0.819,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "C": {
+    "hash": "d4e05d846c2d2774",
+    "n_obstacles": 22,
+    "start_goal_m": 5.4226,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.3376,
+    "safe_area_fraction": 0.5636,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100167,
+   "A": {
+    "hash": "f281ebcc5ebad6b6",
+    "n_obstacles": 11,
+    "start_goal_m": 5.7371,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7678,
+    "safe_area_fraction": 0.4945,
+    "min_gap_m": 1.0029,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   },
+   "B": {
+    "hash": "bf406040ad2933da",
+    "n_obstacles": 13,
+    "start_goal_m": 5.7371,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.6012,
+    "safe_area_fraction": 0.4249,
+    "min_gap_m": 0.817,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "781030f685d45439",
+    "n_obstacles": 19,
+    "start_goal_m": 5.7371,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4364,
+    "safe_area_fraction": 0.5834,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8947
+   }
+  },
+  {
+   "seed": 77100168,
+   "A": {
+    "hash": "fcf89ceefdc01cbf",
+    "n_obstacles": 11,
+    "start_goal_m": 5.0097,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2456,
+    "safe_area_fraction": 0.4682,
+    "min_gap_m": 1.055,
+    "obstacles_with_gap_below_1p2m": 0.5455
+   },
+   "B": {
+    "hash": "43cc53e280ad74d1",
+    "n_obstacles": 14,
+    "start_goal_m": 5.0097,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9971,
+    "safe_area_fraction": 0.3504,
+    "min_gap_m": 0.8019,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "8bf6456cd23083be",
+    "n_obstacles": 21,
+    "start_goal_m": 5.0097,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.7899,
+    "safe_area_fraction": 0.5606,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9524
+   }
+  },
+  {
+   "seed": 77100170,
+   "A": {
+    "hash": "ca61dd6707968973",
+    "n_obstacles": 9,
+    "start_goal_m": 5.1319,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9477,
+    "safe_area_fraction": 0.5124,
+    "min_gap_m": 1.0122,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "b9fafcff83e3e74b",
+    "n_obstacles": 12,
+    "start_goal_m": 5.1319,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.3198,
+    "safe_area_fraction": 0.4402,
+    "min_gap_m": 0.8206,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   },
+   "C": {
+    "hash": "08c7fe9fc909b47e",
+    "n_obstacles": 22,
+    "start_goal_m": 5.1319,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0148,
+    "safe_area_fraction": 0.4913,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100172,
+   "A": {
+    "hash": "d442696bc719b625",
+    "n_obstacles": 9,
+    "start_goal_m": 5.7093,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6148,
+    "safe_area_fraction": 0.5412,
+    "min_gap_m": 1.0732,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "eb872cfead517f2a",
+    "n_obstacles": 14,
+    "start_goal_m": 5.7093,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6148,
+    "safe_area_fraction": 0.3508,
+    "min_gap_m": 0.8015,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "3888360bd701f303",
+    "n_obstacles": 22,
+    "start_goal_m": 5.7093,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.3749,
+    "safe_area_fraction": 0.5682,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100174,
+   "A": {
+    "hash": "26f6cf92a752fd2e",
+    "n_obstacles": 10,
+    "start_goal_m": 6.0185,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.9435,
+    "safe_area_fraction": 0.4908,
+    "min_gap_m": 1.0069,
+    "obstacles_with_gap_below_1p2m": 0.7
+   },
+   "B": {
+    "hash": "2ca22703a4dc55c1",
+    "n_obstacles": 13,
+    "start_goal_m": 6.0185,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.9849,
+    "safe_area_fraction": 0.393,
+    "min_gap_m": 0.8126,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "1b87f8571fcea8c4",
+    "n_obstacles": 22,
+    "start_goal_m": 6.0185,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.2811,
+    "safe_area_fraction": 0.5089,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100175,
+   "A": {
+    "hash": "bb3ea1933a1f6e92",
+    "n_obstacles": 11,
+    "start_goal_m": 5.1405,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9642,
+    "safe_area_fraction": 0.488,
+    "min_gap_m": 1.0246,
+    "obstacles_with_gap_below_1p2m": 0.5455
+   },
+   "B": {
+    "hash": "d8ff6873c50a50ed",
+    "n_obstacles": 13,
+    "start_goal_m": 5.1405,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2627,
+    "safe_area_fraction": 0.3749,
+    "min_gap_m": 0.8854,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "a4b1f75db053cd2b",
+    "n_obstacles": 22,
+    "start_goal_m": 5.1405,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1962,
+    "safe_area_fraction": 0.5429,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100176,
+   "A": {
+    "hash": "8b72d93bdaa155e8",
+    "n_obstacles": 9,
+    "start_goal_m": 5.1582,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9562,
+    "safe_area_fraction": 0.5246,
+    "min_gap_m": 1.0082,
+    "obstacles_with_gap_below_1p2m": 0.7778
+   },
+   "B": {
+    "hash": "3ad64ff0ee9a238f",
+    "n_obstacles": 13,
+    "start_goal_m": 5.1582,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0027,
+    "safe_area_fraction": 0.363,
+    "min_gap_m": 0.8053,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "c5ee7f400217c319",
+    "n_obstacles": 24,
+    "start_goal_m": 5.1582,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.5169,
+    "safe_area_fraction": 0.4914,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   }
+  },
+  {
+   "seed": 77100177,
+   "A": {
+    "hash": "d41f23c75002aa0c",
+    "n_obstacles": 9,
+    "start_goal_m": 5.9524,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.3725,
+    "safe_area_fraction": 0.5421,
+    "min_gap_m": 1.0324,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "cdf2914bb1c581b6",
+    "n_obstacles": 14,
+    "start_goal_m": 5.9524,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.714,
+    "safe_area_fraction": 0.3986,
+    "min_gap_m": 0.809,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "ca4504240f7537dc",
+    "n_obstacles": 19,
+    "start_goal_m": 5.9524,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.8418,
+    "safe_area_fraction": 0.5537,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8421
+   }
+  },
+  {
+   "seed": 77100179,
+   "A": {
+    "hash": "56250c45ce1ac9ce",
+    "n_obstacles": 9,
+    "start_goal_m": 5.9173,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6048,
+    "safe_area_fraction": 0.5115,
+    "min_gap_m": 1.08,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "fe13b082be63d240",
+    "n_obstacles": 13,
+    "start_goal_m": 5.9173,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1698,
+    "safe_area_fraction": 0.392,
+    "min_gap_m": 0.8089,
+    "obstacles_with_gap_below_1p2m": 0.6154
+   },
+   "C": {
+    "hash": "9e435f10c13a8687",
+    "n_obstacles": 21,
+    "start_goal_m": 5.9173,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.6012,
+    "safe_area_fraction": 0.5543,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8095
+   }
+  },
+  {
+   "seed": 77100180,
+   "A": {
+    "hash": "fea6892adcf01f8d",
+    "n_obstacles": 11,
+    "start_goal_m": 7.0421,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.2376,
+    "safe_area_fraction": 0.4617,
+    "min_gap_m": 1.0135,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "4cd30adc5b7ce2f7",
+    "n_obstacles": 13,
+    "start_goal_m": 7.0421,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.6562,
+    "safe_area_fraction": 0.4201,
+    "min_gap_m": 0.8112,
+    "obstacles_with_gap_below_1p2m": 0.6154
+   },
+   "C": {
+    "hash": "f17b0b3acc98c215",
+    "n_obstacles": 24,
+    "start_goal_m": 7.0421,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.6542,
+    "safe_area_fraction": 0.4965,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.875
+   }
+  },
+  {
+   "seed": 77100181,
+   "A": {
+    "hash": "edf861c158e70952",
+    "n_obstacles": 9,
+    "start_goal_m": 5.8313,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7749,
+    "safe_area_fraction": 0.5304,
+    "min_gap_m": 1.0092,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "c95344b18321ea4e",
+    "n_obstacles": 14,
+    "start_goal_m": 5.8313,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8184,
+    "safe_area_fraction": 0.3795,
+    "min_gap_m": 0.8405,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "8a471539387fde21",
+    "n_obstacles": 23,
+    "start_goal_m": 5.8313,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7749,
+    "safe_area_fraction": 0.52,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8261
+   }
+  },
+  {
+   "seed": 77100182,
+   "A": {
+    "hash": "8871a24653c5f3ca",
+    "n_obstacles": 8,
+    "start_goal_m": 5.1477,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4456,
+    "safe_area_fraction": 0.5316,
+    "min_gap_m": 1.0342,
+    "obstacles_with_gap_below_1p2m": 0.375
+   },
+   "B": {
+    "hash": "ad917037ba16c680",
+    "n_obstacles": 11,
+    "start_goal_m": 5.1477,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6113,
+    "safe_area_fraction": 0.4279,
+    "min_gap_m": 0.8001,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "aa1b28fa2ee09c8f",
+    "n_obstacles": 22,
+    "start_goal_m": 5.1477,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2385,
+    "safe_area_fraction": 0.4742,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100183,
+   "A": {
+    "hash": "0210dd6618362315",
+    "n_obstacles": 9,
+    "start_goal_m": 5.9151,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8349,
+    "safe_area_fraction": 0.5286,
+    "min_gap_m": 1.0909,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "81af2d2a2cdceec2",
+    "n_obstacles": 15,
+    "start_goal_m": 5.9151,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2077,
+    "safe_area_fraction": 0.36,
+    "min_gap_m": 0.8031,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "f6e7e20995aaff1c",
+    "n_obstacles": 22,
+    "start_goal_m": 5.9151,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6692,
+    "safe_area_fraction": 0.473,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100185,
+   "A": {
+    "hash": "281f0338c740c362",
+    "n_obstacles": 10,
+    "start_goal_m": 5.7086,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6577,
+    "safe_area_fraction": 0.4966,
+    "min_gap_m": 1.025,
+    "obstacles_with_gap_below_1p2m": 0.7
+   },
+   "B": {
+    "hash": "b095761d5c50dc0c",
+    "n_obstacles": 14,
+    "start_goal_m": 5.7086,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.477,
+    "safe_area_fraction": 0.3549,
+    "min_gap_m": 0.8212,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "9676ca89566a66d6",
+    "n_obstacles": 21,
+    "start_goal_m": 5.7086,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8027,
+    "safe_area_fraction": 0.5565,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   }
+  },
+  {
+   "seed": 77100186,
+   "A": {
+    "hash": "9df6a7adb9950cf7",
+    "n_obstacles": 10,
+    "start_goal_m": 6.697,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.5782,
+    "safe_area_fraction": 0.4722,
+    "min_gap_m": 1.058,
+    "obstacles_with_gap_below_1p2m": 0.4
+   },
+   "B": {
+    "hash": "57f0f303baf9ed88",
+    "n_obstacles": 13,
+    "start_goal_m": 6.697,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.1125,
+    "safe_area_fraction": 0.3508,
+    "min_gap_m": 0.9323,
+    "obstacles_with_gap_below_1p2m": 0.6154
+   },
+   "C": {
+    "hash": "adeb88e97e37454d",
+    "n_obstacles": 22,
+    "start_goal_m": 6.697,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.7447,
+    "safe_area_fraction": 0.5123,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100187,
+   "A": {
+    "hash": "52d773fbb4f93f1e",
+    "n_obstacles": 9,
+    "start_goal_m": 5.6198,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6527,
+    "safe_area_fraction": 0.5175,
+    "min_gap_m": 1.118,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "4e446c0afce474be",
+    "n_obstacles": 14,
+    "start_goal_m": 5.6198,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6406,
+    "safe_area_fraction": 0.3888,
+    "min_gap_m": 0.8255,
+    "obstacles_with_gap_below_1p2m": 0.9286
+   },
+   "C": {
+    "hash": "7cf21b05c5df03f7",
+    "n_obstacles": 22,
+    "start_goal_m": 5.6198,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.3134,
+    "safe_area_fraction": 0.5609,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100188,
+   "A": {
+    "hash": "e2bdd3838e3d129a",
+    "n_obstacles": 10,
+    "start_goal_m": 5.2768,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.2619,
+    "safe_area_fraction": 0.4594,
+    "min_gap_m": 1.0292,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "B": {
+    "hash": "244c5557ba431743",
+    "n_obstacles": 13,
+    "start_goal_m": 5.2768,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.5083,
+    "safe_area_fraction": 0.3948,
+    "min_gap_m": 0.8319,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "f64a29c13dec04bd",
+    "n_obstacles": 25,
+    "start_goal_m": 5.2768,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7456,
+    "safe_area_fraction": 0.5041,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100189,
+   "A": {
+    "hash": "b7274db54bd768f4",
+    "n_obstacles": 10,
+    "start_goal_m": 5.3966,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2684,
+    "safe_area_fraction": 0.4758,
+    "min_gap_m": 1.0481,
+    "obstacles_with_gap_below_1p2m": 0.7
+   },
+   "B": {
+    "hash": "fc1b9763997cc64e",
+    "n_obstacles": 15,
+    "start_goal_m": 5.3966,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5527,
+    "safe_area_fraction": 0.314,
+    "min_gap_m": 0.8281,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "8924ad3c25c94ee2",
+    "n_obstacles": 26,
+    "start_goal_m": 5.3966,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.8169,
+    "safe_area_fraction": 0.4688,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   }
+  },
+  {
+   "seed": 77100190,
+   "A": {
+    "hash": "3a1fb37324008051",
+    "n_obstacles": 10,
+    "start_goal_m": 5.9958,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8341,
+    "safe_area_fraction": 0.4904,
+    "min_gap_m": 1.0076,
+    "obstacles_with_gap_below_1p2m": 0.9
+   },
+   "B": {
+    "hash": "f2d9abb5eee9a76f",
+    "n_obstacles": 14,
+    "start_goal_m": 5.9958,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.1361,
+    "safe_area_fraction": 0.3934,
+    "min_gap_m": 0.9026,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "9714e97a04f32d36",
+    "n_obstacles": 26,
+    "start_goal_m": 5.9958,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.1148,
+    "safe_area_fraction": 0.4272,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100191,
+   "A": {
+    "hash": "a17cb09ffa03b296",
+    "n_obstacles": 9,
+    "start_goal_m": 5.1063,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3527,
+    "safe_area_fraction": 0.5121,
+    "min_gap_m": 1.0483,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "7ea301f44d9612c3",
+    "n_obstacles": 13,
+    "start_goal_m": 5.1063,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9556,
+    "safe_area_fraction": 0.4022,
+    "min_gap_m": 0.8077,
+    "obstacles_with_gap_below_1p2m": 0.6923
+   },
+   "C": {
+    "hash": "973eb711d3b4b6d7",
+    "n_obstacles": 21,
+    "start_goal_m": 5.1063,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3784,
+    "safe_area_fraction": 0.5767,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   }
+  },
+  {
+   "seed": 77100193,
+   "A": {
+    "hash": "5a4f03d4b4cad2f0",
+    "n_obstacles": 9,
+    "start_goal_m": 5.0329,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8971,
+    "safe_area_fraction": 0.5266,
+    "min_gap_m": 1.0612,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "da6c05bd187a63ba",
+    "n_obstacles": 12,
+    "start_goal_m": 5.0329,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8556,
+    "safe_area_fraction": 0.3953,
+    "min_gap_m": 0.8073,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   },
+   "C": {
+    "hash": "54cc140aef46e1a5",
+    "n_obstacles": 23,
+    "start_goal_m": 5.0329,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.3977,
+    "safe_area_fraction": 0.4532,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8696
+   }
+  },
+  {
+   "seed": 77100195,
+   "A": {
+    "hash": "2b182fed425a5bb6",
+    "n_obstacles": 8,
+    "start_goal_m": 5.5074,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7335,
+    "safe_area_fraction": 0.5449,
+    "min_gap_m": 1.2356,
+    "obstacles_with_gap_below_1p2m": 0.0
+   },
+   "B": {
+    "hash": "b67dbd9b0e1ebee3",
+    "n_obstacles": 12,
+    "start_goal_m": 5.5074,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8577,
+    "safe_area_fraction": 0.4134,
+    "min_gap_m": 0.8813,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   },
+   "C": {
+    "hash": "7df4d7b4f6930b4b",
+    "n_obstacles": 22,
+    "start_goal_m": 5.5074,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.906,
+    "safe_area_fraction": 0.5343,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100197,
+   "A": {
+    "hash": "57ecf70c421a215c",
+    "n_obstacles": 10,
+    "start_goal_m": 6.8823,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.774,
+    "safe_area_fraction": 0.5042,
+    "min_gap_m": 1.0593,
+    "obstacles_with_gap_below_1p2m": 0.7
+   },
+   "B": {
+    "hash": "55ad535176ce9064",
+    "n_obstacles": 15,
+    "start_goal_m": 6.8823,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.1533,
+    "safe_area_fraction": 0.3612,
+    "min_gap_m": 0.8011,
+    "obstacles_with_gap_below_1p2m": 0.9333
+   },
+   "C": {
+    "hash": "04d59c97d9b09900",
+    "n_obstacles": 22,
+    "start_goal_m": 6.8823,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9234,
+    "safe_area_fraction": 0.5288,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100198,
+   "A": {
+    "hash": "bc4ba45152970ba3",
+    "n_obstacles": 9,
+    "start_goal_m": 6.3543,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.732,
+    "safe_area_fraction": 0.5198,
+    "min_gap_m": 1.0588,
+    "obstacles_with_gap_below_1p2m": 0.3333
+   },
+   "B": {
+    "hash": "cc19c2af0c2fbac9",
+    "n_obstacles": 13,
+    "start_goal_m": 6.3543,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.832,
+    "safe_area_fraction": 0.3891,
+    "min_gap_m": 0.8399,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "95da6f62ed804760",
+    "n_obstacles": 21,
+    "start_goal_m": 6.3543,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 14.6424,
+    "safe_area_fraction": 0.5473,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   }
+  },
+  {
+   "seed": 77100199,
+   "A": {
+    "hash": "64013162afa197b8",
+    "n_obstacles": 9,
+    "start_goal_m": 5.7584,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8228,
+    "safe_area_fraction": 0.4996,
+    "min_gap_m": 1.0111,
+    "obstacles_with_gap_below_1p2m": 0.7778
+   },
+   "B": {
+    "hash": "ee11bf856e650d78",
+    "n_obstacles": 13,
+    "start_goal_m": 5.7584,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.827,
+    "safe_area_fraction": 0.3789,
+    "min_gap_m": 0.8011,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "924a5d7fbf7fa78e",
+    "n_obstacles": 27,
+    "start_goal_m": 5.7584,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.032,
+    "safe_area_fraction": 0.497,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100201,
+   "A": {
+    "hash": "e39ca09a2d28e052",
+    "n_obstacles": 9,
+    "start_goal_m": 5.4339,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.732,
+    "safe_area_fraction": 0.4872,
+    "min_gap_m": 1.0211,
+    "obstacles_with_gap_below_1p2m": 0.3333
+   },
+   "B": {
+    "hash": "59bc03a999bae8cd",
+    "n_obstacles": 14,
+    "start_goal_m": 5.4339,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8027,
+    "safe_area_fraction": 0.3486,
+    "min_gap_m": 0.8024,
+    "obstacles_with_gap_below_1p2m": 0.7143
+   },
+   "C": {
+    "hash": "bc5e63fcd49a0dbd",
+    "n_obstacles": 20,
+    "start_goal_m": 5.4339,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.5776,
+    "safe_area_fraction": 0.5542,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9
+   }
+  },
+  {
+   "seed": 77100203,
+   "A": {
+    "hash": "c7bc50dbf0355900",
+    "n_obstacles": 12,
+    "start_goal_m": 5.6597,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.429,
+    "safe_area_fraction": 0.4328,
+    "min_gap_m": 1.027,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   },
+   "B": {
+    "hash": "ddd15c526641496b",
+    "n_obstacles": 15,
+    "start_goal_m": 5.6597,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1977,
+    "safe_area_fraction": 0.3544,
+    "min_gap_m": 0.8454,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "0b7edf809601d458",
+    "n_obstacles": 22,
+    "start_goal_m": 5.6597,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 16.7823,
+    "safe_area_fraction": 0.4918,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100204,
+   "A": {
+    "hash": "742431d7870741c1",
+    "n_obstacles": 9,
+    "start_goal_m": 5.6531,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.2083,
+    "safe_area_fraction": 0.5141,
+    "min_gap_m": 1.0363,
+    "obstacles_with_gap_below_1p2m": 0.8889
+   },
+   "B": {
+    "hash": "cf053e5d31a700e9",
+    "n_obstacles": 14,
+    "start_goal_m": 5.6531,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3006,
+    "safe_area_fraction": 0.3903,
+    "min_gap_m": 0.8233,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "5a80da09a47acc9d",
+    "n_obstacles": 25,
+    "start_goal_m": 5.6531,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.887,
+    "safe_area_fraction": 0.4758,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.92
+   }
+  },
+  {
+   "seed": 77100205,
+   "A": {
+    "hash": "5050117cf51611c5",
+    "n_obstacles": 9,
+    "start_goal_m": 5.5475,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8627,
+    "safe_area_fraction": 0.5254,
+    "min_gap_m": 1.0418,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "884181712b8beee5",
+    "n_obstacles": 15,
+    "start_goal_m": 5.5475,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8713,
+    "safe_area_fraction": 0.325,
+    "min_gap_m": 0.8174,
+    "obstacles_with_gap_below_1p2m": 0.9333
+   },
+   "C": {
+    "hash": "9acc255c1e741ed9",
+    "n_obstacles": 21,
+    "start_goal_m": 5.5475,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.8613,
+    "safe_area_fraction": 0.5492,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9524
+   }
+  },
+  {
+   "seed": 77100207,
+   "A": {
+    "hash": "2ebcccf70b301ca1",
+    "n_obstacles": 9,
+    "start_goal_m": 5.2688,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4127,
+    "safe_area_fraction": 0.4915,
+    "min_gap_m": 1.0218,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "8fa3e1022292db8a",
+    "n_obstacles": 12,
+    "start_goal_m": 5.2688,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7684,
+    "safe_area_fraction": 0.3871,
+    "min_gap_m": 0.8514,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "C": {
+    "hash": "81f6553f15577d4f",
+    "n_obstacles": 22,
+    "start_goal_m": 5.2688,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.5412,
+    "safe_area_fraction": 0.5302,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100208,
+   "A": {
+    "hash": "06bde62c448314ca",
+    "n_obstacles": 10,
+    "start_goal_m": 6.2978,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3799,
+    "safe_area_fraction": 0.4824,
+    "min_gap_m": 1.0164,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "b353b5bf50f84050",
+    "n_obstacles": 13,
+    "start_goal_m": 6.2978,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2142,
+    "safe_area_fraction": 0.3891,
+    "min_gap_m": 0.8023,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "28a3adf913c4b1a3",
+    "n_obstacles": 20,
+    "start_goal_m": 6.2978,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.2746,
+    "safe_area_fraction": 0.552,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8
+   }
+  },
+  {
+   "seed": 77100209,
+   "A": {
+    "hash": "6c94907d7ec0f3eb",
+    "n_obstacles": 9,
+    "start_goal_m": 6.3008,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.8255,
+    "safe_area_fraction": 0.4563,
+    "min_gap_m": 1.1137,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "c9f12427b2fb7fdd",
+    "n_obstacles": 12,
+    "start_goal_m": 6.3008,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.0305,
+    "safe_area_fraction": 0.3865,
+    "min_gap_m": 0.8108,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "0737b43fd2f4febd",
+    "n_obstacles": 26,
+    "start_goal_m": 6.3008,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.8228,
+    "safe_area_fraction": 0.5141,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   }
+  },
+  {
+   "seed": 77100212,
+   "A": {
+    "hash": "974cd11a7c3a1ea7",
+    "n_obstacles": 9,
+    "start_goal_m": 5.4835,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3755,
+    "safe_area_fraction": 0.5544,
+    "min_gap_m": 1.094,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "44accb620c169c0f",
+    "n_obstacles": 13,
+    "start_goal_m": 5.4835,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5548,
+    "safe_area_fraction": 0.4233,
+    "min_gap_m": 0.8904,
+    "obstacles_with_gap_below_1p2m": 0.4615
+   },
+   "C": {
+    "hash": "68980b7b2e9cd92f",
+    "n_obstacles": 22,
+    "start_goal_m": 5.4835,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.0054,
+    "safe_area_fraction": 0.5046,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100213,
+   "A": {
+    "hash": "5367318c1b929da8",
+    "n_obstacles": 11,
+    "start_goal_m": 6.7334,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6228,
+    "safe_area_fraction": 0.4626,
+    "min_gap_m": 1.0121,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "3ab78cd3ad06a522",
+    "n_obstacles": 13,
+    "start_goal_m": 6.7334,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.0497,
+    "safe_area_fraction": 0.3823,
+    "min_gap_m": 0.8024,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "13b2292986e0db58",
+    "n_obstacles": 20,
+    "start_goal_m": 6.7334,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5192,
+    "safe_area_fraction": 0.5766,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9
+   }
+  },
+  {
+   "seed": 77100214,
+   "A": {
+    "hash": "7ab31c066181b35a",
+    "n_obstacles": 9,
+    "start_goal_m": 5.8429,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.879,
+    "safe_area_fraction": 0.4941,
+    "min_gap_m": 1.0043,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "07d676af819e13d5",
+    "n_obstacles": 13,
+    "start_goal_m": 5.8429,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.1619,
+    "safe_area_fraction": 0.3635,
+    "min_gap_m": 0.8328,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "8af73f85dda39438",
+    "n_obstacles": 21,
+    "start_goal_m": 5.8429,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.0796,
+    "safe_area_fraction": 0.5567,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   }
+  },
+  {
+   "seed": 77100215,
+   "A": {
+    "hash": "19ba27784fcbde19",
+    "n_obstacles": 11,
+    "start_goal_m": 5.9992,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.3669,
+    "safe_area_fraction": 0.4582,
+    "min_gap_m": 1.0459,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "cc9062899bfffb5d",
+    "n_obstacles": 15,
+    "start_goal_m": 5.9992,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.5577,
+    "safe_area_fraction": 0.3543,
+    "min_gap_m": 0.8137,
+    "obstacles_with_gap_below_1p2m": 0.7333
+   },
+   "C": {
+    "hash": "a22741c624f3292d",
+    "n_obstacles": 23,
+    "start_goal_m": 5.9992,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6198,
+    "safe_area_fraction": 0.5385,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.913
+   }
+  },
+  {
+   "seed": 77100217,
+   "A": {
+    "hash": "873c2767adc030a9",
+    "n_obstacles": 8,
+    "start_goal_m": 5.3482,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2876,
+    "safe_area_fraction": 0.5451,
+    "min_gap_m": 1.1044,
+    "obstacles_with_gap_below_1p2m": 0.25
+   },
+   "B": {
+    "hash": "e51c98a2497b6c43",
+    "n_obstacles": 14,
+    "start_goal_m": 5.3482,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.027,
+    "safe_area_fraction": 0.3614,
+    "min_gap_m": 0.8035,
+    "obstacles_with_gap_below_1p2m": 0.9286
+   },
+   "C": {
+    "hash": "3f8bfb44afcafdff",
+    "n_obstacles": 20,
+    "start_goal_m": 5.3482,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.0104,
+    "safe_area_fraction": 0.602,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9
+   }
+  },
+  {
+   "seed": 77100218,
+   "A": {
+    "hash": "dfec508b2c20b182",
+    "n_obstacles": 8,
+    "start_goal_m": 6.7508,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5728,
+    "safe_area_fraction": 0.5729,
+    "min_gap_m": 1.1088,
+    "obstacles_with_gap_below_1p2m": 0.375
+   },
+   "B": {
+    "hash": "cd94308c598d0cb4",
+    "n_obstacles": 13,
+    "start_goal_m": 6.7508,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.1113,
+    "safe_area_fraction": 0.3862,
+    "min_gap_m": 0.8115,
+    "obstacles_with_gap_below_1p2m": 0.6923
+   },
+   "C": {
+    "hash": "ecbc0e6244f53ac1",
+    "n_obstacles": 22,
+    "start_goal_m": 6.7508,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.5134,
+    "safe_area_fraction": 0.5068,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.7727
+   }
+  },
+  {
+   "seed": 77100220,
+   "A": {
+    "hash": "37c109a6c774d102",
+    "n_obstacles": 11,
+    "start_goal_m": 5.7554,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7284,
+    "safe_area_fraction": 0.4464,
+    "min_gap_m": 1.0367,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "2f00be3c5b895a1f",
+    "n_obstacles": 13,
+    "start_goal_m": 5.7554,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7284,
+    "safe_area_fraction": 0.3508,
+    "min_gap_m": 0.811,
+    "obstacles_with_gap_below_1p2m": 0.6923
+   },
+   "C": {
+    "hash": "c6181b2fa5c5918b",
+    "n_obstacles": 24,
+    "start_goal_m": 5.7554,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.4598,
+    "safe_area_fraction": 0.442,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9583
+   }
+  },
+  {
+   "seed": 77100223,
+   "A": {
+    "hash": "a2cea618dec7428a",
+    "n_obstacles": 9,
+    "start_goal_m": 5.3097,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1885,
+    "safe_area_fraction": 0.48,
+    "min_gap_m": 1.1157,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "B": {
+    "hash": "dbf82c4b4a66de38",
+    "n_obstacles": 13,
+    "start_goal_m": 5.3097,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1885,
+    "safe_area_fraction": 0.3442,
+    "min_gap_m": 0.8369,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "ae8eee55acbaed06",
+    "n_obstacles": 24,
+    "start_goal_m": 5.3097,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3956,
+    "safe_area_fraction": 0.4523,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.875
+   }
+  },
+  {
+   "seed": 77100225,
+   "A": {
+    "hash": "3ecea605d1882cfa",
+    "n_obstacles": 9,
+    "start_goal_m": 5.9939,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0491,
+    "safe_area_fraction": 0.5565,
+    "min_gap_m": 1.0074,
+    "obstacles_with_gap_below_1p2m": 0.3333
+   },
+   "B": {
+    "hash": "d72698a60d6e94fd",
+    "n_obstacles": 12,
+    "start_goal_m": 5.9939,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0077,
+    "safe_area_fraction": 0.4554,
+    "min_gap_m": 0.8056,
+    "obstacles_with_gap_below_1p2m": 0.5833
+   },
+   "C": {
+    "hash": "fb5d6b24e1d8ea73",
+    "n_obstacles": 21,
+    "start_goal_m": 5.9939,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0406,
+    "safe_area_fraction": 0.5717,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   }
+  },
+  {
+   "seed": 77100226,
+   "A": {
+    "hash": "610722dbf9a35314",
+    "n_obstacles": 8,
+    "start_goal_m": 7.0642,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.2391,
+    "safe_area_fraction": 0.4829,
+    "min_gap_m": 1.131,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "ead82d6996f51ffb",
+    "n_obstacles": 10,
+    "start_goal_m": 7.0642,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.5006,
+    "safe_area_fraction": 0.4212,
+    "min_gap_m": 0.877,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "C": {
+    "hash": "eae24019cf62bc71",
+    "n_obstacles": 22,
+    "start_goal_m": 7.0642,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.0634,
+    "safe_area_fraction": 0.5582,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100228,
+   "A": {
+    "hash": "c44a96faf5a36b96",
+    "n_obstacles": 9,
+    "start_goal_m": 5.1742,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3163,
+    "safe_area_fraction": 0.4998,
+    "min_gap_m": 1.0908,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "08bbc180b3034c77",
+    "n_obstacles": 15,
+    "start_goal_m": 5.1742,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4042,
+    "safe_area_fraction": 0.3194,
+    "min_gap_m": 0.8226,
+    "obstacles_with_gap_below_1p2m": 0.9333
+   },
+   "C": {
+    "hash": "684708b5b7a95d66",
+    "n_obstacles": 24,
+    "start_goal_m": 5.1742,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0527,
+    "safe_area_fraction": 0.4941,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   }
+  },
+  {
+   "seed": 77100229,
+   "A": {
+    "hash": "ef5a3dfc383d84c6",
+    "n_obstacles": 10,
+    "start_goal_m": 7.0626,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.1113,
+    "safe_area_fraction": 0.4652,
+    "min_gap_m": 1.0579,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "f446b2c15ba84f34",
+    "n_obstacles": 12,
+    "start_goal_m": 7.0626,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.1113,
+    "safe_area_fraction": 0.3797,
+    "min_gap_m": 0.8044,
+    "obstacles_with_gap_below_1p2m": 0.75
+   },
+   "C": {
+    "hash": "4b85499026eca811",
+    "n_obstacles": 20,
+    "start_goal_m": 7.0626,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.1198,
+    "safe_area_fraction": 0.5669,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.95
+   }
+  },
+  {
+   "seed": 77100236,
+   "A": {
+    "hash": "e67b3a410b02acaf",
+    "n_obstacles": 11,
+    "start_goal_m": 5.0842,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9906,
+    "safe_area_fraction": 0.394,
+    "min_gap_m": 1.0209,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "32982e3cb53acc87",
+    "n_obstacles": 13,
+    "start_goal_m": 5.0842,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6698,
+    "safe_area_fraction": 0.3394,
+    "min_gap_m": 0.8004,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "e0d840d5b47c47f5",
+    "n_obstacles": 24,
+    "start_goal_m": 5.0842,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0784,
+    "safe_area_fraction": 0.5073,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9583
+   }
+  },
+  {
+   "seed": 77100237,
+   "A": {
+    "hash": "0028e7d3183e1051",
+    "n_obstacles": 10,
+    "start_goal_m": 5.007,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7527,
+    "safe_area_fraction": 0.4827,
+    "min_gap_m": 1.0679,
+    "obstacles_with_gap_below_1p2m": 0.7
+   },
+   "B": {
+    "hash": "f9aa90302bc53982",
+    "n_obstacles": 13,
+    "start_goal_m": 5.007,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1713,
+    "safe_area_fraction": 0.4037,
+    "min_gap_m": 0.8763,
+    "obstacles_with_gap_below_1p2m": 0.6154
+   },
+   "C": {
+    "hash": "a74a5041c2c62d7c",
+    "n_obstacles": 21,
+    "start_goal_m": 5.007,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0178,
+    "safe_area_fraction": 0.5027,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9524
+   }
+  },
+  {
+   "seed": 77100238,
+   "A": {
+    "hash": "33152714e4448fbb",
+    "n_obstacles": 8,
+    "start_goal_m": 5.8388,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5692,
+    "safe_area_fraction": 0.5168,
+    "min_gap_m": 1.0686,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "a42c0b5a9078997a",
+    "n_obstacles": 14,
+    "start_goal_m": 5.8388,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7083,
+    "safe_area_fraction": 0.3418,
+    "min_gap_m": 0.8014,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "7e8957ced18c6304",
+    "n_obstacles": 19,
+    "start_goal_m": 5.8388,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.9918,
+    "safe_area_fraction": 0.5656,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8421
+   }
+  },
+  {
+   "seed": 77100239,
+   "A": {
+    "hash": "a0acc0db380d8b46",
+    "n_obstacles": 8,
+    "start_goal_m": 6.6085,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.542,
+    "safe_area_fraction": 0.5295,
+    "min_gap_m": 1.0177,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "1cefa826282e9bfa",
+    "n_obstacles": 13,
+    "start_goal_m": 6.6085,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.1832,
+    "safe_area_fraction": 0.369,
+    "min_gap_m": 0.8074,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "5a341d87d42e59d3",
+    "n_obstacles": 20,
+    "start_goal_m": 6.6085,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5299,
+    "safe_area_fraction": 0.5824,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100241,
+   "A": {
+    "hash": "0d4e28f6ccf072f8",
+    "n_obstacles": 10,
+    "start_goal_m": 5.8961,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.4548,
+    "safe_area_fraction": 0.4809,
+    "min_gap_m": 1.0012,
+    "obstacles_with_gap_below_1p2m": 0.7
+   },
+   "B": {
+    "hash": "eca4dd1be6be5f49",
+    "n_obstacles": 13,
+    "start_goal_m": 5.8961,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.8882,
+    "safe_area_fraction": 0.3675,
+    "min_gap_m": 0.8303,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "bd5b3c4c528c1c6c",
+    "n_obstacles": 21,
+    "start_goal_m": 5.8961,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.7548,
+    "safe_area_fraction": 0.4973,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   }
+  },
+  {
+   "seed": 77100242,
+   "A": {
+    "hash": "4193f02e4736f532",
+    "n_obstacles": 11,
+    "start_goal_m": 6.4503,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9562,
+    "safe_area_fraction": 0.4419,
+    "min_gap_m": 1.0382,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "47932a4d76e1c1b6",
+    "n_obstacles": 14,
+    "start_goal_m": 6.4503,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.1554,
+    "safe_area_fraction": 0.347,
+    "min_gap_m": 0.8198,
+    "obstacles_with_gap_below_1p2m": 0.7143
+   },
+   "C": {
+    "hash": "905111c71764b027",
+    "n_obstacles": 25,
+    "start_goal_m": 6.4503,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0776,
+    "safe_area_fraction": 0.5262,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.88
+   }
+  },
+  {
+   "seed": 77100245,
+   "A": {
+    "hash": "0508fad8a8548288",
+    "n_obstacles": 8,
+    "start_goal_m": 6.3102,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.877,
+    "safe_area_fraction": 0.5868,
+    "min_gap_m": 1.0738,
+    "obstacles_with_gap_below_1p2m": 0.375
+   },
+   "B": {
+    "hash": "dc547f6d04a51a27",
+    "n_obstacles": 13,
+    "start_goal_m": 6.3102,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.927,
+    "safe_area_fraction": 0.4367,
+    "min_gap_m": 0.8125,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "b7b4af9bce77190a",
+    "n_obstacles": 27,
+    "start_goal_m": 6.3102,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.9326,
+    "safe_area_fraction": 0.4742,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9259
+   }
+  },
+  {
+   "seed": 77100246,
+   "A": {
+    "hash": "255f927ed50a9fca",
+    "n_obstacles": 12,
+    "start_goal_m": 6.4657,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.3926,
+    "safe_area_fraction": 0.4503,
+    "min_gap_m": 1.0132,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "f177e17c8c4af165",
+    "n_obstacles": 16,
+    "start_goal_m": 6.4657,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.8341,
+    "safe_area_fraction": 0.3025,
+    "min_gap_m": 0.8287,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "a77ab08809708dfc",
+    "n_obstacles": 24,
+    "start_goal_m": 6.4657,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.7255,
+    "safe_area_fraction": 0.5662,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9583
+   }
+  },
+  {
+   "seed": 77100248,
+   "A": {
+    "hash": "029a255fa40a25da",
+    "n_obstacles": 12,
+    "start_goal_m": 6.9902,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.0127,
+    "safe_area_fraction": 0.4009,
+    "min_gap_m": 1.0638,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   },
+   "B": {
+    "hash": "cd1066ceb93b4fd3",
+    "n_obstacles": 14,
+    "start_goal_m": 6.9902,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 15.8947,
+    "safe_area_fraction": 0.3323,
+    "min_gap_m": 0.8001,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "28e988bf5b09faaf",
+    "n_obstacles": 21,
+    "start_goal_m": 6.9902,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.5634,
+    "safe_area_fraction": 0.5012,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100249,
+   "A": {
+    "hash": "e4586d86d894a3d6",
+    "n_obstacles": 11,
+    "start_goal_m": 5.0699,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3784,
+    "safe_area_fraction": 0.4564,
+    "min_gap_m": 1.0127,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "be27d27b1425304c",
+    "n_obstacles": 14,
+    "start_goal_m": 5.0699,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2127,
+    "safe_area_fraction": 0.3838,
+    "min_gap_m": 0.828,
+    "obstacles_with_gap_below_1p2m": 0.7143
+   },
+   "C": {
+    "hash": "110bb25a21f5635c",
+    "n_obstacles": 19,
+    "start_goal_m": 5.0699,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.4483,
+    "safe_area_fraction": 0.5812,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8421
+   }
+  },
+  {
+   "seed": 77100250,
+   "A": {
+    "hash": "3e05eda374bedcff",
+    "n_obstacles": 11,
+    "start_goal_m": 5.5831,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.742,
+    "safe_area_fraction": 0.5046,
+    "min_gap_m": 1.0485,
+    "obstacles_with_gap_below_1p2m": 0.6364
+   },
+   "B": {
+    "hash": "b1247a05d74062f5",
+    "n_obstacles": 15,
+    "start_goal_m": 5.5831,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.9062,
+    "safe_area_fraction": 0.3669,
+    "min_gap_m": 0.8009,
+    "obstacles_with_gap_below_1p2m": 0.7333
+   },
+   "C": {
+    "hash": "be4608e236ff336e",
+    "n_obstacles": 21,
+    "start_goal_m": 5.5831,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4228,
+    "safe_area_fraction": 0.5406,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100251,
+   "A": {
+    "hash": "8fd2c7ee39e08a16",
+    "n_obstacles": 8,
+    "start_goal_m": 5.1886,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0956,
+    "safe_area_fraction": 0.5371,
+    "min_gap_m": 1.0104,
+    "obstacles_with_gap_below_1p2m": 0.875
+   },
+   "B": {
+    "hash": "10997b4f58457e11",
+    "n_obstacles": 13,
+    "start_goal_m": 5.1886,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5012,
+    "safe_area_fraction": 0.3661,
+    "min_gap_m": 0.8009,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "95f2acc5e0e18b10",
+    "n_obstacles": 22,
+    "start_goal_m": 5.1886,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.4447,
+    "safe_area_fraction": 0.5258,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100254,
+   "A": {
+    "hash": "48cc617c6c7f0b36",
+    "n_obstacles": 9,
+    "start_goal_m": 5.3362,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2506,
+    "safe_area_fraction": 0.5328,
+    "min_gap_m": 1.0067,
+    "obstacles_with_gap_below_1p2m": 0.6667
+   },
+   "B": {
+    "hash": "265b69890d9a51ef",
+    "n_obstacles": 14,
+    "start_goal_m": 5.3362,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6284,
+    "safe_area_fraction": 0.3588,
+    "min_gap_m": 0.835,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "a200af4b12614327",
+    "n_obstacles": 20,
+    "start_goal_m": 5.3362,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.4855,
+    "safe_area_fraction": 0.5694,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.85
+   }
+  },
+  {
+   "seed": 77100256,
+   "A": {
+    "hash": "d374e9d2f2185277",
+    "n_obstacles": 9,
+    "start_goal_m": 6.5134,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5198,
+    "safe_area_fraction": 0.525,
+    "min_gap_m": 1.0083,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "7f01548d22b6b566",
+    "n_obstacles": 13,
+    "start_goal_m": 6.5134,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.2426,
+    "safe_area_fraction": 0.417,
+    "min_gap_m": 0.8244,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "8a7a2de4c6d89e82",
+    "n_obstacles": 22,
+    "start_goal_m": 6.5134,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.3705,
+    "safe_area_fraction": 0.524,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100257,
+   "A": {
+    "hash": "239f6db587ddc438",
+    "n_obstacles": 8,
+    "start_goal_m": 5.4009,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.4855,
+    "safe_area_fraction": 0.5328,
+    "min_gap_m": 1.0505,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "4ba80bae345cd022",
+    "n_obstacles": 13,
+    "start_goal_m": 5.4009,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6613,
+    "safe_area_fraction": 0.3946,
+    "min_gap_m": 0.8453,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "24ac92c3e5c6e705",
+    "n_obstacles": 25,
+    "start_goal_m": 5.4009,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3977,
+    "safe_area_fraction": 0.5278,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.92
+   }
+  },
+  {
+   "seed": 77100259,
+   "A": {
+    "hash": "1ffbea729113b449",
+    "n_obstacles": 10,
+    "start_goal_m": 5.0457,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.7941,
+    "safe_area_fraction": 0.5159,
+    "min_gap_m": 1.0077,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "B": {
+    "hash": "eba67206f905d8fe",
+    "n_obstacles": 14,
+    "start_goal_m": 5.0457,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9027,
+    "safe_area_fraction": 0.3635,
+    "min_gap_m": 0.8821,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "3ffb763e760200fc",
+    "n_obstacles": 25,
+    "start_goal_m": 5.0457,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 14.2347,
+    "safe_area_fraction": 0.443,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.92
+   }
+  },
+  {
+   "seed": 77100260,
+   "A": {
+    "hash": "0321e504895ef088",
+    "n_obstacles": 8,
+    "start_goal_m": 6.3746,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5048,
+    "safe_area_fraction": 0.5614,
+    "min_gap_m": 1.0704,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "042cd2e9f3c13fa6",
+    "n_obstacles": 12,
+    "start_goal_m": 6.3746,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.0225,
+    "safe_area_fraction": 0.4243,
+    "min_gap_m": 0.8015,
+    "obstacles_with_gap_below_1p2m": 0.8333
+   },
+   "C": {
+    "hash": "a035367b5161de0f",
+    "n_obstacles": 26,
+    "start_goal_m": 6.3746,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 13.1075,
+    "safe_area_fraction": 0.4956,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   }
+  },
+  {
+   "seed": 77100261,
+   "A": {
+    "hash": "f08a662c297efd5f",
+    "n_obstacles": 9,
+    "start_goal_m": 5.2127,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9071,
+    "safe_area_fraction": 0.5293,
+    "min_gap_m": 1.0901,
+    "obstacles_with_gap_below_1p2m": 0.4444
+   },
+   "B": {
+    "hash": "7f0df93f52c3d1d1",
+    "n_obstacles": 13,
+    "start_goal_m": 5.2127,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9583,
+    "safe_area_fraction": 0.3989,
+    "min_gap_m": 0.8017,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "71a7f87948b2452b",
+    "n_obstacles": 23,
+    "start_goal_m": 5.2127,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0728,
+    "safe_area_fraction": 0.4879,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8696
+   }
+  },
+  {
+   "seed": 77100262,
+   "A": {
+    "hash": "cf0823ca6477169a",
+    "n_obstacles": 8,
+    "start_goal_m": 6.4686,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.9897,
+    "safe_area_fraction": 0.5669,
+    "min_gap_m": 1.0255,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "578e0cc64916dbb7",
+    "n_obstacles": 13,
+    "start_goal_m": 6.4686,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.3403,
+    "safe_area_fraction": 0.3712,
+    "min_gap_m": 0.8432,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "713907fd244b9338",
+    "n_obstacles": 23,
+    "start_goal_m": 6.4686,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.4205,
+    "safe_area_fraction": 0.5181,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8696
+   }
+  },
+  {
+   "seed": 77100263,
+   "A": {
+    "hash": "f6400e2edb89f754",
+    "n_obstacles": 9,
+    "start_goal_m": 5.6371,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.0127,
+    "safe_area_fraction": 0.5168,
+    "min_gap_m": 1.0084,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "9a08759f763740b0",
+    "n_obstacles": 16,
+    "start_goal_m": 5.6371,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.042,
+    "safe_area_fraction": 0.3207,
+    "min_gap_m": 0.8045,
+    "obstacles_with_gap_below_1p2m": 0.9375
+   },
+   "C": {
+    "hash": "a6aa9ff25c323770",
+    "n_obstacles": 24,
+    "start_goal_m": 5.6371,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8663,
+    "safe_area_fraction": 0.4975,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.875
+   }
+  },
+  {
+   "seed": 77100264,
+   "A": {
+    "hash": "9ee225fcda089a76",
+    "n_obstacles": 8,
+    "start_goal_m": 5.4871,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7056,
+    "safe_area_fraction": 0.5373,
+    "min_gap_m": 1.0266,
+    "obstacles_with_gap_below_1p2m": 0.375
+   },
+   "B": {
+    "hash": "1439d3783851fa10",
+    "n_obstacles": 13,
+    "start_goal_m": 5.4871,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.6763,
+    "safe_area_fraction": 0.3738,
+    "min_gap_m": 0.8881,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "331331d53bc182e8",
+    "n_obstacles": 28,
+    "start_goal_m": 5.4871,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.9148,
+    "safe_area_fraction": 0.4192,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9286
+   }
+  },
+  {
+   "seed": 77100265,
+   "A": {
+    "hash": "d5653105d3d6e551",
+    "n_obstacles": 9,
+    "start_goal_m": 5.1771,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0506,
+    "safe_area_fraction": 0.5168,
+    "min_gap_m": 1.0841,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "d9ccfbae57b3994f",
+    "n_obstacles": 15,
+    "start_goal_m": 5.1771,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0506,
+    "safe_area_fraction": 0.3652,
+    "min_gap_m": 0.8502,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "e6953534caea387a",
+    "n_obstacles": 22,
+    "start_goal_m": 5.1771,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0506,
+    "safe_area_fraction": 0.5259,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100267,
+   "A": {
+    "hash": "fb31a320ce664205",
+    "n_obstacles": 7,
+    "start_goal_m": 5.3031,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2127,
+    "safe_area_fraction": 0.5437,
+    "min_gap_m": 1.0726,
+    "obstacles_with_gap_below_1p2m": 0.5714
+   },
+   "B": {
+    "hash": "fc53c54dbc4e6eba",
+    "n_obstacles": 13,
+    "start_goal_m": 5.3031,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.4462,
+    "safe_area_fraction": 0.381,
+    "min_gap_m": 0.8456,
+    "obstacles_with_gap_below_1p2m": 1.0
+   },
+   "C": {
+    "hash": "f84e503c29e45de1",
+    "n_obstacles": 22,
+    "start_goal_m": 5.3031,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5855,
+    "safe_area_fraction": 0.5221,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100271,
+   "A": {
+    "hash": "a278317fd7f10068",
+    "n_obstacles": 11,
+    "start_goal_m": 5.2236,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0941,
+    "safe_area_fraction": 0.4664,
+    "min_gap_m": 1.0138,
+    "obstacles_with_gap_below_1p2m": 0.2727
+   },
+   "B": {
+    "hash": "0da80a67908ea38a",
+    "n_obstacles": 13,
+    "start_goal_m": 5.2236,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0941,
+    "safe_area_fraction": 0.4123,
+    "min_gap_m": 0.8068,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "ef19e7995b071173",
+    "n_obstacles": 24,
+    "start_goal_m": 5.2236,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.7326,
+    "safe_area_fraction": 0.5116,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   }
+  },
+  {
+   "seed": 77100272,
+   "A": {
+    "hash": "a686897601848fb6",
+    "n_obstacles": 11,
+    "start_goal_m": 5.5018,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1583,
+    "safe_area_fraction": 0.4787,
+    "min_gap_m": 1.0139,
+    "obstacles_with_gap_below_1p2m": 0.5455
+   },
+   "B": {
+    "hash": "a385cc4264bbac00",
+    "n_obstacles": 13,
+    "start_goal_m": 5.5018,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1583,
+    "safe_area_fraction": 0.3667,
+    "min_gap_m": 0.8156,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "d1c7049c2ebd9826",
+    "n_obstacles": 22,
+    "start_goal_m": 5.5018,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.4471,
+    "safe_area_fraction": 0.5308,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8636
+   }
+  },
+  {
+   "seed": 77100273,
+   "A": {
+    "hash": "963324e6c56da5ef",
+    "n_obstacles": 10,
+    "start_goal_m": 5.3227,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2763,
+    "safe_area_fraction": 0.4758,
+    "min_gap_m": 1.034,
+    "obstacles_with_gap_below_1p2m": 0.6
+   },
+   "B": {
+    "hash": "8ade1fbdb6508beb",
+    "n_obstacles": 14,
+    "start_goal_m": 5.3227,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.4512,
+    "safe_area_fraction": 0.3547,
+    "min_gap_m": 0.8066,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "fb03c10ac5d82924",
+    "n_obstacles": 24,
+    "start_goal_m": 5.3227,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.5426,
+    "safe_area_fraction": 0.506,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9167
+   }
+  },
+  {
+   "seed": 77100277,
+   "A": {
+    "hash": "43cb8b0e6fb77f7e",
+    "n_obstacles": 8,
+    "start_goal_m": 5.247,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1491,
+    "safe_area_fraction": 0.5178,
+    "min_gap_m": 1.0631,
+    "obstacles_with_gap_below_1p2m": 0.625
+   },
+   "B": {
+    "hash": "312c3ef450c10f78",
+    "n_obstacles": 11,
+    "start_goal_m": 5.247,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1491,
+    "safe_area_fraction": 0.3926,
+    "min_gap_m": 0.8684,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "C": {
+    "hash": "453f58dbd09ca0fd",
+    "n_obstacles": 22,
+    "start_goal_m": 5.247,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.6441,
+    "safe_area_fraction": 0.5942,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100279,
+   "A": {
+    "hash": "ff1e0042d0e75932",
+    "n_obstacles": 7,
+    "start_goal_m": 5.9744,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.182,
+    "safe_area_fraction": 0.522,
+    "min_gap_m": 1.0053,
+    "obstacles_with_gap_below_1p2m": 0.2857
+   },
+   "B": {
+    "hash": "f369fa23a82c0775",
+    "n_obstacles": 13,
+    "start_goal_m": 5.9744,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1406,
+    "safe_area_fraction": 0.3821,
+    "min_gap_m": 0.8853,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "9dd70d20d7d02d8e",
+    "n_obstacles": 23,
+    "start_goal_m": 5.9744,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.9335,
+    "safe_area_fraction": 0.4861,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8261
+   }
+  },
+  {
+   "seed": 77100280,
+   "A": {
+    "hash": "72c380913db856b0",
+    "n_obstacles": 9,
+    "start_goal_m": 5.3842,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.3098,
+    "safe_area_fraction": 0.5511,
+    "min_gap_m": 1.233,
+    "obstacles_with_gap_below_1p2m": 0.0
+   },
+   "B": {
+    "hash": "a41f0835aba1d3c4",
+    "n_obstacles": 13,
+    "start_goal_m": 5.3842,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.2991,
+    "safe_area_fraction": 0.3858,
+    "min_gap_m": 0.8821,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "36d4a2ebd03a98e3",
+    "n_obstacles": 28,
+    "start_goal_m": 5.3842,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0462,
+    "safe_area_fraction": 0.4636,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8929
+   }
+  },
+  {
+   "seed": 77100281,
+   "A": {
+    "hash": "6127d64e454ff3cc",
+    "n_obstacles": 8,
+    "start_goal_m": 5.9061,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.424,
+    "safe_area_fraction": 0.5578,
+    "min_gap_m": 1.3079,
+    "obstacles_with_gap_below_1p2m": 0.0
+   },
+   "B": {
+    "hash": "1ce621bb59fb830d",
+    "n_obstacles": 13,
+    "start_goal_m": 5.9061,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 15.4119,
+    "safe_area_fraction": 0.4154,
+    "min_gap_m": 0.8218,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "b3cc10ddbebc94c9",
+    "n_obstacles": 30,
+    "start_goal_m": 5.9061,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9678,
+    "safe_area_fraction": 0.4334,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9
+   }
+  },
+  {
+   "seed": 77100282,
+   "A": {
+    "hash": "b95f9e55b7035f27",
+    "n_obstacles": 8,
+    "start_goal_m": 5.1222,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.5977,
+    "safe_area_fraction": 0.5334,
+    "min_gap_m": 1.1538,
+    "obstacles_with_gap_below_1p2m": 0.25
+   },
+   "B": {
+    "hash": "62ebef63b1b70661",
+    "n_obstacles": 14,
+    "start_goal_m": 5.1222,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.774,
+    "safe_area_fraction": 0.3604,
+    "min_gap_m": 0.8165,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "bb466a3f9b069955",
+    "n_obstacles": 21,
+    "start_goal_m": 5.1222,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9556,
+    "safe_area_fraction": 0.5494,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9048
+   }
+  },
+  {
+   "seed": 77100283,
+   "A": {
+    "hash": "1014cdf5fd8bae5d",
+    "n_obstacles": 11,
+    "start_goal_m": 6.1205,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1027,
+    "safe_area_fraction": 0.4894,
+    "min_gap_m": 1.0023,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "8b252fccba47a3d4",
+    "n_obstacles": 13,
+    "start_goal_m": 6.1205,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1027,
+    "safe_area_fraction": 0.425,
+    "min_gap_m": 0.8759,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "ab18c57c8c850cee",
+    "n_obstacles": 25,
+    "start_goal_m": 6.1205,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.1906,
+    "safe_area_fraction": 0.4786,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.96
+   }
+  },
+  {
+   "seed": 77100284,
+   "A": {
+    "hash": "195280dde720e93b",
+    "n_obstacles": 11,
+    "start_goal_m": 6.1603,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7654,
+    "safe_area_fraction": 0.4816,
+    "min_gap_m": 1.0063,
+    "obstacles_with_gap_below_1p2m": 0.7273
+   },
+   "B": {
+    "hash": "ef026a510976c9a7",
+    "n_obstacles": 15,
+    "start_goal_m": 6.1603,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7654,
+    "safe_area_fraction": 0.3508,
+    "min_gap_m": 0.8231,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "80f2df3d2d6c09f5",
+    "n_obstacles": 26,
+    "start_goal_m": 6.1603,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.1684,
+    "safe_area_fraction": 0.5605,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   }
+  },
+  {
+   "seed": 77100285,
+   "A": {
+    "hash": "ad0314cb3c71de76",
+    "n_obstacles": 9,
+    "start_goal_m": 6.569,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5255,
+    "safe_area_fraction": 0.5241,
+    "min_gap_m": 1.1008,
+    "obstacles_with_gap_below_1p2m": 0.3333
+   },
+   "B": {
+    "hash": "8cbece22ec61194c",
+    "n_obstacles": 14,
+    "start_goal_m": 6.569,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.2962,
+    "safe_area_fraction": 0.3695,
+    "min_gap_m": 0.8204,
+    "obstacles_with_gap_below_1p2m": 0.7857
+   },
+   "C": {
+    "hash": "1c86006c090da58b",
+    "n_obstacles": 25,
+    "start_goal_m": 6.569,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.5255,
+    "safe_area_fraction": 0.4459,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.92
+   }
+  },
+  {
+   "seed": 77100286,
+   "A": {
+    "hash": "4f1e77b76d6d6205",
+    "n_obstacles": 10,
+    "start_goal_m": 5.778,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.882,
+    "safe_area_fraction": 0.4894,
+    "min_gap_m": 1.0162,
+    "obstacles_with_gap_below_1p2m": 0.9
+   },
+   "B": {
+    "hash": "395cedcd80c81b69",
+    "n_obstacles": 13,
+    "start_goal_m": 5.778,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.692,
+    "safe_area_fraction": 0.3831,
+    "min_gap_m": 0.8385,
+    "obstacles_with_gap_below_1p2m": 0.6923
+   },
+   "C": {
+    "hash": "9959d58a154055fc",
+    "n_obstacles": 20,
+    "start_goal_m": 5.778,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.0018,
+    "safe_area_fraction": 0.5811,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.85
+   }
+  },
+  {
+   "seed": 77100287,
+   "A": {
+    "hash": "30b6d0ff8b299fc3",
+    "n_obstacles": 10,
+    "start_goal_m": 6.0265,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7157,
+    "safe_area_fraction": 0.487,
+    "min_gap_m": 1.0731,
+    "obstacles_with_gap_below_1p2m": 0.6
+   },
+   "B": {
+    "hash": "10bcececb6c02ff9",
+    "n_obstacles": 14,
+    "start_goal_m": 6.0265,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 9.7169,
+    "safe_area_fraction": 0.3547,
+    "min_gap_m": 0.8209,
+    "obstacles_with_gap_below_1p2m": 0.9286
+   },
+   "C": {
+    "hash": "90afdfe52e47a3ad",
+    "n_obstacles": 23,
+    "start_goal_m": 6.0265,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.5705,
+    "safe_area_fraction": 0.4767,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9565
+   }
+  },
+  {
+   "seed": 77100289,
+   "A": {
+    "hash": "f731d4db82512f42",
+    "n_obstacles": 9,
+    "start_goal_m": 5.0598,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.8977,
+    "safe_area_fraction": 0.5333,
+    "min_gap_m": 1.3426,
+    "obstacles_with_gap_below_1p2m": 0.0
+   },
+   "B": {
+    "hash": "dd100851aa7fe487",
+    "n_obstacles": 13,
+    "start_goal_m": 5.0598,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 11.919,
+    "safe_area_fraction": 0.3669,
+    "min_gap_m": 0.8021,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "8988ee7fa7ee9874",
+    "n_obstacles": 27,
+    "start_goal_m": 5.0598,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.132,
+    "safe_area_fraction": 0.4832,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.8519
+   }
+  },
+  {
+   "seed": 77100290,
+   "A": {
+    "hash": "8957b61cf7e19028",
+    "n_obstacles": 9,
+    "start_goal_m": 5.3421,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.6249,
+    "safe_area_fraction": 0.5003,
+    "min_gap_m": 1.0556,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "301cad17fc5a0513",
+    "n_obstacles": 14,
+    "start_goal_m": 5.3421,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.7491,
+    "safe_area_fraction": 0.3493,
+    "min_gap_m": 0.8231,
+    "obstacles_with_gap_below_1p2m": 0.8571
+   },
+   "C": {
+    "hash": "4dfa0d6a13335fce",
+    "n_obstacles": 22,
+    "start_goal_m": 5.3421,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 17.6918,
+    "safe_area_fraction": 0.5049,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   }
+  },
+  {
+   "seed": 77100291,
+   "A": {
+    "hash": "354a733654ff0ff3",
+    "n_obstacles": 9,
+    "start_goal_m": 5.1288,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2234,
+    "safe_area_fraction": 0.527,
+    "min_gap_m": 1.1316,
+    "obstacles_with_gap_below_1p2m": 0.5556
+   },
+   "B": {
+    "hash": "c6257419699abe77",
+    "n_obstacles": 13,
+    "start_goal_m": 5.1288,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.2527,
+    "safe_area_fraction": 0.4087,
+    "min_gap_m": 0.8005,
+    "obstacles_with_gap_below_1p2m": 0.6923
+   },
+   "C": {
+    "hash": "63e3a34f35f2365d",
+    "n_obstacles": 28,
+    "start_goal_m": 5.1288,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 10.9968,
+    "safe_area_fraction": 0.431,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100293,
+   "A": {
+    "hash": "9083da9ed4d78d30",
+    "n_obstacles": 8,
+    "start_goal_m": 7.2664,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.2876,
+    "safe_area_fraction": 0.5132,
+    "min_gap_m": 1.0622,
+    "obstacles_with_gap_below_1p2m": 0.5
+   },
+   "B": {
+    "hash": "8ff2141129e0c7e2",
+    "n_obstacles": 13,
+    "start_goal_m": 7.2664,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 12.5261,
+    "safe_area_fraction": 0.3565,
+    "min_gap_m": 0.846,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "8c19ac6aee9934b9",
+    "n_obstacles": 22,
+    "start_goal_m": 7.2664,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.4634,
+    "safe_area_fraction": 0.5668,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9545
+   }
+  },
+  {
+   "seed": 77100295,
+   "A": {
+    "hash": "96228084b375d9d7",
+    "n_obstacles": 11,
+    "start_goal_m": 6.867,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8205,
+    "safe_area_fraction": 0.4729,
+    "min_gap_m": 1.0171,
+    "obstacles_with_gap_below_1p2m": 0.9091
+   },
+   "B": {
+    "hash": "425797e581d0cd26",
+    "n_obstacles": 14,
+    "start_goal_m": 6.867,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.6426,
+    "safe_area_fraction": 0.3596,
+    "min_gap_m": 0.8069,
+    "obstacles_with_gap_below_1p2m": 0.9286
+   },
+   "C": {
+    "hash": "5da583406434c8f5",
+    "n_obstacles": 25,
+    "start_goal_m": 6.867,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 8.492,
+    "safe_area_fraction": 0.5117,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.96
+   }
+  },
+  {
+   "seed": 77100297,
+   "A": {
+    "hash": "c5cdd0274080eef9",
+    "n_obstacles": 9,
+    "start_goal_m": 6.3716,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.8284,
+    "safe_area_fraction": 0.505,
+    "min_gap_m": 1.1933,
+    "obstacles_with_gap_below_1p2m": 0.2222
+   },
+   "B": {
+    "hash": "270c784a3e5327a9",
+    "n_obstacles": 13,
+    "start_goal_m": 6.3716,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.092,
+    "safe_area_fraction": 0.3886,
+    "min_gap_m": 0.8017,
+    "obstacles_with_gap_below_1p2m": 0.7692
+   },
+   "C": {
+    "hash": "7bb0d0de4e2f83ca",
+    "n_obstacles": 24,
+    "start_goal_m": 6.3716,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3305,
+    "safe_area_fraction": 0.5474,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100299,
+   "A": {
+    "hash": "6258813490dfda7a",
+    "n_obstacles": 11,
+    "start_goal_m": 5.1088,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 17.0868,
+    "safe_area_fraction": 0.4309,
+    "min_gap_m": 1.053,
+    "obstacles_with_gap_below_1p2m": 0.4545
+   },
+   "B": {
+    "hash": "bc469078b34d8864",
+    "n_obstacles": 13,
+    "start_goal_m": 5.1088,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9497,
+    "safe_area_fraction": 0.3602,
+    "min_gap_m": 0.8012,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "0db0f79be0544b30",
+    "n_obstacles": 21,
+    "start_goal_m": 5.1088,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9678,
+    "safe_area_fraction": 0.5501,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  },
+  {
+   "seed": 77100300,
+   "A": {
+    "hash": "2b513cfcc9561e23",
+    "n_obstacles": 9,
+    "start_goal_m": 5.2151,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.9178,
+    "safe_area_fraction": 0.5094,
+    "min_gap_m": 1.0341,
+    "obstacles_with_gap_below_1p2m": 0.7778
+   },
+   "B": {
+    "hash": "485ecd3683806b0f",
+    "n_obstacles": 15,
+    "start_goal_m": 5.2151,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 4.9012,
+    "safe_area_fraction": 0.3617,
+    "min_gap_m": 0.8084,
+    "obstacles_with_gap_below_1p2m": 0.7333
+   },
+   "C": {
+    "hash": "9e2338de8be265b4",
+    "n_obstacles": 25,
+    "start_goal_m": 5.2151,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 7.2349,
+    "safe_area_fraction": 0.5639,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.92
+   }
+  },
+  {
+   "seed": 77100301,
+   "A": {
+    "hash": "105e93e6907fd9ea",
+    "n_obstacles": 10,
+    "start_goal_m": 6.6171,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7876,
+    "safe_area_fraction": 0.5151,
+    "min_gap_m": 1.004,
+    "obstacles_with_gap_below_1p2m": 0.7
+   },
+   "B": {
+    "hash": "6193e7a8cab1413f",
+    "n_obstacles": 15,
+    "start_goal_m": 6.6171,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.729,
+    "safe_area_fraction": 0.3751,
+    "min_gap_m": 0.8007,
+    "obstacles_with_gap_below_1p2m": 0.8667
+   },
+   "C": {
+    "hash": "92733b64abfad5a6",
+    "n_obstacles": 27,
+    "start_goal_m": 6.6171,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.7669,
+    "safe_area_fraction": 0.5066,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.9259
+   }
+  },
+  {
+   "seed": 77100302,
+   "A": {
+    "hash": "a3c7df84e8a5d34a",
+    "n_obstacles": 10,
+    "start_goal_m": 5.2865,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.4027,
+    "safe_area_fraction": 0.4852,
+    "min_gap_m": 1.0279,
+    "obstacles_with_gap_below_1p2m": 0.8
+   },
+   "B": {
+    "hash": "9471cf0c59a3d0e6",
+    "n_obstacles": 13,
+    "start_goal_m": 5.2865,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.1435,
+    "safe_area_fraction": 0.4117,
+    "min_gap_m": 0.8074,
+    "obstacles_with_gap_below_1p2m": 0.8462
+   },
+   "C": {
+    "hash": "150b734ed0e9a80c",
+    "n_obstacles": 20,
+    "start_goal_m": 5.2865,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.0607,
+    "safe_area_fraction": 0.5578,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 0.85
+   }
+  },
+  {
+   "seed": 77100303,
+   "A": {
+    "hash": "2ea49f56dd311ed7",
+    "n_obstacles": 8,
+    "start_goal_m": 5.9604,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 6.3663,
+    "safe_area_fraction": 0.5458,
+    "min_gap_m": 1.0373,
+    "obstacles_with_gap_below_1p2m": 0.375
+   },
+   "B": {
+    "hash": "5a81127162076f5f",
+    "n_obstacles": 13,
+    "start_goal_m": 5.9604,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 5.8991,
+    "safe_area_fraction": 0.4088,
+    "min_gap_m": 0.865,
+    "obstacles_with_gap_below_1p2m": 0.9231
+   },
+   "C": {
+    "hash": "7188ac8306edc502",
+    "n_obstacles": 24,
+    "start_goal_m": 5.9604,
+    "safe_start": true,
+    "feasible": true,
+    "oracle_path_m": 18.0332,
+    "safe_area_fraction": 0.4475,
+    "min_gap_m": -0.1,
+    "obstacles_with_gap_below_1p2m": 1.0
+   }
+  }
+ ]
+}

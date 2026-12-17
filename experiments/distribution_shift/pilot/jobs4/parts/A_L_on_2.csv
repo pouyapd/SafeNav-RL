@@ -1,0 +1,6 @@
+condition,cell,agent,configuration,train_seed,episode_seed,outcome,class,steps,path_length_m,cost_steps,min_obstacle_clearance_m,interventions,activations,activations_success,outcome_ext,class_ext,steps_ext,setup_s,episode_s
+A,L:on,L,on,2,10900001,timeout,self-stop,400,0.0,0,1.3036889400924763,0,0,0,timeout,self-stop,800,0.0211,0.7024
+A,L:on,L,on,2,10900002,timeout,self-stop,400,0.30260198889300044,0,1.250522707781989,0,0,0,timeout,self-stop,800,0.0216,0.7263
+A,L:on,L,on,2,10900003,timeout,self-stop,400,1.0364454035647221,0,0.8168655469772603,0,0,0,timeout,self-stop,800,0.0373,0.7532
+A,L:on,L,on,2,10900004,timeout,self-stop,400,0.0,0,1.6547177885157234,0,0,0,timeout,self-stop,800,0.0296,0.7125
+A,L:on,L,on,2,10900005,timeout,self-stop,400,0.3611048056744037,0,1.1690086827053978,0,0,0,timeout,self-stop,800,0.0618,0.7583
