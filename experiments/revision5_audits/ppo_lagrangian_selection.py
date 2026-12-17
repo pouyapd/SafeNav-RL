@@ -1,11 +1,12 @@
-"""ppo_lagrangian_selection.py — checkpoint selection of L against U and F, from the stored training logs. Nothing is run."""
+"""ppo_lagrangian_selection.py — checkpoint selection of L against U and F, from the stored training logs. Nothing is run. Argument v2: corrected L."""
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-DIRS = {"U": "results/training_logs/unfiltered", "F": "results/training_logs/filtered", "L": "experiments/ppo_lagrangian/runs"}
+DIRS = {"U": "results/training_logs/unfiltered", "F": "results/training_logs/filtered", "L": "experiments/ppo_lagrangian_v2/runs" if "v2" in sys.argv else "experiments/ppo_lagrangian/runs"}
 rows, matched = [], []
 val = {(a, s): pd.read_csv(ROOT / d / f"seed_{s}/validation.csv") for a, d in DIRS.items() for s in range(5)}
 for (a, s), v in val.items():
@@ -27,7 +28,7 @@ for (a, s), v in val.items():
     rows.append(r)
 r = pd.DataFrame(rows)
 m = pd.DataFrame(matched).groupby(["seed", "step"]).first().reset_index()
-out = ROOT / "experiments/revision5_audits/ppo_lagrangian"
+out = ROOT / "experiments/revision5_audits" / ("ppo_lagrangian_v2" if "v2" in sys.argv else "ppo_lagrangian")
 out.mkdir(exist_ok=True)
 r.round(4).to_csv(out / "checkpoint_selection.csv", index=False)
 m.round(4).to_csv(out / "validation_at_matched_steps.csv", index=False)

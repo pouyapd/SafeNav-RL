@@ -1,4 +1,4 @@
-"""failure_test_set.py — failures of L, U and F on the expert test set (reads failures/test_set_end_states.csv)."""
+"""failure_test_set.py — failures of L, U and F on the expert test set (reads test_set_end_states.csv in failures/ or in the folder given)."""
 import sys
 from pathlib import Path
 
@@ -10,7 +10,7 @@ sys.path.insert(0, str(HERE))
 from failure_geometry import CATS, features, scenario_bootstrap   # noqa: E402
 
 pd.set_option("display.width", 220)
-out = HERE / "failures"
+out = HERE / (sys.argv[1] if len(sys.argv) > 1 else "failures")
 d = pd.read_csv(out / "test_set_end_states.csv")
 obs = d.obstacles.map(lambda t: np.array([[float(v) for v in o.split(",")] for o in t.split(";")]))
 f = pd.DataFrame([features((r.start_x, r.start_y), (r.goal_x, r.goal_y), (r.end_x, r.end_y), r.end_heading, o) for r, o in zip(d.itertuples(), obs)])
