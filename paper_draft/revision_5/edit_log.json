@@ -320,8 +320,14 @@
  [
   "final_manuscript.tex",
   "PPO-Lagrangian: assumptions",
-  "Go-to-goal, potential field, DWA-style planner, planner alone, path followers & No standard PPO-Lagrangian and no MPC with a DT-CBF; a non-standard Lagrangian variant is reported in Supplementary Section~S12 \\\\",
-  "Go-to-goal, potential field, DWA-style planner, PPO-Lagrangian (one budget, not tuned), planner alone, path followers & No MPC with a DT-CBF; no tuned constrained-RL method \\\\"
+  "DWA-style planner, planner alone, path followers & ",
+  "DWA-style planner, PPO-Lagrangian (one budget, not tuned), planner alone, path followers & "
+ ],
+ [
+  "final_manuscript.tex",
+  "PPO-Lagrangian: assumptions",
+  "No standard PPO-Lagrangian and no MPC with a DT-CBF; a non-standard Lagrangian variant is reported in Supplementary Section~S12 \\\\",
+  "No MPC with a DT-CBF; no tuned constrained-RL method \\\\"
  ],
  [
   "final_manuscript.tex",
@@ -388,6 +394,24 @@
   "PPO-Lagrangian: availability",
   "\\path{research/experiments/round4/}. The repository is public under the MIT licence. The five final ($10^6$-step) checkpoints used in one secondary analysis are not public; their SHA-256 hashes are recorded in the repository.",
   "\\path{research/experiments/round4/}; layout shifts (protocol, scenarios, per-episode results, analysis): \\path{experiments/distribution_shift/}; PPO-Lagrangian baseline (amended protocol, training logs, selected checkpoints, per-episode results): \\path{experiments/ppo_lagrangian_v2/}, and its superseded first version: \\path{experiments/ppo_lagrangian/}; failure analysis and obstacle counts: \\path{experiments/revision5_audits/}. The repository is public under the MIT licence. The final ($10^6$-step) checkpoints of the five filter-trained and the five PPO-Lagrangian agents, each used in one secondary analysis, are not public; their SHA-256 hashes are recorded in the repository."
+ ],
+ [
+  "final_manuscript.tex",
+  "PPO-Lagrangian: availability",
+  "The final checkpoints used for the checkpoint-selection analysis are not yet in the public repository.",
+  "The final checkpoints used for the checkpoint-selection analysis and those of the PPO-Lagrangian agents are not in the public repository."
+ ],
+ [
+  "cover_letter.tex",
+  "PPO-Lagrangian",
+  "but the stalls moved to the filter boundary and total deadlock barely changed.",
+  "but the stalls moved to the filter boundary and total deadlock barely changed. A PPO-Lagrangian baseline with a zero cost budget and no filter also stopped on its own in many episodes."
+ ],
+ [
+  "cover_letter.tex",
+  "availability",
+  "Five checkpoints of one secondary analysis are not public (their SHA-256 hashes are recorded).",
+  "The final checkpoints used in two secondary analyses are not public (their SHA-256 hashes are recorded)."
  ],
  [
   "references.bib",

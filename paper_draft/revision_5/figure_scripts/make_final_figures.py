@@ -412,7 +412,7 @@ def main():
     fig_effects()
     fig_latency()
     fig_stall_mechanisms()
-    (HERE / "figures" / "figure_log.json").write_text(json.dumps(LOG, indent=1, default=str))
+    (HERE / "figure_log.json").write_text(json.dumps(LOG, indent=1, default=str))
     print(json.dumps(LOG, indent=1, default=str))
     return 0
 
