@@ -5,7 +5,8 @@ stays. The SHA-256 of each file before the change is written to experiments/tool
 
 --records does the same for the run records and training summaries of experiments/ (JSON, where the prefix is escaped).
 There the position of every removed prefix is stored in experiments/tools/PATHS_NORMALISED_RECORDS.json, so --verify can
-restore those files exactly too. The SHA256SUMS files next to the data refer to the original bytes.
+restore those files exactly too. Hashes and offsets refer to the files with LF line endings, as git stores them, so the
+check also holds on a Windows checkout with CRLF. The SHA256SUMS files next to the data refer to the original bytes.
 
     python experiments/tools/normalise_local_paths.py            # once, already done (December 2026)
     python experiments/tools/normalise_local_paths.py --records  # once, already done (December 2026)
@@ -25,17 +26,18 @@ ESC = PREFIX.replace(b"\\", b"\\\\")                     # the prefix as written
 LIST = Path(__file__).with_name("PATHS_NORMALISED_SHA256.txt")
 RECORDS = Path(__file__).with_name("PATHS_NORMALISED_RECORDS.json")
 sha = lambda b: hashlib.sha256(b).hexdigest()   # noqa: E731
+read = lambda f: (ROOT / f).read_bytes().replace(b"\r\n", b"\n")   # noqa: E731  git stores LF; Windows checkouts may add CR
 
 if "--verify" in sys.argv:
     bad = 0
     for line in LIST.read_text(encoding="utf-8").splitlines():
         h, f = line.split("  ", 1)
-        ok = sha(REL.sub(b"," + PREFIX.replace(b"\\", b"\\\\"), (ROOT / f).read_bytes())) == h
+        ok = sha(REL.sub(b"," + PREFIX.replace(b"\\", b"\\\\"), read(f))) == h
         bad += not ok
         print("OK  " if ok else "FAIL", f)
     if RECORDS.is_file():
         for f, r in json.loads(RECORDS.read_text(encoding="utf-8")).items():
-            b, out, last = (ROOT / f).read_bytes(), [], 0
+            b, out, last = read(f), [], 0
             for o in r["offsets"]:                       # offsets in the normalised file, ascending
                 out += [b[last:o], ESC]
                 last = o
