@@ -1,0 +1,41 @@
+[
+ {
+  "command": "experiments/ppo_lagrangian/train.py --seed 0 --run-dir experiments/ppo_lagrangian/pilot/seed_0_100k --timesteps 100000 --low-priority",
+  "git_commit": "54a9a1c86f60029bf727a6f9007a77135d270f1e",
+  "safenav_or_configs_modified": false,
+  "python": "3.12.7",
+  "torch": "2.10.0+cpu",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "power_online_at_start": "False",
+  "started": "2026-12-14 23:17:01",
+  "args": {
+   "seed": 0,
+   "run_dir": "experiments/ppo_lagrangian/pilot/seed_0_100k",
+   "timesteps": 100000,
+   "config": "configs\\default_config.yaml",
+   "cost_limit": 0.0,
+   "lambda_init": 0.001,
+   "lambda_lr": 0.035,
+   "threads": 1,
+   "resume": false,
+   "quiet": false,
+   "low_priority": true
+  },
+  "finished": "2026-12-14 23:21:03",
+  "wall_s_this_invocation": 242.7,
+  "cpu_s_this_invocation": 233.1,
+  "peak_memory_mb": 322.0703125,
+  "power_online_at_end": "False",
+  "summary": {
+   "timesteps": 100352,
+   "episodes": 798,
+   "wall_time_s": 240.82552075386047,
+   "best_validation": [
+    0.8166666666666667,
+    -0.03333333333333333,
+    9.100104765949203
+   ],
+   "final_checkpoint": "experiments\\ppo_lagrangian\\pilot\\seed_0_100k\\checkpoints\\final.pt"
+  }
+ }
+]

@@ -1,0 +1,11 @@
+{
+  "timesteps": 1001472,
+  "episodes": 5034,
+  "wall_time_s": 5012.056796312332,
+  "best_validation": [
+    0.8833333333333333,
+    -0.03333333333333333,
+    10.185814648543243
+  ],
+  "final_checkpoint": "experiments\\ppo_lagrangian\\runs\\seed_0\\checkpoints\\final.pt"
+}

@@ -1,0 +1,86 @@
+{
+ "ppo_filtered|filter=on|mean|expert": {
+  "episodes": 15,
+  "seeds": 1,
+  "success_rate": 0.4,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.6,
+  "mean_cost_steps": 0.0,
+  "episodes_with_cost": 0.0,
+  "mean_steps": 312.8,
+  "mean_path_length_m": 3.85956222356604,
+  "mean_return": -7.622644994002946,
+  "intervention_rate": 0.3437766410912191,
+  "min_clearance_m": 0.30000000224492035,
+  "timeout_classes": {
+   "filter-blocked": 3,
+   "self-stop": 6,
+   "other stall": 0,
+   "moving": 0
+  }
+ },
+ "ppo_filtered|filter=recovery|mean|expert": {
+  "episodes": 15,
+  "seeds": 1,
+  "success_rate": 0.8666666666666667,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.13333333333333333,
+  "mean_cost_steps": 0.0,
+  "episodes_with_cost": 0.0,
+  "mean_steps": 242.4,
+  "mean_path_length_m": 7.315449795966442,
+  "mean_return": 6.6564676258194995,
+  "intervention_rate": 0.4474697469746975,
+  "min_clearance_m": 0.31127615669923686,
+  "timeout_classes": {
+   "filter-blocked": 0,
+   "self-stop": 0,
+   "other stall": 0,
+   "moving": 2
+  }
+ },
+ "ppo_unfiltered|filter=on|mean|expert": {
+  "episodes": 15,
+  "seeds": 1,
+  "success_rate": 0.5333333333333333,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.4666666666666667,
+  "mean_cost_steps": 0.0,
+  "episodes_with_cost": 0.0,
+  "mean_steps": 237.4,
+  "mean_path_length_m": 4.151576829235141,
+  "mean_return": -9.816263981866458,
+  "intervention_rate": 0.7941589441168211,
+  "min_clearance_m": 0.30000000384110465,
+  "timeout_classes": {
+   "filter-blocked": 6,
+   "self-stop": 1,
+   "other stall": 0,
+   "moving": 0
+  }
+ },
+ "ppo_unfiltered|filter=recovery|mean|expert": {
+  "episodes": 15,
+  "seeds": 1,
+  "success_rate": 0.7333333333333333,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.26666666666666666,
+  "mean_cost_steps": 0.0,
+  "episodes_with_cost": 0.0,
+  "mean_steps": 205.4,
+  "mean_path_length_m": 6.597264452921229,
+  "mean_return": 2.6465869589989595,
+  "intervention_rate": 0.6306394027913015,
+  "min_clearance_m": 0.30991744229643176,
+  "timeout_classes": {
+   "filter-blocked": 0,
+   "self-stop": 0,
+   "other stall": 0,
+   "moving": 4
+  }
+ }
+}

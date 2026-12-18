@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeNav-RL: why learned navigation policies stall behind a safety filter</title>
+<meta name="description" content="A reproducible 2D simulation study of deadlock when a reinforcement-learning navigation policy runs behind a control-barrier-function safety filter: two stall mechanisms, a planning-level recovery layer, layout shifts and a PPO-Lagrangian baseline.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SafeNav-RL">
+<meta property="og:description" content="Safe reinforcement learning for 2D robot navigation: why learned policies stall behind a CBF safety filter, and what removes the stall. Simulation only.">
+<meta property="og:url" content="https://pouyapd.github.io/SafeNav-RL/">
+<meta property="og:image" content="https://pouyapd.github.io/SafeNav-RL/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151b23'/%3E%3Ccircle cx='19' cy='12' r='5' fill='%239198a1'/%3E%3Ccircle cx='19' cy='12' r='8.5' fill='none' stroke='%233fc1b0' stroke-dasharray='2 2'/%3E%3Cpath d='M5 25 C11 24 9 18 14 20 S22 27 28 24' fill='none' stroke='%233fc1b0' stroke-width='2.2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0d1117;--card:#151b23;--border:#30363d;--line:#3d444d;
+  --text:#f0f6fc;--muted:#9198a1;--accent:#3fc1b0;--warn:#d29922;
+  --radius:12px;--max:1080px;
+}
+@media (prefers-color-scheme: light){
+  :root{--bg:#ffffff;--card:#f6f8fa;--border:#d1d9e0;--line:#c8d1da;
+        --text:#1f2328;--muted:#59636e;--accent:#1a7f74;--warn:#9a6700;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+header.top{padding-top:28px;padding-bottom:8px}
+header.top img{display:block;width:100%;height:auto}
+h1.banner{margin:0;font-size:inherit}
+nav.links{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--border);
+  border-radius:999px;background:var(--card);color:var(--text);text-decoration:none;font-size:15px}
+nav.links a:hover{border-color:var(--accent)}
+nav.links a.primary{border-color:var(--accent);color:var(--accent)}
+.lead{font-size:clamp(18px,2.2vw,21px);line-height:1.5;max-width:62ch;margin:18px 0 8px}
+.note{color:var(--muted);font-size:14px;margin:0 0 8px}
+.badge{display:inline-block;font-size:12.5px;letter-spacing:.02em;padding:2px 10px;border-radius:999px;
+  border:1px solid var(--border);color:var(--muted);margin:0 6px 6px 0}
+section{padding:36px 0 8px;border-top:1px solid var(--border);margin-top:28px}
+h2{font-size:clamp(22px,2.6vw,27px);line-height:1.25;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.num{font-size:clamp(26px,3.4vw,32px);font-weight:600;line-height:1.15;margin:2px 0 6px;font-variant-numeric:tabular-nums}
+.num small{font-size:15px;font-weight:400;color:var(--muted)}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:4px 0}
+figure{margin:18px 0 6px}
+figure.plot{background:#ffffff;border:1px solid var(--border);border-radius:var(--radius);padding:10px}
+figure img{display:block;width:100%;height:auto}
+figcaption{color:var(--muted);font-size:14px;margin-top:8px;max-width:90ch}
+figure.plot figcaption{color:#59636e;padding:0 4px 2px}
+.anim{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+.anim figure{margin:0;background:#09112d;border:1px solid var(--border);border-radius:var(--radius);padding:8px;max-width:560px}
+.anim figcaption{padding:0 6px 4px}
+@media (max-width:820px){.anim{grid-template-columns:1fr}}
+.tbl{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{background:var(--card);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+tr.hl td{font-weight:600}
+.limits li::marker{color:var(--warn)}
+pre{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;overflow-x:auto;
+  font:13.5px/1.55 ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;margin:10px 0 14px}
+code{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-size:.9em}
+footer{border-top:1px solid var(--border);margin-top:36px;padding-top:22px;padding-bottom:40px;color:var(--muted);font-size:14px}
+footer p{max-width:none}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1 class="banner"><picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <img src="assets/banner-dark.svg" alt="SafeNav-RL: safe reinforcement learning for 2D robot navigation" width="1152" height="259">
+  </picture></h1>
+  <p class="lead">A control-barrier-function (CBF) safety filter can make a reinforcement-learning navigation policy collision-free. It does not make it reach the goal: a robot that may never come close to an obstacle can also stall in front of it. SafeNav-RL measures <strong>why</strong> learned policies stall behind such a filter, and <strong>what</strong> removes the stall.</p>
+  <p><span class="badge">simulation only</span><span class="badge">2D · static circular obstacles</span><span class="badge">PPO · CBF filter · recovery planner</span><span class="badge">manuscript not peer reviewed</span></p>
+  <nav class="links" aria-label="Project links">
+    <a class="primary" href="https://github.com/pouyapd/SafeNav-RL">Code on GitHub</a>
+    <a href="https://github.com/pouyapd/SafeNav-RL/blob/main/paper_draft/revision_5/final_manuscript.pdf">Manuscript (revision 5)</a>
+    <a href="https://github.com/pouyapd/SafeNav-RL/blob/main/paper_draft/revision_5/final_supplementary.pdf">Supplement</a>
+    <a href="#results">Key results</a>
+    <a href="#limits">Limits</a>
+  </nav>
+</header>
+
+<main class="wrap">
+<section aria-labelledby="problem">
+  <h2 id="problem">The problem: safe, but stuck</h2>
+  <div class="anim">
+    <div>
+      <p>The filter keeps the policy's turn rate and lowers its speed until every obstacle constraint holds. That guarantees a safety margin at every step in the simulator. Near the keep-out boundary, however, only headings that point away from the obstacle allow any motion, so the robot can deadlock.</p>
+      <p>The animation replays stored benchmark trajectories on the first expert test scenario, which was not selected by hand. Here the PPO agent trained with the filter times out at the boundary. The PPO agent trained without the filter also times out, with no filter at test time. The potential field with the filter reaches the goal, and go-to-goal without the filter collides.</p>
+      <p class="note">On the expert stage, adding the filter at test time lowers the success of the PPO agent trained without it from 94.6&nbsp;% to 65.0&nbsp;%, with no collision in any of the 3,600 benchmark episodes with the filter on.</p>
+    </div>
+    <figure>
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="assets/safenav-rl-final-frame.png">
+        <img src="assets/safenav-rl.gif" width="720" height="775" loading="lazy" decoding="async"
+             alt="Animated replay of one expert test scenario for four controllers. PPO trained with the filter, filter on: times out at step 400 at a keep-out boundary. PPO trained without the filter, filter off: times out at step 400. Potential field, filter on: reaches the goal in 207 steps. Go-to-goal, filter off: collides after 48 steps.">
+      </picture>
+      <figcaption>Replay of <code>results/benchmark/trajectories.npz</code>, expert test scenario 2,200,000, training seed 0. Dotted circles: the keep-out boundary the filter enforces.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="approach">
+  <h2 id="approach">What the study does</h2>
+  <div class="grid g3">
+    <div class="card">
+      <p class="kicker">Filter</p>
+      <h3>A one-step CBF speed filter</h3>
+      <p>Closed-form and exact for the unicycle. One-step safety does not depend on the turn rate, and near the boundary the headings that allow motion collapse to a half-plane. These properties follow from the model; they are not new theory.</p>
+    </div>
+    <div class="card">
+      <p class="kicker">Diagnosis</p>
+      <h3>Two stall mechanisms</h3>
+      <p>Every timeout is checked against a geometric feasibility oracle and classified. Agents trained <em>without</em> the filter are mostly blocked by it at the boundary. Agents trained <em>with</em> it mostly stop by themselves before the boundary.</p>
+    </div>
+    <div class="card">
+      <p class="kicker">Recovery</p>
+      <h3>Planning at stalls, filter unchanged</h3>
+      <p>When the robot has made no progress for 3&nbsp;s, a receding-horizon planner with a shortest-path cost proposes multi-step manoeuvres. The filter still checks every action. It is used as an intervention, not claimed as a new planner.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="results" id="results-section">
+  <h2 id="results">Key results</h2>
+  <p class="note">Confirmatory results come from pre-specified protocols with paired hierarchical bootstrap intervals over training seeds and scenarios, Holm-adjusted. Brackets are 95&nbsp;% intervals.</p>
+  <div class="grid g3">
+    <div class="card">
+      <p class="kicker">Removing self-stops is not enough</p>
+      <p>A correction penalty, a Beta policy and a reward without the risk term each removed self-stops, wholly or in part. Filter-blocked stalls took their place, and total deadlock hardly changed. The pre-registered primary test of the correction penalty was null.</p>
+    </div>
+    <div class="card">
+      <p class="kicker">Recovery removes most deadlock</p>
+      <p class="num">39.2 → 85.9&nbsp;% <small>success</small></p>
+      <p>Agents trained with the filter: deadlock 58.8&nbsp;% → 0.6&nbsp;%. Agents trained without it: success 46.4&nbsp;% → 85.2&nbsp;%. 500 unused scenarios, 0 collisions. About 14&nbsp;% of episodes still run out of time while moving.</p>
+    </div>
+    <div class="card">
+      <p class="kicker">A classical planner does better</p>
+      <p class="num">95.0&nbsp;% <small>vs 86.3 / 85.2&nbsp;%</small></p>
+      <p>The planner alone, with the exact map at every step, was more successful than the learned policy with recovery (round 4), and again in every layout of round 5. A wrong map brings deadlock back to 18–21&nbsp;%.</p>
+    </div>
+  </div>
+
+  <figure class="plot">
+    <img src="figures/recovery_outcomes.png" width="1400" height="460" loading="lazy" decoding="async"
+         alt="Stacked outcome bars for the baseline and four recovery variants, for agents trained with and without the filter. Success rises from 39 and 46 percent at baseline to 86 and 85 percent with triggered planning (C); its remaining failures are moving timeouts.">
+    <figcaption>Round 3: outcomes in % of 2,500 episodes per bar (manuscript revision 5, Figure 11, top). C is the primary recovery method; "straight-line cost" is the same planner without global information.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="shift">
+  <h2 id="shift">Outside the training distribution (round 5)</h2>
+  <p>The committed agents, with no retraining, were run on two static layout types that the training generator cannot produce: <strong>B</strong>, denser fields with gaps of 0.8&nbsp;m, and <strong>C</strong>, a wall with one doorway. The same 300 starts and goals were used in all three layouts, 45,900 episodes in total. SafeNav-RL here means the PPO policy trained without the filter, plus the filter and the recovery layer.</p>
+  <figure class="plot">
+    <img src="figures/shift_scenarios.png" width="1357" height="563" loading="lazy" decoding="async"
+         alt="One base scenario in three layouts: reference, denser with 0.8 m gaps, and a wall with one doorway. The policy with the filter times out in all three; with recovery it times out in the first two and passes the doorway to the goal in the third.">
+    <figcaption>One base scenario in its three layouts, chosen by rule (manuscript revision 5, Figure 16). Orange: PPO + filter; blue: PPO + filter + recovery.</figcaption>
+  </figure>
+
+  <div class="tbl" role="region" aria-label="Round 5 success rates" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Success, % of episodes</th><th scope="col">A: reference</th><th scope="col">B: denser</th><th scope="col">C: doorway</th></tr></thead>
+      <tbody>
+        <tr><td>PPO, no filter</td><td>93.8</td><td>84.0</td><td>70.6</td></tr>
+        <tr><td>PPO + filter</td><td>43.5</td><td>22.4</td><td>34.8</td></tr>
+        <tr class="hl"><td>SafeNav-RL (PPO + filter + recovery)</td><td>86.5</td><td>63.0</td><td>73.8</td></tr>
+        <tr><td>Planner only, exact map</td><td>97.3</td><td>87.0</td><td>94.3</td></tr>
+        <tr><td>PPO-Lagrangian, no filter</td><td>31.1</td><td>20.0</td><td>24.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><strong>The recovery gain held.</strong> Success over the filter alone: +40.6 [35.2, 46.2] points in B and +39.0 [33.3, 45.0] in C (Holm p&nbsp;&lt;&nbsp;0.001). Whether the gain changed under the shifts was not resolved.</li>
+    <li><strong>SafeNav-RL degraded.</strong> Its success fell by 23.5 and 12.7 points; about 98&nbsp;% of its failures were still moving at the step limit.</li>
+    <li><strong>The planner without the learned policy was better</strong> in all three layouts.</li>
+    <li><strong>PPO without the filter</strong> reached the goal more often than SafeNav-RL in A and B, but violated the margin in 41–68&nbsp;% of its episodes and collided in up to 6.6&nbsp;%. Every configuration with the filter had 0 collisions.</li>
+  </ul>
+  <figure class="plot">
+    <img src="figures/shift_outcomes.png" width="1384" height="506" loading="lazy" decoding="async"
+         alt="Stacked outcome bars in the three layouts. Success of PPO with filter and recovery: 86, 63 and 74 percent; planner only: 97, 87 and 94 percent; PPO with the filter alone: 43, 22 and 35 percent, mostly filter-blocked.">
+    <figcaption>Outcome composition in the three layouts (manuscript revision 5, Figure 17). "C": the recovery layer; "sensed map": the map built from the robot's own range sensor.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="lagrangian">
+  <h2 id="lagrangian">A constrained policy instead of a filter: PPO-Lagrangian</h2>
+  <p>A Lagrangian version of the same PPO agent was trained without the filter, with a zero cost budget on margin violations (5 seeds × 1M steps; default multiplier settings, not tuned). A first version divided the cost advantage by its standard deviation, which was a scaling error. The corrected version only centres it, and the correction changed none of the five primary conclusions. It was planned after the first results were known, so it is not blind.</p>
+  <div class="tbl" role="region" aria-label="PPO-Lagrangian against PPO" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Expert test set, no filter</th><th scope="col">PPO-Lagrangian</th><th scope="col">PPO</th><th scope="col">Difference [95&nbsp;% CI]</th></tr></thead>
+      <tbody>
+        <tr><td>Success</td><td>55.4&nbsp;%</td><td>94.6&nbsp;%</td><td>−39.2 [−49.2, −29.6]</td></tr>
+        <tr><td>Margin violation</td><td>15.2&nbsp;%</td><td>30.8&nbsp;%</td><td>−15.6 [−26.4, −4.8]</td></tr>
+        <tr><td>Collision</td><td>5.6&nbsp;%</td><td>1.0&nbsp;%</td><td>+4.6 [−0.2, 11.2], not resolved</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The constraint reduced margin violations, but not to zero, and cost much success; most of its failures were self-stops. With the filter and the recovery layer it reached 88.8&nbsp;% success. <strong>This is one tested configuration.</strong> It shows that, in this setting, a zero-budget PPO-Lagrangian did not replace the filter. It does not show that PPO-Lagrangian is ineffective in general.</p>
+  <figure class="plot">
+    <img src="figures/shift_outcomes_lagrangian.png" width="1398" height="568" loading="lazy" decoding="async"
+         alt="Stacked outcome bars in the three layouts for the agents trained with the filter and for PPO-Lagrangian (L) alone, with the filter, and with filter and recovery. L alone: 31, 20 and 25 percent success with 12 to 18 percent collisions; L with filter and recovery: 81, 58 and 61 percent success.">
+    <figcaption>The other agents in the three layouts (manuscript revision 5, Supplementary Figure S4). F: PPO trained with the filter; L: PPO-Lagrangian, corrected version.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="limits-h" id="limits">
+  <h2 id="limits-h">What this does not show</h2>
+  <ul class="limits">
+    <li><strong>Simulation only:</strong> 2D, static circular obstacles, exact kinematics, and perfect obstacle knowledge for the filter. Nothing was tested on a robot.</li>
+    <li><strong>Two tested shifts only.</strong> The round-5 results do not show robustness to other layouts, moving obstacles, other robots or real sensing.</li>
+    <li><strong>The planner without the learned policy, given the exact map, was more successful</strong> than the learned policy with recovery, in round 4 and in all three layouts of round 5.</li>
+    <li><strong>PPO-Lagrangian was tested in one untuned configuration.</strong> A tuned constrained-RL baseline and an MPC baseline were not run.</li>
+    <li><strong>Five training seeds per variant.</strong> The round-5 protocol was committed locally before the main run but was not public before the results; the corrected PPO-Lagrangian was planned after the first version's results were known.</li>
+    <li><strong>The manuscript has not been peer reviewed.</strong></li>
+  </ul>
+</section>
+
+<section aria-labelledby="repro">
+  <h2 id="repro">Reproduce</h2>
+  <p>The trained agents, per-episode results, protocols and audits are in the repository. The checks below recompute the round-5 and PPO-Lagrangian numbers from the stored per-episode files.</p>
+<pre><code>git clone https://github.com/pouyapd/SafeNav-RL.git
+cd SafeNav-RL
+pip install -e ".[dev]"      # Python 3.10+, CPU PyTorch is enough
+pytest                       # 166 tests
+python paper_draft/revision_5/verify_numbers_r5.py      # layout shifts: 315 checks
+python paper_draft/revision_5/verify_lagrangian_r5.py   # PPO-Lagrangian: 271 checks</code></pre>
+  <p>More: the <a href="https://github.com/pouyapd/SafeNav-RL#readme">README</a>, the <a href="https://github.com/pouyapd/SafeNav-RL/blob/main/experiments/distribution_shift/DISTRIBUTION_SHIFT_RESULTS_REPORT.md">layout-shift report</a>, the <a href="https://github.com/pouyapd/SafeNav-RL/blob/main/experiments/ppo_lagrangian_v2/RESULTS_REPORT.md">PPO-Lagrangian report</a>, the <a href="https://github.com/pouyapd/SafeNav-RL/blob/main/docs/SAFETY.md">filter proof and its assumptions</a>, and the <a href="https://github.com/pouyapd/SafeNav-RL/blob/main/paper_draft/revision_5/REVISION_REPORT.md">revision report</a>.</p>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>SafeNav-RL · Pouya Bathaei Pourmand · MIT licence · <a href="https://github.com/pouyapd/SafeNav-RL">github.com/pouyapd/SafeNav-RL</a></p>
+  <p>Every number on this page is taken from the revision-5 manuscript and the results reports in the repository. Simulation only; the manuscript has not been peer reviewed.</p>
+</footer>
+</body>
+</html>

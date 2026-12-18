@@ -73,7 +73,7 @@ Each direction is a research question with a falsifiable prediction. Directions 
 
 6. **Scenarios.**
    - In-distribution (ID): the current generator **fixed** (goal distances as documented, start anywhere, no trivial scenarios); a frozen test set of ≥ 1,000 scenarios per stage.
-   - Out-of-distribution (OOD), with no training on these: denser fields (15–25 obstacles); "gates" (narrow gaps near `2(r + d_safe)`); concave traps built from obstacle clusters; and BARN-style layouts converted to circle sets.
+   - Out-of-distribution (OOD), with no training on these: denser fields (15–25 obstacles requested; when run, only 8–14 could be placed); "gates" (narrow gaps near `2(r + d_safe)`); concave traps built from obstacle clusters; and BARN-style layouts converted to circle sets.
 
 7. **Baselines and ablations.**
    - Baselines:

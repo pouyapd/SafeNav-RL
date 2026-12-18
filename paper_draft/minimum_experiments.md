@@ -30,7 +30,7 @@ Nothing in this file has been run, except where it says **done**. Expensive runs
 |---|---|---|---|
 | E1a correction penalty, 5 seeds × 300k per arm | **completed, confirmatory** | primary deadlock −5.1 points [−11.6, +1.7] (Holm p = 0.28), success +0.5 [−5.8, +6.3]: **H1 not supported**. Secondary: self-stops −19.7 [−32.2, −6.9], filter-blocked +14.0 [+2.4, +26.6] | `research/experiments/e1a/` |
 | E3 corrected generator (1,000 scenarios per stage, mean + sampled) | **completed, confirmatory** | expert H3 **partly supported** (3 of 4); contrast 4 (sampling vs. Type I) is +7.3 [+2.5, +14.3], no longer null. Intermediate: supported | `research/experiments/round2/` |
-| E3-dense (15–25 obstacles) | completed, exploratory | same ranking, lower success | same |
+| E3-dense (8–14 obstacles placed, mean 10.7; 15–25 requested) | completed, exploratory | same ranking, lower success | same |
 | E4 Beta policy and risk-free reward, 5 seeds × 300k each | **completed, confirmatory** | H4a and H4b both hold (−33.8 and −31.6 points of policy-side stalls); **in both arms filter-blocked stalls replace self-stops** | same |
 | E4-diagnostics (committed agents, raw speed commands) | completed, descriptive | every self-stop has a raw speed ≤ 0 in at least half of the last 100 steps | same |
 | E6 (part): DWA-style local planner | **completed** (tuned on validation, frozen) | expert test 96 % without the filter, 48 % with it; every timeout filter-blocked | same |

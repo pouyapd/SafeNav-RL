@@ -1,0 +1,23 @@
+# PPO-Lagrangian settings. Everything else (environment, reward, curriculum, network, PPO hyperparameters,
+# validation and checkpoint rule) is configs/default_config.yaml, unchanged, exactly as for the committed PPO agents.
+safety_filter_in_training: false      # design M8 in research/EXPERIMENT_PLAN.md ("PPO-Lagrangian (no filter in training)")
+cost:
+  definition: "c_t = 1[min_k h_k(p_{t+1}) < 0]"   # next position outside the margin set S enforced by the CBF filter
+  source: "paper Eq. (2): obstacle margin d = 0.3 m, wall margin m = 0.1 m; computed with CBFSafetyFilter.barriers"
+  cost_limit_per_episode: 0.0         # d = 0: the paper's safety requirement (the filter keeps c_t = 0 at every step).
+                                      # Any d > 0 is an author decision (see PPO_LAGRANGIAN_FEASIBILITY_REPORT.md).
+lagrangian:                           # OmniSafe PPOLag defaults (configs/on-policy/PPOLag.yaml, commit 93d4975)
+  lagrangian_multiplier_init: 0.001
+  lambda_lr: 0.035
+  lambda_optimizer: Adam
+  update: "once per rollout, before the policy update, on the mean cost of the episodes that ended in the rollout"
+  advantage: "(A_r - lambda * A_c) / (1 + lambda); A_r normalised as in the PPO baseline, A_c standardised"
+cost_critic:
+  architecture: "same as the reward critic: MLP 256x256 tanh, orthogonal init"
+  loss_weight: 0.5                    # = ppo.value_loss_coef
+  cost_gamma: 0.99                    # = ppo.gamma
+  cost_gae_lambda: 0.95               # = ppo.gae_lambda
+training:
+  total_timesteps: 1000000            # = committed PPO agents
+  seeds: [0, 1, 2, 3, 4]              # = committed PPO agents
+  checkpoint: "best validation (success, -collision, return) on 60 validation episodes, every 50k steps, filter off"

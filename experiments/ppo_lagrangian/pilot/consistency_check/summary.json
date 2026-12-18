@@ -1,0 +1,128 @@
+{
+ "ppo_unfiltered|filter=off|mean|beginner": {
+  "episodes": 20,
+  "seeds": 1,
+  "success_rate": 1.0,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.0,
+  "mean_cost_steps": 0.75,
+  "episodes_with_cost": 0.05,
+  "mean_steps": 37.9,
+  "mean_path_length_m": 3.282129806205629,
+  "mean_return": 12.390434587080481,
+  "intervention_rate": 0.0,
+  "min_clearance_m": 0.15038801848069483,
+  "timeout_classes": {
+   "filter-blocked": 0,
+   "self-stop": 0,
+   "other stall": 0,
+   "moving": 0
+  }
+ },
+ "ppo_unfiltered|filter=off|mean|expert": {
+  "episodes": 20,
+  "seeds": 1,
+  "success_rate": 0.9,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.1,
+  "mean_cost_steps": 1.45,
+  "episodes_with_cost": 0.15,
+  "mean_steps": 78.05,
+  "mean_path_length_m": 3.5397106294333947,
+  "mean_return": 10.946079940077166,
+  "intervention_rate": 0.0,
+  "min_clearance_m": 0.2000751047066232,
+  "timeout_classes": {
+   "filter-blocked": 0,
+   "self-stop": 2,
+   "other stall": 0,
+   "moving": 0
+  }
+ },
+ "ppo_unfiltered|filter=off|mean|intermediate": {
+  "episodes": 20,
+  "seeds": 1,
+  "success_rate": 1.0,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.0,
+  "mean_cost_steps": 4.4,
+  "episodes_with_cost": 0.35,
+  "mean_steps": 57.95,
+  "mean_path_length_m": 4.7375454606860865,
+  "mean_return": 12.594871882678317,
+  "intervention_rate": 0.0,
+  "min_clearance_m": 0.048004058672291905,
+  "timeout_classes": {
+   "filter-blocked": 0,
+   "self-stop": 0,
+   "other stall": 0,
+   "moving": 0
+  }
+ },
+ "ppo_unfiltered|filter=on|mean|beginner": {
+  "episodes": 20,
+  "seeds": 1,
+  "success_rate": 0.95,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.05,
+  "mean_cost_steps": 0.0,
+  "episodes_with_cost": 0.0,
+  "mean_steps": 45.6,
+  "mean_path_length_m": 3.0823000517864605,
+  "mean_return": 11.030676385198918,
+  "intervention_rate": 0.2817982456140351,
+  "min_clearance_m": 0.30007887072903056,
+  "timeout_classes": {
+   "filter-blocked": 1,
+   "self-stop": 0,
+   "other stall": 0,
+   "moving": 0
+  }
+ },
+ "ppo_unfiltered|filter=on|mean|expert": {
+  "episodes": 20,
+  "seeds": 1,
+  "success_rate": 0.7,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.3,
+  "mean_cost_steps": 0.0,
+  "episodes_with_cost": 0.0,
+  "mean_steps": 151.8,
+  "mean_path_length_m": 2.979913484641169,
+  "mean_return": -0.23503263009265946,
+  "intervention_rate": 0.6399868247694335,
+  "min_clearance_m": 0.30000000291110046,
+  "timeout_classes": {
+   "filter-blocked": 4,
+   "self-stop": 2,
+   "other stall": 0,
+   "moving": 0
+  }
+ },
+ "ppo_unfiltered|filter=on|mean|intermediate": {
+  "episodes": 20,
+  "seeds": 1,
+  "success_rate": 0.65,
+  "success_seed_sd": null,
+  "collision_rate": 0.0,
+  "timeout_rate": 0.35,
+  "mean_cost_steps": 0.0,
+  "episodes_with_cost": 0.0,
+  "mean_steps": 140.25,
+  "mean_path_length_m": 3.2712946734621093,
+  "mean_return": -2.2419842276285498,
+  "intervention_rate": 0.7832442067736185,
+  "min_clearance_m": 0.3000002433299787,
+  "timeout_classes": {
+   "filter-blocked": 7,
+   "self-stop": 0,
+   "other stall": 0,
+   "moving": 0
+  }
+ }
+}

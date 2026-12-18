@@ -32,7 +32,7 @@ Generator v3 fixes audit issues 2 and 10:
 | Training stream | per run seed | — | training | — |
 | Validation | 1,000,000 (v3) | 100 (300 total) | checkpoint selection, hyperparameter tuning **for all methods** | may be inspected |
 | Test-ID | 5,000,000 (new) | 1,000 | primary analysis | **frozen**: no inspection before pre-registration; never used for any design decision |
-| Test-OOD-dense | 6,000,000 | 500 | 15–25 obstacles | frozen |
+| Test-OOD-dense | 6,000,000 | 500 | 15–25 obstacles requested (8–14 placed when run, mean 10.7; obstacles that do not fit are skipped) | frozen |
 | Test-OOD-gates | 6,100,000 | 500 | gaps between `2(r + d_safe)` and `2(r + d_safe) + 0.3 m` on the oracle path | frozen |
 | Test-OOD-traps | 6,200,000 | 500 | concave obstacle clusters (U shapes) between start and goal | frozen; local methods expected to fail, reported as a limitation set |
 | Probe-collinear | 7,000,000 | 300 | goal directly behind an obstacle (Type II probe) | diagnostic only |

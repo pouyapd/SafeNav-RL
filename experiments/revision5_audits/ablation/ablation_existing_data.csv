@@ -1,0 +1,25 @@
+set,agent,method,episodes,success,collision,deadlock,filter_blocked,self_stop,moving_timeout,episodes_with_recovery,activations_per_episode
+"round 3, 500",F,PPO + filter,2500,39.2,0.0,58.8,20.4,38.4,2.0,0.0,0.0
+"round 3, 500",F,SafeNav-RL,2500,85.92,0.0,0.56,0.48,0.08,13.52,66.4,1.15
+"round 3, 500",U,PPO + filter,2500,46.36,0.0,53.36,48.44,4.92,0.28,0.0,0.0
+"round 3, 500",U,SafeNav-RL,2500,85.16,0.0,0.36,0.28,0.08,14.48,55.0,1.0
+"round 4 dense, 200",F,PPO + filter,1000,33.2,0.0,64.2,23.5,40.7,2.6,0.0,0.0
+"round 4 dense, 200",F,SafeNav-RL,1000,83.3,0.0,0.7,0.3,0.4,16.0,72.3,1.36
+"round 4 dense, 200",U,PPO + filter,1000,34.0,0.0,65.6,58.7,6.9,0.4,0.0,0.0
+"round 4 dense, 200",U,SafeNav-RL,1000,80.2,0.0,0.7,0.7,0.0,19.1,67.3,1.32
+"round 4, 200",-,Planner only,200,95.0,0.0,3.0,2.5,0.5,2.0,0.0,0.0
+"round 4, 200",F,PPO,1000,54.0,9.1,35.7,0.0,35.7,1.2,0.0,0.0
+"round 4, 200",F,PPO + filter,1000,43.0,0.0,54.9,19.7,35.2,2.1,0.0,0.0
+"round 4, 200",F,SafeNav-RL,1000,86.3,0.0,0.2,0.1,0.1,13.5,62.3,1.1
+"round 4, 200",U,PPO,1000,94.1,1.0,4.9,0.0,4.9,0.0,0.0,0.0
+"round 4, 200",U,PPO + filter,1000,49.1,0.0,50.8,45.2,5.6,0.1,0.0,0.0
+"round 4, 200",U,SafeNav-RL,1000,85.2,0.0,0.3,0.3,0.0,14.5,52.1,0.94
+"test set (clipped goals), 100",F,PPO,500,69.0,5.4,24.0,0.0,24.0,1.6,0.0,0.0
+"test set (clipped goals), 100",F,PPO + filter,500,61.0,0.0,37.8,13.4,24.4,1.2,0.0,0.0
+"test set (clipped goals), 100",F,SafeNav-RL,500,91.6,0.0,0.2,0.2,0.0,8.2,42.8,0.74
+"test set (clipped goals), 100",L,PPO,500,59.8,3.0,36.6,0.0,36.2,0.6,0.0,0.0
+"test set (clipped goals), 100",L,PPO + filter,500,48.8,0.0,49.6,12.8,36.4,1.6,0.0,0.0
+"test set (clipped goals), 100",L,SafeNav-RL,500,89.4,0.0,0.2,0.0,0.0,10.4,52.8,1.17
+"test set (clipped goals), 100",U,PPO,500,94.6,1.0,4.4,0.0,4.4,0.0,0.0,0.0
+"test set (clipped goals), 100",U,PPO + filter,500,65.0,0.0,35.0,28.2,6.8,0.0,0.0,0.0
+"test set (clipped goals), 100",U,SafeNav-RL,500,93.4,0.0,0.0,0.0,0.0,6.6,35.8,0.63

@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://pouyapd.github.io/SafeNav-RL/">Project page</a> ·
   <a href="#current-status">Status</a> ·
   <a href="#key-results">Key results</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -25,9 +26,11 @@
 - PPO agents and two classical controllers;
 - a discrete-time CBF speed filter, with a proof of what it guarantees;
 - a seeded benchmark;
-- an analysis that separates two stall mechanisms.
+- an analysis that separates two stall mechanisms;
+- an opt-in recovery layer that plans multi-step manoeuvres at stalls, with the filter unchanged;
+- tests outside the training distribution and a PPO-Lagrangian baseline.
 
-Everything is simulation. The accompanying manuscript is a **draft that has not been submitted or peer reviewed** ([`paper_draft/manuscript.pdf`](paper_draft/manuscript.pdf)).
+Everything is simulation. The accompanying manuscript **has not been peer reviewed**. Its current version is revision 5 of December 2026 ([`paper_draft/revision_5/final_manuscript.pdf`](paper_draft/revision_5/final_manuscript.pdf)); the earlier draft [`paper_draft/manuscript.pdf`](paper_draft/manuscript.pdf) is kept unchanged for reference.
 
 ## The research problem
 
@@ -38,11 +41,12 @@ Safety filters are a common way to make learned controllers usable in safety-cri
 
 **Question.** By which mechanisms do learned navigation policies deadlock behind a CBF filter, and does the way the policy was trained change the mechanism?
 
-**What this repository contributes.** These claims are restricted to what the saved results support; see [`paper_draft/manuscript.pdf`](paper_draft/manuscript.pdf), Section 1.
+**What this repository contributes.** These claims are restricted to what the saved results support; see [`paper_draft/revision_5/final_manuscript.pdf`](paper_draft/revision_5/final_manuscript.pdf), Section 1.
 - **Elementary properties of the one-step speed filter for a unicycle.** One-step safety does not depend on the turn rate, so heading changes keep the guarantee. Near the keep-out boundary, the headings that allow motion collapse to a half-plane. These follow directly from the model and are not new theory; they explain which remedies can work.
 - **A diagnostic procedure for this setting.** It checks every failure against a geometric feasibility oracle and classifies every timeout as *blocked by the filter* or *stopped by the policy*. It reports uncertainty over both training seeds and test scenarios.
 - **Evidence that two stall mechanisms exist and depend on training.** The evidence comes from ten PPO agents and three classical controllers. It was replicated in pre-registered evaluations on 500 previously unused scenarios and on a corrected scenario generator.
 - **Evidence that removing one mechanism produces the other.** In pre-registered training experiments, the published correction penalty, a Beta policy and a reward without the risk term each removed self-stops, wholly or in part. Filter-blocked stalls took their place, and total deadlock hardly changed.
+- **Evidence on planning-based recovery and its limits.** With the filter unchanged, a recovery layer that plans multi-step manoeuvres at stalls removed almost all deadlock in three pre-specified rounds, without collisions. Its gain over the filter alone stayed large in two layout types outside the training distribution, although success itself fell. It needs a global shortest-path cost and a correct map, and the planner without the learned policy performed better still.
 
 It does **not** propose a new safety filter or a new training algorithm. The correction penalty tested in E1 is the established method of Pizarro Bejarano et al. (RA-L 2025), used here as a baseline.
 
@@ -60,7 +64,10 @@ It does **not** propose a new safety filter or a new training algorithm. The cor
 | **Completed, pre-registered** (2026-11-14) | **Round 3**: deadlock recovery by multi-step planning with the filter unchanged (5 methods × 10 agents × 500 unused scenarios); mechanism analysis (exploratory); independent audit of round 2 | [`research/experiments/round3/`](research/experiments/round3/PROTOCOL.md) |
 | **Completed, pre-registered** (2026-11-17) | **Round 4**: audit of round 3; an equivalent, faster planner and a latency test; robustness of the recovery layer (6 conditions × 10 agents × 200 unused scenarios); baselines without the learned policy; timeout analysis (exploratory) | [`research/experiments/round4/`](research/experiments/round4/PROTOCOL.md) |
 | **Prepared, not submitted** (2026-11-17) | Manuscript revised for submission (title, 250-word abstract, method section, contributions, discussion); supplementary material; submission package; internal Q1 readiness review. Decision: nearly ready; only author-side items remain | [`paper_draft/q1_readiness_review.md`](paper_draft/q1_readiness_review.md) |
-| **Not done** | PPO-Lagrangian; MPC with a DT-CBF; E1b (penalty at 1M steps); recovery with a real perception or mapping stack; any physical robot or 3D simulator | [`paper_draft/minimum_experiments.md`](paper_draft/minimum_experiments.md) |
+| **Completed, pre-specified** (2026-12-17) | **Round 5**: two static layout shifts outside the training distribution, 300 scenarios each, 45,900 episodes. The protocol was committed locally and was not public before the results | [`experiments/distribution_shift/`](experiments/distribution_shift/PROTOCOL.md) |
+| **Completed, not blind** (2026-12-17) | **PPO-Lagrangian baseline**: zero cost budget, 5 seeds × 1M steps. The first version had a scaling error and is superseded; the corrected version was planned after its results were known | [`experiments/ppo_lagrangian_v2/`](experiments/ppo_lagrangian_v2/RESULTS_REPORT.md) |
+| **Prepared, not peer reviewed** (2026-12-17) | Manuscript revision 5: adds the layout-shift experiment and the corrected PPO-Lagrangian baseline, and corrects the obstacle counts of the dense sets (placed, not requested). Two scripts recompute every new number from the raw files (315 and 271 checks) | [`paper_draft/revision_5/`](paper_draft/revision_5/REVISION_REPORT.md) |
+| **Not done** | MPC with a DT-CBF; E1b (penalty at 1M steps); recovery with a real perception or mapping stack; any physical robot or 3D simulator | [`paper_draft/minimum_experiments.md`](paper_draft/minimum_experiments.md) |
 
 ## Key results
 
@@ -84,6 +91,12 @@ It does **not** propose a new safety filter or a new training algorithm. The cor
   - **Agents trained without the filter:** total deadlock 53.4 % → 0.4 % (−53.0 [−57.5, −48.5]); success 46.4 % → 85.2 % (+38.8 [+34.4, +43.4]).
   - **Limits:** about 14 % of episodes still time out while moving; the same planner with a straight-line cost leaves 25–27 % deadlock ([details](research/experiments/round3/PROTOCOL.md)).
   - **Round 4** (pre-registered, new scenarios): the result holds with more obstacles, at the intermediate stage, with random initial headings, with position noise and with a map built from the robot's own sensor. A wrong map brings deadlock back to 18–21 %. **The planner on its own, with the exact map, is more successful than the policy with recovery** (95 % against 85–86 %) ([details](#round-4-latency-robustness-and-baselines-pre-registered-2026-11-17)).
+- **Outside the training distribution, the recovery gain held but SafeNav-RL degraded** (round 5, pre-specified, 45,900 episodes, 0 collisions with the filter). Two layouts that the training generator cannot produce were tested: denser fields with gaps of 0.8 m, and a wall with one doorway. SafeNav-RL means the policy trained without the filter, plus the filter and the recovery layer.
+  - Recovery raised success over the filter alone by +40.6 [35.2, 46.2] and +39.0 [33.3, 45.0] points (Holm p < 0.001 for both). Whether this gain changed under the shifts was not resolved.
+  - The success of SafeNav-RL itself fell from 86.5 % to 63.0 % and 73.8 %; almost all of its failures were still moving at the step limit.
+  - The planner without the learned policy, with the exact map, was better in all three layouts (97.3 / 87.0 / 94.3 %).
+  - These results cover the two tested shifts only ([details](#round-5-layouts-outside-the-training-distribution-and-a-ppo-lagrangian-baseline-2026-12-17)).
+- **A PPO-Lagrangian baseline did not replace the filter, in the one configuration tested** (zero cost budget, default multiplier settings, not tuned; 5 seeds × 1M steps). Without the filter it had fewer margin violations than PPO (15.2 % against 30.8 % of expert episodes) but much lower success (55.4 % against 94.6 %), mostly because of self-stops. Collisions were not reduced (5.6 % against 1.0 %, not resolved). This does not show how PPO-Lagrangian performs in general.
 - **A classical planner shows the same exchange.** A DWA-style planner solves 96 % of the expert test scenarios without the filter. With the filter, its success falls to 48 %, and every one of its timeouts is filter-blocked. Exploratory follow-up: when its own margin exceeds the filter's, it is never blocked again, but it then stalls in its own local minima.
 - **Honest goal distances roughly halve expert success.** On a corrected generator that keeps the requested start-goal distance, success falls to 37–43 % for PPO and to 57 % for the potential field ([details](research/experiments/round2/README.md)). The training contrasts replicate. One earlier null result does not: there, sampling also adds filter-blocked stalls.
 - **Training with the filter did not clearly help.** With the policy mean, the filter-trained agent reached 61.0 % expert success, against 65.0 % for the agent trained without it and given the filter at test time. With sampled actions the figures were 76.4 % [68.2, 84.6] and 70.0 % [66.3, 73.7]. The intervals overlap.
@@ -115,6 +128,8 @@ flowchart LR
     P["policy<br/>PPO / potential field / go-to-goal"] -- "action (v, ω)" --> F["CBF safety filter<br/>v ≤ γ·h / a for every barrier"]
     F -- "safe action" --> E
     E -- "observation" --> P
+    D["recovery layer (opt-in)<br/>plans manoeuvres after 3 s<br/>without progress"] -. "action (v, ω)" .-> F
+    E -. "state · map" .-> D
     E --> T["PPO trainer<br/>stores the policy's own action"]
     T --> K["checkpoints · logs"]
     K --> B["benchmark<br/>2×2 filter ablation + baselines<br/>seeded test scenarios"]
@@ -126,7 +141,8 @@ flowchart LR
 | **Environment** | Gymnasium env: unicycle robot in a 10 × 10 m workspace with circular obstacles, a simulated 16-beam 360° range sensor, shaped reward, three-stage curriculum, seeded scenarios (`safenav/env/`) |
 | **Safety filter** | discrete-time CBF on the speed, with obstacle and wall constraints and a closed-form solution; opt-in correction penalty and test-time heading escape (`safenav/safety/`) |
 | **Agents** | PPO actor-critic; go-to-goal and potential-field baselines that read the same observation (`safenav/agents/`) |
-| **Training** | PPO with GAE, truncation bootstrapping, linear LR decay, validation-based checkpoint selection, CSV logs, exact resumption, multi-seed runs (`safenav/training/`) |
+| **Recovery (opt-in)** | when the robot has made no progress for 3 s, a receding-horizon planner on a shortest-path cost-to-go field proposes multi-step manoeuvres; the filter still checks every action (`safenav/recovery/`) |
+| **Training** | PPO with GAE, truncation bootstrapping, linear LR decay, validation-based checkpoint selection, CSV logs, exact resumption, multi-seed runs (`safenav/training/`); PPO-Lagrangian baseline (`experiments/ppo_lagrangian_v2/`) |
 | **Evaluation** | seeded test episodes; success, collision, timeout, SPL, clearance, filter interventions; Wilson and t intervals; geometric feasibility oracle; benchmark and safety-margin sweep (`safenav/evaluation/`) |
 | **Analysis** | stall taxonomy and paired statistics (`research/scripts/`); pre-registered follow-up runners (`research/experiments/`) |
 
@@ -161,6 +177,7 @@ The next position depends only on the speed, so the filter can slow the robot bu
 | **RQ1.** Which properties of a one-step CBF speed filter determine where and how a filtered robot can stall? | analysis of the filter (manuscript, Section 4) |
 | **RQ2.** By which mechanisms do learned policies deadlock behind the filter, and does training with the filter change the mechanism? | 5 seeds per variant × 100 test scenarios per stage; every timeout replayed and classified; paired hierarchical bootstrap over seeds and scenarios; replication on 500 unused scenarios |
 | **RQ3.** Which simple remedies remove which mechanism? | sampled actions; test-time heading escape (pre-registered); correction penalty (E1a), Beta policy and risk-free reward (E4), all pre-registered |
+| **RQ4.** Does a recovery layer that plans multi-step manoeuvres at stalls, with the filter unchanged, remove the deadlock; what information and computation does it need; and how does it compare with planning without the learned policy? | rounds 3–4 (pre-registered): recovery variants, ablations, latency, robustness, baselines; round 5 (pre-specified): two layout shifts outside the training distribution and a PPO-Lagrangian baseline |
 
 ## Results in detail
 
@@ -241,8 +258,8 @@ The protocols, analysis scripts and decision rules were committed and pushed **b
 | **E4** Beta policy / risk-free reward vs. control, 5 seeds × 300k each | completed, confirmatory | policy-side stalls −33.8 [−41.3, −25.2] / −31.6 [−39.4, −22.9] | **both H4a and H4b hold**; in both arms filter-blocked stalls take the place of self-stops |
 | DWA-style planner (frozen after tuning on 100 validation scenarios) | completed, descriptive | expert test success 96 % without the filter, 48 % with it (all timeouts filter-blocked) | – |
 | Filter-aware DWA margin (0.35 / 0.45 m) | completed, **exploratory** (post hoc) | no filter-blocked stalls at all; expert test success 63 % / 55 % | – |
-| E3-dense (15–25 obstacles) | completed, exploratory | same ranking, lower success | – |
-| PPO-Lagrangian, MPC with DT-CBF, E1b | **not executed** | – | reasons in the [round-2 protocol](research/experiments/round2/README.md) |
+| E3-dense (8–14 obstacles placed, mean 10.7; 15–25 requested) | completed, exploratory | same ranking, lower success | – |
+| PPO-Lagrangian, MPC with DT-CBF, E1b | **not executed in round 2** (PPO-Lagrangian: see December 2026 below) | – | reasons in the [round-2 protocol](research/experiments/round2/README.md) |
 
 <sub>Brackets: 95 % paired hierarchical bootstrap intervals (scenarios paired, seeds resampled), so they include seed-level uncertainty. Per-seed rates, seed-level t-intervals, Welch tests and Hedges' g are reported next to them in the experiment READMEs.</sub>
 
@@ -259,6 +276,9 @@ Round 2 showed that removing self-stops only moved the stalls to the filter boun
 | C with a straight-line cost (ablation, no global information) | 72.9 % / 25.3 % / 1.8 % | 72.2 % / 27.0 % / 0.8 % |
 
 <sub>25,000 episodes: 5 methods × 10 committed agents × 500 expert scenarios of the corrected generator (seeds 8,500,000+), policy mean, filter on. 0 collisions; minimum clearance 0.300 m. Primary tests (C vs. baseline, deadlock and success per agent type, Holm over 4): all p &lt; 0.001; intervals from a paired hierarchical bootstrap over seeds and scenarios.</sub>
+
+<p align="center"><img src="docs/figures/recovery_outcomes.png" alt="Stacked bars of outcome shares for the baseline and the four recovery variants, for agents trained with and without the filter. Success rises from 39 and 46 percent at baseline to 86 and 85 percent with triggered planning (C), whose remaining failures are moving timeouts" width="900"></p>
+<p align="center"><sub>Round 3 outcomes in % of 2,500 episodes per bar (manuscript revision 5, Figure 11, top). C, straight-line cost: the same planner without global information.</sub></p>
 
 - **Decision.** The pre-registered claim rule is met for both agent types: C reduces total deadlock by more than 50 points, raises success, and causes no collision.
 - **Not covered by the claim.**
@@ -287,7 +307,7 @@ The [protocol](research/experiments/round4/PROTOCOL.md) (acceptance criteria, 24
 | Condition | Deadlock: baseline → C (with / without filter in training) | Success: baseline → C |
 |---|---|---|
 | intermediate stage | 35.3 → 0.1 / 29.2 → 0.3 % | 61.3 → 91.5 / 70.5 → 92.9 % |
-| dense (15–25 obstacles) | 64.2 → 0.7 / 65.6 → 0.7 % | 33.2 → 83.3 / 34.0 → 80.2 % |
+| dense (8–13 obstacles placed, mean 10.7; 15–25 requested) | 64.2 → 0.7 / 65.6 → 0.7 % | 33.2 → 83.3 / 34.0 → 80.2 % |
 | random initial heading | 60.5 → 0.4 / 55.8 → 0.1 % | 37.4 → 83.3 / 43.9 → 81.0 % |
 | position noise (5 cm, 0.05 rad) | 54.9 → 0.1 / 50.8 → 0.2 % | 43.0 → 84.5 / 49.1 → 84.7 % |
 | wrong map (shifted, resized, 10 % missing) | 54.9 → 18.4 / 50.8 → 21.3 % | 43.0 → 71.5 / 49.1 → 71.6 % |
@@ -302,11 +322,60 @@ The [protocol](research/experiments/round4/PROTOCOL.md) (acceptance criteria, 24
   - The 700 round-3 cases are mostly slow progress: 0.22 m/s on average, and the filter limits speed in 66 % of steps.
   - On 200 of them, 800 steps rescue 75 %, and planning from the start 82 %.
 
+### Round 5: layouts outside the training distribution, and a PPO-Lagrangian baseline (2026-12-17)
+
+The [protocol](experiments/distribution_shift/PROTOCOL.md) (hypotheses, the four primary tests, the claim rule) was committed locally before the main run, but it was not public before the results; one dated [amendment](experiments/distribution_shift/AMENDMENT_1.md). No agent was retrained: the committed agents were run on new layouts.
+- **A, reference:** the corrected generator, expert stage; 6–13 obstacles placed (mean 9.3), at least 1.0 m apart.
+- **B, moderate shift:** more obstacles requested and a required gap of 0.8 m; 10–16 placed (mean 13.3).
+- **C, severe shift:** a wall of overlapping discs across the workspace, perpendicular to the start–goal line, with one doorway 1.50–1.80 m wide, plus 3–6 requested free obstacles.
+
+The same 300 starts and goals are used in all three layouts, and each layout has a margin-keeping path. The training generator rejects any obstacle closer than 1.0 m to another one, so it cannot produce B or C.
+
+<p align="center"><img src="docs/figures/shift_scenarios.png" alt="Three panels with the same start and goal: (a) reference layout, (b) denser layout with 0.8 m gaps, (c) a wall of obstacles with one doorway. In (a) and (b) the policy with the filter and the policy with filter and recovery both time out; in (c) the recovery run passes the doorway and reaches the goal" width="900"></p>
+<p align="center"><sub>One base scenario in its three layouts, chosen by rule: the lowest-index scenario in which the policy with the filter deadlocks in all three (manuscript revision 5, Figure 16). Recovery times out in (a) and (b) and succeeds in (c). Dotted circles: the keep-out boundary.</sub></p>
+
+Success / deadlock in % (400-step limit), 300 scenarios per layout, agents trained without the filter.
+
+| Method | Reference | Moderate shift (gaps of 0.8 m) | Severe shift (wall with a doorway) |
+|---|---|---|---|
+| policy, no filter | 93.8 / 5.3 (0.9 % collisions) | 84.0 / 10.3 (5.6 % collisions) | 70.6 / 22.5 (6.6 % collisions) |
+| policy + filter | 43.5 / 56.2 | 22.4 / 77.4 | 34.8 / 64.1 |
+| policy + filter + recovery | 86.5 / 0.2 | 63.0 / 0.7 | 73.8 / 0.5 |
+| planner only, exact map | 97.3 / 1.0 | 87.0 / 1.7 | 94.3 / 2.0 |
+
+- **The gain of recovery over the filter alone held:** +40.6 [35.2, 46.2] and +39.0 [33.3, 45.0] points (both Holm p < 0.001). Its change from the reference layout (−2.4 and −4.0 points) was not resolved, which does not show that it is constant.
+- **Success itself fell**, by 23.5 and 12.7 points. About 98 % of the failures of the policy with recovery were still moving at step 400; with 800 steps, its success would have been 96.9 / 80.2 / 92.5 %.
+- **The planner without the learned policy was again better** in all three layouts. It uses the exact map at every step.
+- **The policy without the filter** reached the goal more often than the policy with recovery in A and B, less often in C, but it violated the safety margin in 41–68 % of its episodes and collided in up to 6.6 %.
+- **Scope.** Two static layout types, one robot model, simulation only. These results do not show robustness to other shifts.
+
+<p align="center"><img src="docs/figures/shift_outcomes.png" alt="Stacked outcome bars in the three layouts for PPO, PPO with the filter, PPO with filter and recovery, the same with a sensor-built map, and the planner only. Success of PPO with filter and recovery: 86, 63 and 74 percent; planner only: 97, 87 and 94 percent; PPO with the filter alone: 43, 22 and 35 percent, mostly filter-blocked" width="900"></p>
+<p align="center"><sub>Outcomes in % of episodes (manuscript revision 5, Figure 17). "C": the recovery layer; "sensed map": the map built from the robot's own range sensor.</sub></p>
+
+**PPO-Lagrangian baseline.** A Lagrangian version of the same PPO agent, trained without the filter with a zero cost budget on margin violations (5 seeds × 1M steps; default multiplier settings, not tuned). The first version divided the cost advantage by its standard deviation, a scaling error; it is superseded and kept unchanged in [`experiments/ppo_lagrangian/`](experiments/ppo_lagrangian/). The corrected version only centres the cost advantage ([report](experiments/ppo_lagrangian_v2/RESULTS_REPORT.md)). The correction changed none of the five primary conclusions. This version was planned after the first results were known, so it is not blind.
+
+| Expert test set, 5 seeds × 100 scenarios | PPO-Lagrangian | PPO | Difference [95 % CI] |
+|---|---:|---:|---|
+| success, no filter | 55.4 % | 94.6 % | −39.2 [−49.2, −29.6], resolved |
+| margin violation, no filter | 15.2 % | 30.8 % | −15.6 [−26.4, −4.8], resolved |
+| collision, no filter | 5.6 % | 1.0 % | +4.6 [−0.2, 11.2], not resolved |
+| deadlock, with the filter | 52.4 % | 35.0 % | +17.4 [10.8, 24.6], resolved |
+
+- With the filter and the recovery layer, PPO-Lagrangian had no deadlock and 88.8 % success. In the shifted layouts its success without the filter was 31.1 / 20.0 / 24.8 %.
+- **The zero budget was never met** in training, and validation success fell after the first checkpoints. Its failures were mostly self-stops.
+- **What this shows:** in this setting, one zero-budget configuration of PPO-Lagrangian did not replace the filter. It does **not** show that PPO-Lagrangian fails in general, or that the constraint causes self-stops.
+
+<p align="center"><img src="docs/figures/shift_outcomes_lagrangian.png" alt="Stacked outcome bars in the three layouts for the agents trained with the filter and for PPO-Lagrangian (L), alone, with the filter, and with filter and recovery. L alone: 31, 20 and 25 percent success with 12 to 18 percent collisions; L with filter and recovery: 81, 58 and 61 percent success" width="900"></p>
+<p align="center"><sub>The other agents in the three layouts (manuscript revision 5, Supplementary Figure S4). F: PPO trained with the filter; L: PPO-Lagrangian (corrected version). "L, last checkpoint": the final 1M-step checkpoint instead of the selected one.</sub></p>
+
+Reports: [layout shifts](experiments/distribution_shift/DISTRIBUTION_SHIFT_RESULTS_REPORT.md) · [PPO-Lagrangian](experiments/ppo_lagrangian_v2/RESULTS_REPORT.md) · [audits of revision 5](experiments/revision5_audits/) · [checksum files](experiments/CHECKSUMS.md). The manuscript's round-5 and PPO-Lagrangian numbers are recomputed from the per-episode files by [`verify_numbers_r5.py`](paper_draft/revision_5/verify_numbers_r5.py) and [`verify_lagrangian_r5.py`](paper_draft/revision_5/verify_lagrangian_r5.py).
+
 ## Manuscript and literature review
 
 | Document | Content |
 |---|---|
-| [`paper_draft/manuscript.pdf`](paper_draft/manuscript.pdf) · [`manuscript.tex`](paper_draft/manuscript.tex) · [`references.bib`](paper_draft/references.bib) | manuscript prepared for submission; **not submitted or peer reviewed**. Every number is traceable to a repository file ([`figures_and_tables_plan.md`](paper_draft/figures_and_tables_plan.md)); the round-4 numbers are checked by [`verify_manuscript_round4.py`](research/scripts/verify_manuscript_round4.py) |
+| [`paper_draft/revision_5/final_manuscript.pdf`](paper_draft/revision_5/final_manuscript.pdf) · [`final_supplementary.pdf`](paper_draft/revision_5/final_supplementary.pdf) · [`REVISION_REPORT.md`](paper_draft/revision_5/REVISION_REPORT.md) | **current version** (revision 5, December 2026; not peer reviewed): adds the corrected PPO-Lagrangian baseline (Section 7.13) and the layout-shift experiment (Section 7.14), and corrects the dense obstacle counts. The LaTeX is generated from the revision-4 sources by scripted, logged edits; tracked-changes PDFs are in [`tracked_changes/`](paper_draft/revision_5/tracked_changes/) |
+| [`paper_draft/manuscript.pdf`](paper_draft/manuscript.pdf) · [`manuscript.tex`](paper_draft/manuscript.tex) · [`references.bib`](paper_draft/references.bib) | earlier draft (rounds 1–4), kept unchanged; manuscript prepared for submission; **not submitted or peer reviewed**. Every number is traceable to a repository file ([`figures_and_tables_plan.md`](paper_draft/figures_and_tables_plan.md)); the round-4 numbers are checked by [`verify_manuscript_round4.py`](research/scripts/verify_manuscript_round4.py) |
 | [`paper_draft/supplementary.pdf`](paper_draft/supplementary.pdf) · [`supplementary.tex`](paper_draft/supplementary.tex) | supplementary material: configuration, recovery parameters, pre-registration record, additional tables, timeout analysis, statistics, reproduction |
 | [`paper_draft/q1_readiness_review.md`](paper_draft/q1_readiness_review.md) · [`submission/`](paper_draft/submission/README.md) | internal readiness review: audit, three-reviewer critique, journal strategy, merge advice. Submission package: abstract, highlights, cover letter and declarations to confirm |
 | [`paper_draft/evidence_gap_analysis.md`](paper_draft/evidence_gap_analysis.md) · [`minimum_experiments.md`](paper_draft/minimum_experiments.md) | what is supported now, what is missing, and the experiments that would close each gap |
@@ -317,7 +386,7 @@ The [protocol](research/experiments/round4/PROTOCOL.md) (acceptance criteria, 24
 No **[EVIDENCE REQUIRED]** markers remain.
 - On 2026-11-08, six of the eight were removed after their experiments.
 - On 2026-11-17:
-  - the missing PPO-Lagrangian and MPC baselines became a stated limitation;
+  - the missing PPO-Lagrangian and MPC baselines became a stated limitation (PPO-Lagrangian was added in December 2026);
   - the archive DOI became an author item.
 - Blue **Author to confirm** markers flag what only the author can supply: affiliation, declarations and the archive DOI.
 - All 52 DOIs in the bibliography were checked against Crossref ([`verify_bibliography.py`](research/scripts/verify_bibliography.py)).
@@ -329,7 +398,8 @@ No **[EVIDENCE REQUIRED]** markers remain.
 | 166 tests pass; GitHub Actions runs them on Python 3.10 and 3.12 | any physical robot, Gazebo or sim-to-real transfer |
 | the committed checkpoints reproduce the published per-episode benchmark results byte for byte | the ROS 2 node in `ros2_integration/` (an untested scaffold; only its scan helpers are tested) |
 | the filter's one-step bound under an adversarial policy, and the gap between samples | safety between samples for continuous-time dynamics, moving obstacles or sensing errors |
-| the stall taxonomy is insensitive to its thresholds and replicates on 500 unused scenarios (pre-registered) | PPO-Lagrangian and MPC baselines; E1b (1M steps); more than 5 seeds; the new arms (E1a, E4) were trained for 300k steps only |
+| the stall taxonomy is insensitive to its thresholds and replicates on 500 unused scenarios (pre-registered) | an MPC baseline; a tuned constrained-RL baseline (PPO-Lagrangian was tested in one untuned configuration); E1b (1M steps); more than 5 seeds; the new arms (E1a, E4) were trained for 300k steps only |
+| the recovery gain over the filter alone in two layout types outside the training distribution (round 5) | robustness to other shifts: moving obstacles, other obstacle shapes, other robots, real sensing |
 | the training pipeline end to end at a tiny scale (test); deterministic training and exact resumption | the 1M-step training runs were not repeated on another machine |
 
 - **Simulation only:** 2D, static circular obstacles, exact kinematics, perfect obstacle knowledge for the filter.
@@ -417,6 +487,15 @@ python -m safenav plot --benchmark results/benchmark --runs results/training_log
 
 **Follow-up experiments.** See the [pre-registered evaluation](research/experiments/lightweight/README.md) and the [E1 pilot](research/experiments/e1_pilot/README.md). Both documents list their exact commands. The pilot trains two agents (150k steps each, a few minutes per arm on an idle machine). Its scripts write to `research/experiments/e1_pilot/results/` by default, so rerun them in a separate clone if you want to keep the committed records unchanged.
 
+**Round 5 and PPO-Lagrangian (from the stored files, a few minutes).** These scripts recompute every round-5 and PPO-Lagrangian number quoted in revision 5 from the per-episode files, with their own bootstrap code. On 2026-12-18 they reported 315 of 315 and 271 of 271 checks passed.
+
+```bash
+python paper_draft/revision_5/verify_numbers_r5.py       # layout shifts (experiments/distribution_shift/full_v2/)
+python paper_draft/revision_5/verify_lagrangian_r5.py    # PPO-Lagrangian, corrected version
+```
+
+The runs themselves were produced by [`run_shift_v2.py`](experiments/distribution_shift/run_shift_v2.py) (layout shifts) and [`run_all.py`](experiments/ppo_lagrangian_v2/run_all.py) (PPO-Lagrangian training and evaluation; training took 84 minutes for five seeds in parallel on a laptop); see the [shift protocol](experiments/distribution_shift/PROTOCOL.md) and the [PPO-Lagrangian README](experiments/ppo_lagrangian_v2/README.md). The selected PPO-Lagrangian checkpoints of both versions are in [`training_records/`](experiments/ppo_lagrangian_v2/training_records/); the final 1M-step checkpoints are not in the repository (their hashes are). Per-episode files list checkpoints by paths relative to the repository root; [`normalise_local_paths.py --verify`](experiments/tools/normalise_local_paths.py) checks them against the hashes of the files as first written.
+
 | Output | Content |
 |---|---|
 | `results/benchmark/` | `episodes.csv` (one row per episode), `summary.csv` (rates with intervals per condition and stage), `scenarios.csv` (feasibility oracle per test scenario), `trajectories.npz`, `metadata.json` |
@@ -458,7 +537,7 @@ SafeNav-RL/
 │   └── cli.py        # python -m safenav ...
 ├── configs/default_config.yaml
 ├── results/          # committed checkpoints, benchmark, safety sweep, sampled-action evaluation, training logs
-├── docs/             # SAFETY.md (proof and assumptions), figures/, assets/
+├── docs/             # SAFETY.md (proof and assumptions), figures/, assets/, index.html (project page)
 ├── scripts/          # visualize, train/evaluate wrappers, stochastic_eval.py, v01_safety_layer_check.py
 ├── research/
 │   ├── experiments/  # lightweight/ (pre-registered evaluation), e1_pilot/ (E1 pilot),
@@ -469,7 +548,9 @@ SafeNav-RL/
 │   ├── scripts/      # stall taxonomy, statistics, audit diagnostics (read stored outputs only)
 │   ├── audit_outputs/
 │   └── *.md          # audit, literature reviews, plans
-├── paper_draft/      # manuscript draft (LaTeX, PDF, bibliography) and planning documents
+├── experiments/      # round 5: distribution_shift/ (layout shifts), ppo_lagrangian_v2/ (corrected baseline),
+│                     # ppo_lagrangian/ (version 1, superseded), revision5_audits/, tools/
+├── paper_draft/      # manuscript drafts (LaTeX, PDF, bibliography), revision_5/ (current version), planning documents
 ├── ros2_integration/ # untested ROS 2 node scaffold + tested scan helpers
 └── tests/
 ```

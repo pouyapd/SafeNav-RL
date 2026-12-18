@@ -1,0 +1,902 @@
+%% final_manuscript.tex -- revision 5 (layout-shift experiment, corrected obstacle counts), prepared for Robotics and Autonomous Systems (Elsevier, elsarticle).
+%% Derived from revision 4; every number is taken from committed results. Not submitted.
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{lineno}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{microtype}
+\floatstyle{ruled}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\graphicspath{{figures/}}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.5ex \@plus .5ex \@minus .2ex}{-0.6em}{\normalfont\normalsize\itshape}}
+\makeatother
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\theoremstyle{remark}
+\newtheorem{hypothesis}{Hypothesis}
+\journal{Robotics and Autonomous Systems}
+\hypersetup{pdftitle={Deadlocks of Learned Navigation Policies Behind a Control-Barrier-Function Safety Filter: Mechanisms and Planning-Based Recovery},
+  pdfauthor={Pouya Bathaei Pourmand}, pdfkeywords={safe reinforcement learning, control barrier functions, safety filter, deadlock, recovery planning, mobile robot navigation}}
+\pdfstringdefDisableCommands{\def\corref#1{}}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Deadlocks of Learned Navigation Policies Behind a Control-Barrier-Function Safety Filter: Mechanisms and Planning-Based Recovery}
+\author[aff1]{Pouya Bathaei Pourmand\corref{cor1}}
+\ead{pouyapd68@gmail.com}
+\cortext[cor1]{Corresponding author. ORCID: \url{https://orcid.org/0009-0000-6875-6275}}
+\affiliation[aff1]{Independent Researcher}
+
+\begin{abstract}
+A control-barrier-function (CBF) safety filter can keep a learned navigation policy collision-free, but the robot may stall. We study such deadlocks for a simulated unicycle with a one-step discrete-time CBF speed filter. Two filter properties frame the analysis: its one-step guarantee is independent of the turn rate, and near an obstacle the headings that permit motion shrink to a half-plane. Classifying the timeouts of ten proximal policy optimisation agents, in scenarios confirmed solvable by a geometric oracle, reveals two mechanisms whose balance depends on training. Agents trained without the filter are held at its boundary, whereas agents trained with it mostly stop on their own before it; both effects replicated on unused scenarios. Three pre-specified training interventions (a published correction penalty, a Beta policy, a reward without a risk term) removed most self-stops, but filter-blocked stalls replaced them, and total deadlock changed by at most about 5 points. A recovery layer that leaves the filter unchanged and plans multi-step manoeuvres at stalls with a shortest-path cost reduced total deadlock from 53--59\,\% to below 1\,\% and raised success by 39--47 points in a pre-specified test, without collisions; about 14\,\% of episodes timed out while moving. The result held with position noise and a sensor-built map; a wrong map restored about 20\,\% deadlock. In two layout types outside the training distribution, recovery added 39--41 points over the filter alone, but success fell to 63\,\% and 74\,\%. The planner alone, given the exact map, was more successful throughout. All results are from simulation.
+\end{abstract}
+
+\begin{keyword}
+safe reinforcement learning \sep control barrier functions \sep safety filter \sep deadlock \sep recovery planning \sep mobile robot navigation
+\end{keyword}
+\end{frontmatter}
+
+\linenumbers
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Safety filters are a common way to make learned controllers usable in safety-critical settings~\cite{hsu2024safetyfilter,brunke2022safe}. The learned policy proposes an action, and a filter, often a control barrier function (CBF) quadratic program~\cite{ames2017cbfqp,ames2019cbf}, replaces it with the closest action that keeps the system in a safe set. In robot navigation, the safe set excludes a margin around every obstacle, and the filter guarantees under its modelling assumptions that the robot never enters that margin.
+
+The guarantee says nothing about reaching the goal. For model-based nominal controllers it is known that CBF filters can create undesired stable equilibria on the boundary of the safe set~\cite{reis2021undesired,tan2024undesired}, and multi-robot CBF controllers can deadlock~\cite{grover2023deadlock,jankovic2024liveness,chandra2025deadlock}. When the nominal controller is a reinforcement-learning (RL) policy, the situation is less clear. The policy may have been trained with the filter in the loop~\cite{pizarro2025filtering,yang2026cbfrl,krasowski2023provably}, it reacts to observations rather than to the true state, and its behaviour near obstacles is learned rather than designed. Recent work shows that RL under a perfect, least-restrictive filter loses no optimality~\cite{oh2026optimal}, and that adding a penalty on the filter's correction improves the performance of filter-trained agents in trajectory tracking~\cite{pizarro2025filtering}.
+
+That safety mechanisms can impede task progress has been observed before. Yang et al.\ note that a policy unaware of the CBF can behave conservatively~\cite{yang2026cbfrl}. Thumm et al.\ note that fail-safe interventions can cause abrupt braking or aggressive steering~\cite{thumm2023reducing}. Banerjee et al.\ note that shields with fixed backup policies often hinder task progress~\cite{banerjee2024dmps}. In crowd navigation, a planner may decide that all forward paths are unsafe and freeze the robot, although a feasible path typically exists~\cite{trautman2010unfreezing}. Our targeted search did not find a study that, for a single robot driven by a learned policy behind a CBF filter, (i)~separates stalls caused by the filter from stops commanded by the policy, (ii)~checks every failure against a geometric feasibility oracle, and (iii)~relates the dominant mechanism to how the policy was trained. This is the gap we address. The search was targeted, not systematic, so the claim is limited to the work we examined.
+
+This paper studies that question in a deliberately simple, controlled and reproducible simulation setting. The robot is a unicycle, the obstacles are static circles, and the filter is a one-step discrete-time CBF on the speed~\cite{agrawal2017discrete}. The setting is simple enough that the filter's behaviour can be analysed exactly, and that every timeout can be checked against a geometric feasibility oracle.
+
+The diagnosis leads to a remedy question. If the stalls occur in scenarios that are solvable, a layer that supplies the missing manoeuvre at a stall, with the filter unchanged, should remove them. We test such a layer in three pre-specified rounds, the last of them in layouts that the training generator cannot produce, and we compare it with the same planner used without the learned policy, because a planner that needs the map may not need the policy at all.
+
+\paragraph{Research questions.}
+\begin{itemize}
+  \item[RQ1] Which properties of a one-step discrete-time CBF speed filter determine where and how a filtered robot can stall?
+  \item[RQ2] By which mechanisms do learned policies deadlock behind such a filter, and does training with the filter change the mechanism?
+  \item[RQ3] Which simple remedies (stochastic deployment, the published correction penalty, heading-level modification, changes to the policy class or reward) remove which mechanism?
+  \item[RQ4] Does a recovery layer that plans multi-step manoeuvres at stalls, with the filter unchanged, remove the deadlock, what information and computation does it need, and how does it compare with planning without the learned policy?
+\end{itemize}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{Properties of the one-step speed filter} for the unicycle (Section~\ref{sec:theory}). They follow directly from the forward-Euler model and are not new theory, but they determine which remedies can work and give testable predictions: one-step safety is independent of the commanded turn rate (Lemma~\ref{prop:heading}); the headings that permit motion collapse as the barrier approaches zero (Proposition~\ref{prop:cone}, Corollary~\ref{cor:stall}); and at steps where the policy commands a near-zero speed, no test-time speed limit can make the robot move (Lemma~\ref{prop:typeII}).
+  \item \textbf{A diagnostic procedure} for deadlocks in filtered navigation. It combines a geometric feasibility oracle, a stall taxonomy (filter-blocked vs.\ self-stop) and uncertainty estimates over both training seeds and test scenarios (Section~\ref{sec:setup}). The oracle and the thresholds are specific to static circular obstacles and a unicycle.
+  \item \textbf{Evidence on two stall mechanisms} from ten PPO agents and three classical controllers (Section~\ref{sec:results}). The mechanisms depend on the training setup, replicate on unused scenarios and on a corrected scenario generator, and respond differently to remedies. Pre-specified training experiments, including a null primary result for the published correction penalty, show that removing self-stops moves the stalls to the filter boundary rather than removing the deadlock.
+  \item \textbf{Evidence on planning-based recovery and its limits} (Sections~\ref{sec:method}, \ref{sec:recovery}, \ref{sec:r4} and \ref{sec:shift}). With the filter unchanged, supplying multi-step manoeuvres at stalls removed almost all deadlock in three pre-specified rounds, without collisions. The gain over the filter alone stayed large in two layout types outside the training distribution, although success itself fell. Ablations and baselines show what this requires: a global shortest-path cost, a correct map, and planner calls whose 99th-percentile latency on a laptop was 25\,ms (not a real-time guarantee); and they show that the planner without the learned policy performed better still.
+  \item \textbf{An open, pre-specified evaluation}: protocols and analysis code committed before each confirmatory run, per-episode results, committed checkpoints and audits of the earlier rounds (see the Data availability statement).
+\end{enumerate}
+We do not claim a new safety filter or a new training algorithm. The safety proof of the filter is standard~\cite{agrawal2017discrete} and is restated only for completeness. The correction penalty is the established method of Pizarro Bejarano et al.~\cite{pizarro2025filtering}, and similar penalties on blocked or corrected actions appear in earlier work~\cite{alshiekh2018shielding,saunders2018trial,krasowski2023provably}. We implement only its correction-penalty term, $\alpha\lVert\tilde u_t-u^{\mathrm{exec}}_t\rVert^2$ with $\alpha=1$. Here $\tilde u_t$ is the raw policy sample and $u^{\mathrm{exec}}_t$ is the executed action after the action bounds and our one-step filter (notation in Section~\ref{sec:problem}). Our filter replaces their predictive safety filter, and we do not use their safe resets. We use this term as a baseline. What is new is the question it is used to answer: does it remove either stall mechanism in navigation, and which one (RQ3)? Likewise, the recovery layer of Section~\ref{sec:method} combines standard ingredients and is not claimed as a new planner. We use it as an intervention that tests whether the stalls can be escaped with the filter unchanged, and to measure what remains.
+
+\paragraph{Scope and organisation.} All experiments are simulations of a two-dimensional unicycle among static circular obstacles; no physical robot was used, and no optimisation-based MPC was evaluated (Section~\ref{sec:limitations}). Section~\ref{sec:related} reviews related work, Section~\ref{sec:problem} states the model and the filter, Section~\ref{sec:theory} derives the properties of the filter, Section~\ref{sec:method} defines the recovery layer, Section~\ref{sec:setup} describes the experimental design, Section~\ref{sec:results} reports the results, Sections~\ref{sec:discussion} and~\ref{sec:limitations} discuss them and their limits, and Section~\ref{sec:conclusion} concludes.
+
+%=====================================================================
+\section{Related work}\label{sec:related}
+%=====================================================================
+\paragraph{Safety filters and CBFs.} CBF quadratic programs~\cite{ames2017cbfqp,ames2019cbf} and their discrete-time form~\cite{agrawal2017discrete,zeng2021mpcdcbf} are the standard tools for enforcing state constraints around arbitrary nominal controllers. High-order CBFs handle constraints with higher relative degree~\cite{xiao2022hocbf}. Predictive and reachability-based filters offer less conservative alternatives at higher computational cost~\cite{wabersich2021psf,hsu2024safetyfilter}. Robust, measurement-robust and stochastic variants address model and state uncertainty~\cite{kolathaya2019issf,cosner2021mrcbf,cosner2023stochastic,das2026robust}.
+
+\paragraph{Undesired equilibria and deadlock.} Reis et al.~\cite{reis2021undesired} showed that CBF-QPs can introduce asymptotically stable equilibria on the safe-set boundary, and Tan and Dimarogonas~\cite{tan2024undesired} characterised them in general. In multi-robot navigation, deadlock was analysed as a force equilibrium on the boundary~\cite{grover2021deadlock,grover2023deadlock} and resolved through instability of the deadlock set~\cite{jankovic2024liveness} or with discrete-time CBFs~\cite{chandra2025deadlock}. All of these analyses assume a model-based nominal controller. Potential fields have the analogous problem of local minima~\cite{koren1991potential}. In crowd navigation, the ``freezing robot problem'' describes a planner that decides all forward paths are unsafe, so that the robot freezes, although a feasible path typically exists~\cite{trautman2010unfreezing}. The self-stops in Section~\ref{sec:results} resemble this behaviour, but they come from a learned policy behind a filter, not from a planner. Reach-avoid RL gives safety and liveness guarantees by learning a reach-avoid value function~\cite{hsu2021reachavoid}, a different design from post-hoc filtering.
+
+\paragraph{Safety filters and shields in RL.} Shields replace unsafe actions during learning~\cite{alshiekh2018shielding,carr2023shielding}, and CBF filters have been combined with RL in several ways~\cite{cheng2019endtoend,emam2025robust,xiao2023barriernet,pham2018optlayer}. Krasowski et al.~\cite{krasowski2023provably} compare action replacement, projection and masking, and report that a penalty on interventions helps. Thumm et al.~\cite{thumm2023reducing} modify the agent's action proactively to reduce fail-safe interventions, which can otherwise cause abrupt braking or aggressive steering. Banerjee et al.~\cite{banerjee2024dmps} replace the fixed backup policy of model predictive shielding, which they note often hinders task progress, with a local planner that selects recovery actions using the learned policy's value estimates. Pizarro Bejarano et al.~\cite{pizarro2025filtering} study filtering during training, a correction penalty and safe resets for PPO on quadrotor trajectory tracking; they report chattering, but their task has no obstacles and they do not analyse stalls. Yang et al.~\cite{yang2026cbfrl} filter rollouts and add a CBF reward term so that the policy can be deployed without a filter. The term penalises violations of the CBF condition by the policy's action, and the distance between the policy's action and the filtered action. Their navigation agent is a single integrator, which has no heading, so the heading geometry of Section~\ref{sec:theory} does not arise. They report success rates, but they do not analyse timeouts or stalls. Oh et al.~\cite{oh2026optimal} prove that RL under a perfect, least-restrictive filter, one that intervenes only when the nominal action would leave the maximal controlled-invariant set, preserves optimality. CBF-based safe RL for navigation includes~\cite{song2022lidar,marzari2025probabilistic,xie2025certificated,guo2025radar}. Barriers synthesised online from range data remove the known-map assumption~\cite{keyumarsi2024lidar,long2021barrier}.
+
+\paragraph{Policy gradients under clipped or projected actions.} When an action is clipped or projected before execution, many sampled actions lead to the same executed action, and therefore to the same return. Fujita and Maeda~\cite{fujita2018capg} study clipping to action bounds. They propose an estimator that uses the clipping and prove that it is unbiased and has lower variance than the conventional estimator, which ignores the bounds. Chou et al.~\cite{chou2017beta} argue that bounded actions bias the gradient of a Gaussian policy, and propose a Beta policy. In action-constrained RL, projection-based methods can suffer from a zero-gradient problem caused by the coupling between the policy gradient and the projection~\cite{lin2021zerogradient}. Gros et al.~\cite{gros2020projection} find projection onto a safe set generally disruptive for Q-learning, and give corrections that keep policy gradients unbiased. None of these works studies navigation stalls. We use them to frame, not to establish, a hypothesis about self-stops (Section~\ref{sec:discussion}).
+
+\paragraph{Recovery and hybrid planning.} Classical navigation stacks detect a lack of progress and then run recovery behaviours, such as rotating in place or clearing the costmap~\cite{marder2010office,macenski2020marathon2}. Scoring short-horizon motion samples by a global cost-to-go, as our recovery layer does, follows the global dynamic window approach~\cite{brock1999globaldwa}; a cost-to-go from a shortest-path search over the free space is a discrete navigation function, which has no local minima other than the goal~\cite{rimon1992navigation}. Hybrid methods combine RL with planning, for example by using an RL policy as the local planner between the nodes of a roadmap~\cite{faust2018prmrl}. In safe RL, recovery policies~\cite{thananjeyan2021recovery} and model predictive shielding~\cite{bastani2021mps,banerjee2024dmps} take over when the learned policy approaches unsafe states. Their purpose is safety; the recovery layer studied here acts only on liveness and leaves safety to the unchanged filter.
+
+\paragraph{Evaluation practice.} RL results vary strongly between seeds~\cite{henderson2018matters}, and few-run studies need interval estimates rather than point estimates~\cite{agarwal2021precipice}. Navigation benchmarks such as BARN~\cite{perille2020barn} and Arena-Rosnav~\cite{kastner2023arena}, and community guidelines~\cite{francis2025principles}, stress classical baselines and standardised metrics.
+
+Table~\ref{tab:related} positions this work. Entries for other papers reflect the parts we read (the reading depth for each source is documented in the literature-review files of the repository); ``n.r.'' means not reported in those parts, not that the paper lacks the property.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Positioning. Y = yes; -- = no; n.r. = not reported in the parts read; (Y) = partly.}
+\label{tab:related}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcccccc@{}}
+\toprule
+Work & Learned & Filter in & Navigation & Deadlock / & Equilibria of & Feasibility \\
+ & policy & training & & liveness & learned policy & oracle \\
+\midrule
+Reis et al.~\cite{reis2021undesired}; Tan \& Dimarogonas~\cite{tan2024undesired} & -- & -- & (Y) & Y & -- & -- \\
+Grover et al.~\cite{grover2023deadlock}; Jankovic et al.~\cite{jankovic2024liveness}; Chandra et al.~\cite{chandra2025deadlock} & -- & -- & Y & Y & -- & n.r. \\
+Krasowski et al.~\cite{krasowski2023provably} & Y & Y & -- & n.r. & -- & -- \\
+Thumm et al.~\cite{thumm2023reducing} & Y & Y & (Y) & n.r. & -- & n.r. \\
+Pizarro Bejarano et al.~\cite{pizarro2025filtering} & Y & Y & -- & chattering & -- & -- \\
+Oh et al.~\cite{oh2026optimal} & Y & Y & n.r. & n.r. & -- & -- \\
+Yang et al.~\cite{yang2026cbfrl} & Y & Y & (Y)$^{a}$ & -- & -- & -- \\
+Banerjee et al.~\cite{banerjee2024dmps} & Y & Y & n.r. & (Y)$^{b}$ & n.r. & n.r. \\
+Marzari et al.~\cite{marzari2025probabilistic}; Guo et al.~\cite{guo2025radar} & Y & (Y) & Y & -- & -- & -- \\
+\textbf{This work} & Y & Y & Y & Y & Y & Y \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize $^{a}$\,Navigation with a single integrator, which has no heading; success rates reported, timeouts not analysed. $^{b}$\,Notes that backup-policy shields often hinder task progress; navigation not stated in the abstract.
+\end{table}
+
+%=====================================================================
+\section{Problem formulation}\label{sec:problem}
+%=====================================================================
+\paragraph{System overview.} Figure~\ref{fig:arch} shows the closed loop studied in this paper. A learned policy maps a noisy observation to a raw action $\tilde u_t$. An optional recovery layer (Section~\ref{sec:method}) may replace it with a planned command; the command that reaches the filter is $u_t$. A CBF safety filter then limits the speed of $u_t$, and the simulator integrates the executed action $u^{\mathrm{exec}}_t$. The filter and the recovery layer use the true state and the obstacle map; the policy uses only its observation.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!70, rounded corners=2pt, align=center, minimum height=1.55cm, text width=2.25cm, font=\footnotesize, line width=0.6pt},
+  lab/.style={font=\footnotesize, align=center},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.7pt}]
+\node[box, fill=blue!6] (pol) {\textbf{Learned policy}\\PPO\\$\tilde u_t\sim\mathcal N(\pi(o_t),\Sigma)$};
+\node[box, fill=orange!10, dashed, right=1.1cm of pol] (rec) {\textbf{Recovery layer}\\optional\\(Section~\ref{sec:method})};
+\node[box, fill=red!7, right=1.1cm of rec] (fil) {\textbf{CBF speed filter}\\$v\le\bar v(x_t)$\\Eq.~\eqref{eq:filter}};
+\node[box, fill=black!6, right=1.1cm of fil] (env) {\textbf{Simulator}\\unicycle \eqref{eq:dyn}\\static discs};
+\draw[arr] (pol) -- node[lab, above]{$\tilde u_t$} (rec);
+\draw[arr] (rec) -- node[lab, above]{$u_t$} (fil);
+\draw[arr] (fil) -- node[lab, above]{$u^{\mathrm{exec}}_t$} (env);
+\draw[arr] (env.south) -- ++(0,-0.7) -| node[lab, pos=0.25, below]{observation $o_t$ (noisy position, heading, goal, proximity, 16 range beams)} (pol.south);
+\draw[line width=0.7pt, dashed] (env.north) -- ++(0,0.6) coordinate (top);
+\draw[arr, dashed] (top) -| (fil.north);
+\draw[arr, dashed] (top) -| (rec.north);
+\node[lab, above] at ($(top)!0.5!(rec.north |- top)$) {true state $x_t$ and obstacle map};
+\end{tikzpicture}
+\caption{Closed loop studied in this paper. Solid arrows carry actions and observations: the raw policy action $\tilde u_t$, the command $u_t$ that reaches the filter (equal to $\tilde u_t$ unless the recovery layer replaces it) and the executed action $u^{\mathrm{exec}}_t=F(x_t,u_t)$. Dashed arrows carry the true state and the obstacle map, which the filter uses for its barriers and the recovery layer for its cost-to-go $J$. The filter only lowers the speed (it never steers), so the turn rate always comes from the policy or the recovery layer (Lemma~\ref{prop:heading}). The diagram is TikZ code written with the assistance of Claude Opus 5.5 (Anthropic) through the Claude Code tool (Section~\ref{sec:setup}, ``Use of AI-assisted tools'').}
+\label{fig:arch}
+\end{figure}
+\paragraph{Robot and environment.} The robot state is $x_t=(p_t,\theta_t)$ with position $p_t\in[0,W]^2$, $W=10$\,m, and heading $\theta_t$. The command is $u_t=(v_t,\omega_t)\in\mathcal U=[0,v_{\max}]\times[-\omega_{\max},\omega_{\max}]$ with $v_{\max}=1$\,m/s and $\omega_{\max}=1$\,rad/s. The simulator integrates
+\begin{equation}\label{eq:dyn}
+  p_{t+1}=p_t+v_t\,\Delta t\, e(\theta_t),\qquad \theta_{t+1}=\theta_t+\omega_t\Delta t,\qquad e(\theta)=(\cos\theta,\sin\theta)^\top,
+\end{equation}
+with $\Delta t=0.1$\,s. Obstacles are static discs with centres $c_i$ and radii $R_i\in[0.3,0.8]$\,m; the robot is a disc of radius $r=0.3$\,m.
+
+\paragraph{Barriers and filter.} For a safety margin $d$ (0.3\,m) and a wall margin $m$ (0.1\,m), define
+\begin{equation}\label{eq:barrier}
+\begin{aligned}
+  h_i(p)&=\lVert p-c_i\rVert-(R_i+r+d) &&\text{(obstacle $i$)},\\
+  h_{W}(p)&\in\{p_x,\;W-p_x,\;p_y,\;W-p_y\}-(r+m) &&\text{(four walls)}.
+\end{aligned}
+\end{equation}
+The safe set is $\mathcal S=\{p: h_k(p)\ge 0\ \forall k\}$. The closing rate per unit speed is $a_i(p,\theta)=e(\theta)^\top(c_i-p)/\lVert c_i-p\rVert$ for an obstacle, and $-\cos\theta,\cos\theta,-\sin\theta,\sin\theta$ for the four walls. With $\gamma=0.5\,\mathrm{s}^{-1}$ (so $\gamma\Delta t=0.05\le 1$), the filter returns
+\begin{equation}\label{eq:filter}
+  \begin{aligned}
+  F(x,u)&=\big(\min\{\operatorname{clip}(v),\bar v(x)\},\ \operatorname{clip}(\omega)\big),\\
+  \bar v(x)&=\min\Big\{v_{\max},\ \min_{k:\,a_k>0}\frac{\gamma\,h_k(p)}{a_k(p,\theta)}\Big\}.
+  \end{aligned}
+\end{equation}
+Here $u=(v,\omega)$ is the command passed to the filter and $\operatorname{clip}$ is the projection onto the action box $\mathcal U$. Because every constraint bounds the single variable $v$, \eqref{eq:filter} is the exact solution of $\min_{v'}(v'-v)^2$ subject to $a_k v'\le\gamma h_k$ and $0\le v'\le v_{\max}$.
+
+Figure~\ref{fig:cbfgeom} illustrates the filter for one obstacle. For a heading at angle $\varphi$ to the obstacle direction, $a=\cos\varphi$, so the cap is $\bar v=\min\{v_{\max},\gamma h/\cos\varphi\}$ for headings that close in and $v_{\max}$ for all others. Far from the obstacle the cap does not bind. Close to the keep-out boundary it is small for every heading that points towards the obstacle and vanishes as $h\to0$, while headings that point away keep full speed. Section~\ref{sec:theory} makes this precise.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{cbf_geometry.pdf}
+\caption{The one-step CBF speed filter for a single obstacle (radius 0.6\,m), computed with the filter implementation of the repository (\texttt{safenav/safety/cbf\_filter.py}). (a)~Robot centre 0.05\,m outside the keep-out boundary: arrows show candidate headings; their length and colour give the speed limit. Headings towards the obstacle are almost stopped, headings away keep 1\,m/s. (b)~Speed limit against the angle between heading and obstacle direction for several barrier values $h$; at $h\to0$ only headings at or beyond the tangent ($90^\circ$) admit motion (Proposition~\ref{prop:cone}).}
+\label{fig:cbfgeom}
+\end{figure}
+
+\paragraph{Policies and action notation.} A policy maps an observation $o_t$ to a diagonal Gaussian distribution over $\mathbb R^2$ with mean $\pi(o_t)=(\pi_v(o_t),\pi_\omega(o_t))$. The observation contains the noisy normalised position, $\sin\theta$ and $\cos\theta$, goal distance and bearing, a proximity feature, and 16 range readings up to 3\,m. We distinguish three actions.
+\begin{itemize}
+  \item The \emph{raw policy action} $\tilde u_t=(\tilde v_t,\tilde\omega_t)$ is a sample from this Gaussian during training and in sampled-action evaluations, and the mean $\pi(o_t)$ in mean-action evaluations. It is not bounded.
+  \item The \emph{box-clipped command} $\operatorname{clip}(\tilde u_t)=(\operatorname{clip}(\tilde v_t),\operatorname{clip}(\tilde\omega_t))\in\mathcal U$ is what the robot executes without the filter. Every raw speed $\tilde v_t\le0$ becomes $v=0$.
+  \item The \emph{executed action} $u^{\mathrm{exec}}_t=F(x_t,u_t)$ is the output of the filter \eqref{eq:filter}. The filter input $u_t$ equals $\tilde u_t$ unless the recovery layer of Section~\ref{sec:method} replaces it; the box clipping is part of $F$.
+\end{itemize}
+The closed loop is $x_{t+1}=f(x_t,u^{\mathrm{exec}}_t)$. During training with the filter, the rollout buffer stores $\tilde u_t$, not $u^{\mathrm{exec}}_t$. An episode succeeds when the goal is within 0.5\,m; it ends with a collision if the robot body touches an obstacle or leaves the workspace; otherwise it times out after 200/300/400 steps (beginner/intermediate/expert).
+
+\begin{definition}[Stall classes]\label{def:stall}
+A timeout is a \emph{stall} if the net displacement over its last $K=100$ steps is below $\delta=0.10$\,m. A stall is
+(i) \emph{filter-blocked} (Type~I) if the filter reduced the commanded speed in at least half of those steps;
+(ii) otherwise, a \emph{self-stop} (Type~II) if, in at least half of them, the policy itself commanded a speed of at most $10^{-3}$\,m/s ($\tilde v_t\le10^{-3}$\,m/s);
+(iii) \emph{other} otherwise. A timeout that is not a stall is \emph{moving}.
+\end{definition}
+
+%=====================================================================
+\section{Analysis of the one-step speed filter}\label{sec:theory}
+%=====================================================================
+The statements in this section follow directly from the model \eqref{eq:dyn}--\eqref{eq:filter}, and none of them requires new theory. We state them because they rule out some remedies and give the predictions that Section~\ref{sec:results} tests.
+
+\begin{lemma}[Forward invariance~\cite{agrawal2017discrete}]\label{lem:inv}
+If $p_0\in\mathcal S$ and the executed action is $u^{\mathrm{exec}}_t=F(x_t,u_t)$ for all $t$, whatever the commands $u_t$, then $h_k(p_{t+1})\ge(1-\gamma\Delta t)h_k(p_t)$ for every barrier $k$. In particular, $h_k(p_t)>0$ for all $t$ if $h_k(p_0)>0$.
+\end{lemma}
+\begin{proof}
+By convexity of the norm, $\lVert p_{t+1}-c_i\rVert\ge\lVert p_t-c_i\rVert-\Delta t\,v_t\,a_i(p_t,\theta_t)$. If $a_i>0$, the filter enforces $v_t a_i\le\gamma h_i(p_t)$; if $a_i\le 0$, the barrier cannot decrease. Wall barriers are affine in $p$, so the same bound holds with equality. Strict positivity follows from $\gamma\Delta t<1$.
+\end{proof}
+
+\begin{lemma}[Turn-rate independence]\label{prop:heading}
+Let $\psi:\mathcal X\times\mathcal U\to[-\omega_{\max},\omega_{\max}]$ be any map, and let $F_\psi(x,u)=(\min\{\operatorname{clip}(v),\bar v(x)\},\psi(x,u))$. Then Lemma~\ref{lem:inv} holds for $F_\psi$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:dyn}, $p_{t+1}$ depends only on $(p_t,\theta_t,v_t)$, and $\bar v(x_t)$ depends only on $(p_t,\theta_t)$. The turn rate $\omega_t$ affects only $\theta_{t+1}$, which the filter evaluates again at step $t+1$. The proof of Lemma~\ref{lem:inv} therefore applies at every step, whatever $\psi$ returns.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{prop:heading} is the discrete-time counterpart of a known structural fact. In continuous time, the position barrier has relative degree two with respect to $\omega$, which is the situation high-order CBFs address~\cite{xiao2022hocbf}. It has two practical consequences here. First, the one-step filter can never \emph{steer} the robot away from an obstacle: only the policy, or a heading modification $\psi$, can do so. Second, heading-level remedies for deadlock, such as a tangential turn when the speed limit is active, inherit the safety guarantee without further proof.
+\end{remark}
+
+\begin{proposition}[Collapse of the admissible headings]\label{prop:cone}
+Fix $p$ with $0\le h_i(p)\le\varepsilon$ for an obstacle $i$, and a speed $\underline v>0$. Every heading $\theta$ with $\bar v(p,\theta)\ge\underline v$ satisfies $a_i(p,\theta)\le\gamma\varepsilon/\underline v$; that is, the angle between $e(\theta)$ and the direction to $c_i$ is at least $\arccos(\min\{1,\gamma\varepsilon/\underline v\})$. As $\varepsilon\to0$, this set of headings approaches the closed half-circle $\{\theta: a_i(p,\theta)\le0\}$.
+\end{proposition}
+\begin{proof}
+If $a_i(p,\theta)>0$, then $\bar v\le\gamma h_i/a_i\le\gamma\varepsilon/a_i$, and $\bar v\ge\underline v$ requires $a_i\le\gamma\varepsilon/\underline v$. If $a_i\le0$, the inequality holds trivially.
+\end{proof}
+
+\begin{corollary}[Stall bound]\label{cor:stall}
+If, over $K$ consecutive steps, $h_i(p_t)\le\varepsilon$ and $a_i(p_t,\theta_t)\ge\bar a>0$, then the robot moves at most $K\Delta t\,\gamma\varepsilon/\bar a$, whatever speed the policy commands. For a head-on approach ($a_i\equiv1$) at the speed limit, $h_i(p_{t+1})=(1-\gamma\Delta t)\,h_i(p_t)$ holds with equality, so the barrier decays geometrically and the robot approaches, but never reaches, the boundary.
+\end{corollary}
+\begin{proof}
+The displacement per step is $v_t\Delta t\le\bar v\Delta t\le\gamma\varepsilon\Delta t/\bar a$. For straight motion toward the centre, the convexity bound in Lemma~\ref{lem:inv} is tight, giving the stated equality.
+\end{proof}
+
+\begin{lemma}[Test-time speed limits at near-zero speed commands]\label{prop:typeII}
+Let $F'$ be any filter whose executed speed satisfies $0\le v^{\mathrm{exec}}\le\operatorname{clip}(v)$ for every commanded speed $v$, and let $\underline v\ge0$. At every step where the policy's raw speed $\tilde v_t$ (the mean $\pi_v(o_t)$ in mean-action evaluations) satisfies $\tilde v_t\le\underline v$, the executed speed under $F'$ is at most $\underline v$, as it is without a filter; if $\tilde v_t\le0$, it is exactly $0$. In particular, at the steps of Definition~\ref{def:stall} where the policy commands at most $\underline v=10^{-3}$\,m/s, no test-time speed limit can make the robot move faster than it would without a filter. At these steps, only a different command from the policy can produce motion.
+\end{lemma}
+\begin{proof}
+$0\le v^{\mathrm{exec}}\le\operatorname{clip}(\tilde v_t)\le\max\{0,\underline v\}=\underline v$, and $\operatorname{clip}(\tilde v_t)=0$ if $\tilde v_t\le0$.
+\end{proof}
+Lemma~\ref{prop:typeII} concerns only the steps at which the policy commands a near-zero speed. It says nothing about:
+\begin{itemize}
+  \item the other steps of a stall, at which the policy may command a larger speed;
+  \item how a different speed limit at earlier steps would change the trajectory, and with it the later observations;
+  \item the effect of the filter during training.
+\end{itemize}
+
+Proposition~\ref{prop:cone} and Lemma~\ref{prop:typeII} give testable predictions. Filter-blocked stalls should occur at $h\approx0$ with headings within $90^\circ$ of the obstacle direction. Self-stops should occur at $h>0$. At their stopping steps, the speed should be set by the policy's command, not by the test-time speed limit.
+
+%=====================================================================
+\section{A planning-based recovery layer}\label{sec:method}
+%=====================================================================
+The remedies of Section~\ref{sec:results} change the policy or its training. The recovery layer instead leaves the trained agent and the filter unchanged and sits between them. It only \emph{proposes} commands, and the filter $F$ of \eqref{eq:filter} checks every one, so Lemmas~\ref{lem:inv} and~\ref{prop:heading} hold whatever the layer proposes.
+
+\paragraph{Cost-to-go.} $J(p)$ is the length of the shortest path from $p$ to the goal region through the safe set $\mathcal S$. It is computed once per episode by 8-connected Dijkstra on a 5\,cm grid, the grid of the feasibility oracle, from the obstacle map that the filter uses; positions in blocked cells take the value of the nearest free cell plus the distance to it. On the grid, $J$ has no local minimum outside the goal region, the property that makes navigation functions useful for planning~\cite{rimon1992navigation}; unlike a navigation function in that sense, it is not smooth. It is global information. The ablation replaces $J$ by the straight-line distance to the goal.
+
+\paragraph{Manoeuvres and prediction.} The library contains 65 open-loop sequences of $H=40$ steps (4\,s): turn in place at $\omega=\pm1$\,rad/s for $k\in\{0,4,8,12,16,24,31\}$ steps (31 steps turn the robot by about $\pi$), then drive at $v=1$\,m/s with $\omega\in\{0,\pm0.5,\pm1\}$\,rad/s. Each sequence is rolled out through the exact model \eqref{eq:dyn} \emph{with} the filter \eqref{eq:filter}, so the prediction is what would be executed: the filter can only slow a manoeuvre down. A sequence is scored by $J$ at its end point; sequences that reach the goal rank first, earlier arrival first, and ties go to the lower index, so the planner is deterministic.
+
+\paragraph{Recovery layer C (primary).} When the net displacement over the last 30 steps (3\,s) is below 0.15\,m, the layer takes over (Algorithm~\ref{alg:recovery}). It executes the best sequence, replans every 5 steps (0.5\,s), and hands control back to the policy when $J$ has fallen by 1\,m since the activation started, when no sequence is predicted to gain at least 0.1\,m (unless it reaches the goal), or after 100 steps (10\,s). The no-progress window restarts when an activation ends, so a new activation needs another 3\,s without progress. All values were fixed before the experiments and not tuned (Supplementary Table~S2).
+
+\paragraph{Comparison methods.}
+\begin{itemize}
+  \item \textbf{A (immediate trigger).} Whenever the filter cuts the speed limit below 0.1\,m/s or the policy commands at most 0.05\,m/s, the planner takes over for 1\,s if its best sequence is predicted to end at least 0.5\,m closer, in $J$, than holding the policy's command.
+  \item \textbf{B (behaviour, no map).} The trigger of C, then a turn to the tangent of the nearest barrier and 3\,s of tangent following.
+  \item \textbf{C with a straight-line cost} (ablation of the global information).
+  \item \textbf{Planner only} (Section~\ref{sec:r4}): the planner of C replanned every 0.5\,s from the first step, without the learned policy.
+\end{itemize}
+
+\begin{algorithm}[!htbp]
+\caption{Recovery layer C at control step $t$, in the order of the implementation (\texttt{safenav/recovery/controller.py}). Every proposed command passes through the filter $F$. The cost-to-go $J$ is built once per episode from the map; parameters were fixed before the experiments (Supplementary Table~S2).}
+\label{alg:recovery}
+\begin{algorithmic}[1]
+\Require observation $o_t$, true state $x_t=(p_t,\theta_t)$, cost-to-go $J$, manoeuvre library $\mathcal M$ (65 sequences of 40 steps); $t_{\mathrm{end}}=0$ at the start of the episode
+\If{not recovering \textbf{and} $t-30\ge t_{\mathrm{end}}$ \textbf{and} $\lVert p_t-p_{t-30}\rVert<0.15$\,m} \Comment{3\,s without progress}
+  \State recovering $\gets$ true;\quad $J_0\gets J(p_t)$;\quad $s\gets0$
+\EndIf
+\If{recovering \textbf{and} ($J(p_t)\le J_0-1$\,m \textbf{or} $s\ge100$)} \Comment{progress made, or 10\,s}
+  \State recovering $\gets$ false;\quad $t_{\mathrm{end}}\gets t$
+\EndIf
+\If{recovering \textbf{and} $s \bmod 5 = 0$} \Comment{replan every 0.5\,s}
+  \State roll out every $\sigma\in\mathcal M$ through \eqref{eq:dyn} with $F$; $\sigma^\star\gets\arg\min_\sigma J(\text{end of }\sigma)$ (goal-reaching first)
+  \If{$J(p_t)-J(\text{end of }\sigma^\star)<0.1$\,m \textbf{and} $\sigma^\star$ does not reach the goal} \Comment{no manoeuvre helps}
+    \State recovering $\gets$ false;\quad $t_{\mathrm{end}}\gets t$
+  \EndIf
+\EndIf
+\If{recovering} $u_t\gets$ next command of $\sigma^\star$;\quad $s\gets s+1$
+\Else\ $u_t\gets\tilde u_t$ \Comment{policy action}
+\EndIf
+\State \Return $u^{\mathrm{exec}}_t=F(x_t,u_t)$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Computation.} A planner call rolls out 65 sequences of 40 steps with the filter. A reimplementation that skips only work whose result is known in advance (rows turning in place, rows already at the goal, a second barrier evaluation) produces bit-identical plans at about 0.58 of the CPU time (Section~\ref{sec:r4}).
+
+%=====================================================================
+\section{Experimental design}\label{sec:setup}
+%=====================================================================
+\paragraph{Study structure.} The study ran in five rounds (Table~\ref{tab:design}). The first round analysed a fixed benchmark and was largely post hoc; every later hypothesis-testing evaluation was \emph{pre-specified} and used scenario seeds that had not been used before. By pre-specified we mean that its protocol, decision rules and analysis code were committed to the project's Git repository before it was run; the run record of every confirmatory run names the code commit it ran from, and that commit contains the protocol. This is not registration with an external registry, and commit times are recorded by the author's computer. The protocols of rounds 2--4 were on the public GitHub repository before their results were committed (GitHub push records); the round-1 protocol was pushed only together with its results. The protocol of round 5 was committed on the author's computer before the run, but it was not public before its results existed. Results that were not pre-specified, or that were added after a pilot, are labelled exploratory throughout. The commit that fixed each protocol is listed in Supplementary Table~S3.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Study design. ``Confirmatory'' evaluations had protocol, decision rule and analysis committed before the run; the scenario sets of the five rounds are disjoint. Seeds are scenario seed bases. Sources: the protocol files under \texttt{research/experiments/}.}
+\label{tab:design}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.1cm}c@{}}
+\toprule
+Round & Experiment & Scenarios (seed base) & Status & Section \\
+\midrule
+1 & Benchmark of 10 PPO agents and 2 classical controllers; stall taxonomy & 100 per stage ($2\cdot10^6$) & post hoc & \ref{sec:results} \\
+1 & Replication, heading escape, final checkpoints & 500 expert ($9\cdot10^6$) & confirmatory & \ref{sec:results}, \ref{sec:remedies} \\
+2 & E1a: correction penalty vs.\ control (5 seeds $\times$ 300k steps) & 500 expert ($5\cdot10^6$) & confirmatory & \ref{sec:remedies} \\
+2 & E3: corrected scenario generator & 1{,}000 per stage ($7.5$, $7.6\cdot10^6$) & confirmatory & \ref{sec:e3} \\
+2 & E4: Beta policy, reward without risk term (5 seeds each) & 500 expert ($6.5\cdot10^6$) & confirmatory & \ref{sec:remedies} \\
+2 & DWA-style planner, frozen after tuning; margin variant & test, fresh, E3 sets & frozen / exploratory & \ref{sec:dwa} \\
+3 & Recovery methods A, B, C, C with straight-line cost & 500 expert ($8.5\cdot10^6$) & confirmatory & \ref{sec:recovery} \\
+4 & Latency of the reference and the fast planner & 100 expert ($4.2\cdot10^6$) & confirmatory & \ref{sec:r4} \\
+4 & Robustness (6 conditions) and baselines without the policy & 200 per set ($4.40$--$4.43\cdot10^6$) & confirmatory$^{a}$ & \ref{sec:r4} \\
+4 & Timeout analysis of round 3 & 700 replays & exploratory & \ref{sec:r4} \\
+5 & Two layout shifts outside the training distribution & 300 per condition ($1.1\cdot10^7$) & confirmatory & \ref{sec:shift} \\
+-- & PPO-Lagrangian baseline (5 seeds $\times$ $10^6$ steps) & test set and fresh set of round 1 & not blind$^{b}$ & \ref{sec:lag} \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright\footnotesize $^{a}$\,Robustness: 24 Holm-adjusted tests; the planner comparisons are pre-specified secondary contrasts; the follower with an inflated margin was added after the pilot and is exploratory. $^{b}$\,Tests fixed before the first version was trained; the corrected version was trained after the results of the first were known.
+\end{table}
+
+\paragraph{Agents.} PPO~\cite{schulman2017ppo} with separate $256\times256$ tanh actor and critic networks, a diagonal Gaussian policy whose samples are clipped by the environment, generalised advantage estimation and bootstrapping at time-limit truncations. Training ran for $10^6$ steps over a three-stage curriculum (beginner, intermediate, expert; advance at 70\,\% rolling success). Five seeds (0--4) were trained without the filter and five with the filter in the loop. In the filtered runs, the buffer stores the policy's own sample, as in~\cite{pizarro2025filtering}. The checkpoint with the highest success on 60 validation episodes (20 per stage), on seeds disjoint from the test seeds, was kept. One hyperparameter set was used for both variants and was not tuned for the filtered setting. All ten runs reached the expert stage within 43k--76k steps.
+
+\paragraph{Baselines.} A go-to-goal heading controller, which ignores obstacles, and a hand-tuned artificial potential field on the range readings~\cite{koren1991potential}. A DWA-style local planner~\cite{fox1997dwa} uses the same observation (16 range readings, goal distance and bearing; no map). It scores 66 constant-command rollouts of 1.5\,s by progress, heading, clearance and speed, and rejects those whose predicted clearance falls below a margin. Without inertia, the dynamic window is the whole action box. Its weights were selected from 12 configurations on 100 validation scenarios (seeds from $1.3\cdot10^6$) by a rule fixed in advance, and then frozen. PPO with the correction penalty of~\cite{pizarro2025filtering} is evaluated as a remedy (Section~\ref{sec:remedies}). PPO-Lagrangian is described in the next paragraph. MPC with a DT-CBF~\cite{zeng2021mpcdcbf} was not evaluated (Section~\ref{sec:limitations}).
+
+\paragraph{PPO-Lagrangian.} As a constrained-RL baseline~\cite{ray2019benchmarking,stooke2020pid}, we trained five agents (seeds 0--4, $10^6$ steps) without the filter, with the environment, network, curriculum, PPO settings and checkpoint rule of the PPO agents. The cost of a step is 1 if the next position lies outside the filter's margin set $\mathcal S$, and 0 otherwise, and the budget is zero, because the filter guarantees zero. A second critic estimates the cost advantage $A^c$, and the policy update uses $(A^r-\lambda A^c)/(1+\lambda)$, with $A^r$ normalised and $A^c$ centred. The multiplier $\lambda\ge0$ follows the mean episode cost with the default settings of OmniSafe~\cite{ji2024omnisafe} (initial value 0.001, Adam, learning rate 0.035) and was not tuned. The agents were evaluated on the test set and the fresh scenarios without the filter, with it, and (test set) with recovery layer C. Five primary tests were fixed before the first training run: collisions, margin violations and success without the filter against PPO trained without it, and deadlock behind the filter against both PPO variants. That first version contained a scaling error; the results reported here come from the corrected version, which was trained after the results of the first were known (Supplementary Section~S12).
+
+\paragraph{Test scenarios.} 100 seeded scenarios per stage (seed bases $2\cdot10^6+10^5 s$). The expert stage requests 8--15 obstacles; obstacles that do not fit are skipped, and 8--12 were placed in these scenarios. A grid oracle (5\,cm, 8-connected Dijkstra on the free space inflated by $r+d$) found a margin-keeping path in all 300 scenarios. Two properties of the generator must be kept in mind:
+\begin{itemize}
+  \item The goal is clipped to $[1.5,8.5]^2$, so 53 of the 100 expert goals are closer than the configured minimum of 5\,m (maximum 8.9\,m).
+  \item Three scenarios (two beginner, one expert) start inside the goal region and count as successes at step 1 for every controller.
+\end{itemize}
+The 0.3\,m margin and the sampled-action evaluation were chosen after inspecting these test scenarios, so the test set is not a clean held-out set for those two choices.
+
+\paragraph{Fresh scenarios and pre-specification.} To address this, we evaluated the agents on 500 expert scenarios that had never been used (seeds $9\cdot10^6$ to $9\cdot10^6+499$). The hypotheses, decision rules and analysis were committed to the repository before this evaluation was run. The scenarios come from the same generator, so the goal-clipping caveat still applies.
+
+\paragraph{Corrected generator.} A second pre-specified evaluation (E3) removes the clipping. The generator redraws start, heading and goal together until the goal lies inside the workspace at the requested distance. The start stays in the original square, so only the goal-distance artefact changes. It uses 1{,}000 new scenarios per stage (intermediate: seeds from $7.5\cdot10^6$; expert: from $7.6\cdot10^6$), with mean and sampled actions. An exploratory dense variant uses 500 expert scenarios with 15--25 requested obstacles (seeds from $6\cdot10^6$). Because obstacles that do not fit are skipped, only 8--14 (mean 10.7) were placed, against 6--13 (mean 9.5) in the expert set. ``Dense'' therefore means about one obstacle more, not the requested 15--25 (Supplementary Table~S9). In the corrected sets, expert start--goal distances range from 5.0 to 9.0\,m (median 5.8\,m).
+
+\paragraph{Layout shifts.} Round 5 uses 300 base scenarios (seeds from $1.1\cdot10^7$). Each has one start, heading and goal, and three obstacle layouts:
+\begin{itemize}
+  \item \emph{Reference}: the corrected generator, expert stage; 6--13 obstacles placed (mean 9.3), at least 1.0\,m apart.
+  \item \emph{Moderate shift}: the same generator with more obstacles requested and a required gap of 0.8\,m; 10--16 placed (mean 13.3), with a smallest gap of 0.80--0.95\,m.
+  \item \emph{Severe shift}: a wall of overlapping discs across the workspace, perpendicular to the start--goal line, with one doorway, plus 3--6 requested free obstacles. The doorway is 1.50, 1.65 or 1.80\,m wide, and its distance from the straight line falls in the lower, middle or upper third of the possible range: nine balanced combinations.
+\end{itemize}
+The training generator rejects any obstacle closer than 1.0\,m to another one, so it cannot produce a layout of either shift. A base scenario was accepted only if the grid oracle found a margin-keeping path in all three layouts; 300 of 485 seeds were accepted. No policy took part in this selection, and all scenarios were stored with their hashes before the run. No agent was trained or tuned, and no checkpoint was selected, on them.
+
+\paragraph{Heading escape.} As a test-time intervention, we add to the filter a turn-rate modification $\psi$. When the filter reduces the commanded speed, the turn rate becomes $\operatorname{clip}(\tilde\omega_t+\kappa\,s\,\omega_{\max})$. Here $s\in\{-1,+1\}$ is the turn direction that increases the angle between the heading and the direction of the binding barrier (towards its tangent); if that angle is zero, $s$ points to the goal side. By Lemma~\ref{prop:heading}, the safety guarantee holds for every $\kappa$. The value $\kappa=0.5$ was selected from $\{0.5, 1.0\}$ by success on 100 validation scenarios (seeds $1.2\cdot10^6$ onward) using a rule fixed in advance; it was then frozen. The agents are not retrained.
+
+\paragraph{Checkpoint selection.} To test whether self-stops are an artefact of selecting early checkpoints, we also evaluated the final ($10^6$-step) checkpoints of the five filter-trained runs on the fresh scenarios. These checkpoints are local training outputs and are not yet in the public repository; their SHA-256 hashes are recorded.
+
+\paragraph{Conditions and classification.} Each PPO agent was evaluated with the filter off and on, using the policy mean. Each was additionally evaluated with the filter on and actions sampled from the policy, seeded per episode. Every timeout with the filter on was replayed deterministically from its seed and classified by Definition~\ref{def:stall}. This classification is a post-hoc analysis made after the benchmark had been run.
+
+\paragraph{Statistical analysis.} The unit of replication for learned agents is the training seed (five per arm); test scenarios are a second, crossed source of variation.
+\begin{itemize}
+  \item \textbf{Differences between conditions} use a paired hierarchical bootstrap with 10{,}000 replicates. Scenarios are resampled jointly for both conditions, and seeds are resampled within each condition, or jointly when the same agents run under both conditions (rounds 3--5). In round 5 scenarios are resampled jointly over methods and layouts. Intervals are 95\,\% percentile intervals; $p$-values are two-sided bootstrap values.
+  \item \textbf{Seed level.} Per-seed rates with $t$-intervals over seeds, paired $t$-tests over seeds and the effect sizes $d_z$ and Hedges' $g_{av}$ are reported in the experiment directories next to every bootstrap interval.
+  \item \textbf{Multiplicity.} Holm's adjustment is applied within each pre-specified primary family: E1a (2 tests), E4 (2), round 3 (4), round 4 (24), round 5 (4) and the PPO-Lagrangian baseline (5). Round 5 also has a pre-specified family of 50 secondary tests with its own Holm adjustment. All other secondary and exploratory contrasts are unadjusted and labelled; the round-1 contrasts are reported as estimates with intervals, not as tests.
+  \item \textbf{Reading rule of round 5.} A contrast is called resolved only if its Holm-adjusted $p$ is below 0.05 and the 95\,\% $t$-interval over the five training seeds also excludes zero. ``Not resolved'' is never read as ``equal''.
+  \item \textbf{Deterministic baselines} use Wilson intervals over episodes; latency uses empirical percentiles over all calls or steps.
+  \item \textbf{Caveats.} With five seeds, the bootstrap underestimates seed variance, so intervals are approximate. A two-way decomposition of success into seed, scenario and residual sums of squares quantifies the two sources of uncertainty (Section~\ref{sec:results}).
+\end{itemize}
+
+\paragraph{Reproducibility.} The repository contains the committed checkpoints, and regenerating the benchmark from them reproduces the per-episode files byte for byte. All analysis scripts read only stored outputs; the Data availability statement lists them. Before each new round, an audit script checked the previous one. These scripts share no analysis code with the original analyses: they recompute the reported contrasts from the per-episode files with a different bootstrap seed, check the quoted numbers, and replay samples of episodes from the committed checkpoints (Supplementary Section~S3). The audits are independent in code, not in person: they were written and run in the same AI-assisted workflow as the analyses (next paragraph), and no external party validated the results.
+
+\paragraph{Use of AI-assisted tools.} As the publisher's policy requires, we describe how a generative AI tool was used in the research process. The research questions, the methodology and the design of the experiments, the evaluation criteria, the interpretation of the results and the conclusions are the author's. The implementation and the computations were assisted by Claude (Anthropic), used through the Claude Code tool on the author's instructions. The models were Claude Opus 5.5 throughout and Claude Fable 5.2 in three commits of round 3. The tool
+\begin{itemize}
+  \item wrote and edited the simulation, training, evaluation, statistics and figure code and its tests;
+  \item drafted the protocol documents;
+  \item executed the training, evaluation and analysis commands.
+\end{itemize}
+Repository commits of rounds 1--4 made with this assistance name the model in a co-author line. The commits of round 5 and of the PPO-Lagrangian baseline do not; their protocol files state the assistance instead. For the pre-specified experiments, the run records in the repository store the exact command, code commit and software versions of each run, and those of evaluations of learned agents also store the SHA-256 hashes of the checkpoints. The scaling error in the first version of the PPO-Lagrangian baseline was made in AI-assisted code and was found in a later audit in the same workflow. The model did not enter or edit data values directly. Every reported number and every plot is produced by these scripts, which are seeded, read only stored outputs and are public together with the per-episode results, so all results can be regenerated without an AI tool. The numbers in the text were checked against the stored outputs by verification scripts in the repository (for example \path{research/scripts/verify_manuscript_round4.py}). The schematic in Figure~\ref{fig:arch} is TikZ code written with the same assistance; all other figures are plots generated by the scripts from the stored results.
+
+%=====================================================================
+\section{Results}\label{sec:results}
+%=====================================================================
+\subsection{Safety and success}
+With the filter on, none of the 3{,}600 test episodes (all controllers and stages) had a collision, and the smallest obstacle clearance was the 0.30\,m margin (Table~\ref{tab:main}). The filter's cost in success depends on the controller. For PPO trained without the filter, expert success fell from 94.6\,\% to 65.0\,\% when the filter was added at test time, a paired difference of 29.6 points [21.6, 38.4]. The agent trained with the filter reached 61.0\,\%. The paired difference to the unfiltered-trained agent with the filter on was $-4.0$ points [$-10.8$, 3.2] with mean actions, and $+6.4$ points [$-1.6$, 15.2] with sampled actions. Neither comparison shows that training with the filter improves success.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Expert stage, 100 test scenarios. PPO: mean over five training seeds with 95\,\% $t$-interval over seeds (500 episodes); baselines: Wilson interval over 100 episodes. Sources: \texttt{results/benchmark/summary.csv}, \texttt{results/stochastic\_eval/summary.json}.}
+\label{tab:main}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Success (\%) & Collision (\%) & Timeout (\%) & Interventions (\%) \\
+\midrule
+PPO trained w/o filter, filter off & 94.6 [91.7, 97.5] & 1.0 & 4.4 & -- \\
+PPO trained w/o filter, filter on & 65.0 [61.5, 68.5] & 0 & 35.0 & 58.0 \\
+PPO trained w/o filter, filter on, sampled & 70.0 [66.3, 73.7] & 0 & 30.0 & n.r. \\
+PPO trained with filter, filter on & 61.0 [55.4, 66.6] & 0 & 39.0 & 41.5 \\
+PPO trained with filter, filter on, sampled & 76.4 [68.2, 84.6] & 0 & 23.6 & n.r. \\
+Go-to-goal, filter off & 57.0 [47.2, 66.3] & 43.0 & 0 & -- \\
+Go-to-goal, filter on & 46.0 [36.6, 55.7] & 0 & 54.0 & 67.2 \\
+Potential field, filter off & 73.0 [63.6, 80.7] & 0 & 27.0 & -- \\
+Potential field, filter on & 72.0 [62.5, 79.9] & 0 & 28.0 & 40.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Two stall mechanisms}
+Figure~\ref{fig:taxonomy} classifies every timeout with the filter on (counts in Supplementary Table~S8), and Figure~\ref{fig:mech} shows one replayed example of each mechanism.
+\begin{itemize}
+  \item \textbf{PPO trained without the filter.} Filter-blocked stalls dominate: 141 of 175 expert timeouts and 68 of 81 intermediate timeouts, with mean actions. In these stalls the policy commands full speed (median 1.0\,m/s) while the turn rate changes sign a median of 70 times in 100 steps.
+  \item \textbf{PPO trained with the filter.} Self-stops dominate: 122 of 195 expert timeouts and 68 of 100 intermediate timeouts. The policy commands zero speed at a median barrier value (smallest of all barriers) of 0.41\,m (interquartile range 0.15--0.72\,m), well before the keep-out boundary. In 89 of the 122 expert self-stops, the goal lies within $45^\circ$ of the direction of the nearest obstacle (median $26^\circ$), and the robot barely turns (median $|\omega|$ 0.04\,rad/s).
+  \item \textbf{Baselines.} The two classical controllers bracket the PPO behaviour. Go-to-goal, which always commands forward speed toward the goal, fails only by filter-blocking (54 of 54 expert timeouts). The potential field never stalls against the filter: it oscillates in local minima (22 ``moving'' timeouts) or stops (6).
+\end{itemize}
+The taxonomy is insensitive to its thresholds. Varying the displacement threshold (0.05, 0.10 and 0.20\,m) and the share threshold (30, 50 and 70\,\%) changes the expert counts by at most 3 (filter-blocked) and 3 (self-stop) for either agent type. Varying the window length $K$ over 50, 100, 150 and 200 steps, with the displacement threshold scaled to the window, leaves the counts of the agent trained without the filter unchanged (141 and 34). For the agent trained with the filter, the filter-blocked count ranges over 63--69 and the self-stop count over 119--122.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{stall_taxonomy.pdf}
+\caption{Timeouts per 100 episodes with the filter on, by stall class (Definition~\ref{def:stall}). PPO: five seeds $\times$ 100 scenarios; baselines: 100 scenarios. Source: \texttt{research/audit\_outputs/stall\_taxonomy\_all.csv}.}
+\label{fig:taxonomy}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{stall_mechanisms.pdf}
+\caption{One example of each stall mechanism, chosen by rule: the lowest-seed baseline episode of the round-3 scenario set (corrected generator, expert stage) classified as filter-blocked for the seed-0 agent trained without the filter, and as a self-stop for the seed-0 agent trained with it; both happen to be the same scenario. Top: trajectories (dotted circles: keep-out boundary). Bottom: box-clipped policy speed $\operatorname{clip}(\tilde v_t)$, filter limit $\bar v(x_t)$ and executed speed. (a)~The policy commands 1\,m/s in every one of the last 100 steps, the executed speed follows the filter limit, and the robot comes to rest on the boundary ($h<10^{-8}$\,m). (b)~The policy itself commands a speed below 0.05\,m/s for the last 13\,s, and at most $10^{-3}$\,m/s in 95 of the last 100 steps. This robot stopped close to the boundary ($h=0.013$\,m); most self-stops occur further away (median smallest barrier 0.41\,m for the expert self-stops of the agents trained with the filter; Figure~\ref{fig:geometry}b). Episodes were replayed deterministically from the committed checkpoints and seeds.}
+\label{fig:mech}
+\end{figure}
+
+\subsection{The geometry of filter-blocked stalls matches the analysis}
+Proposition~\ref{prop:cone} predicts that a robot blocked at the boundary heads less than $90^\circ$ from the obstacle direction. The data confirm this (Figure~\ref{fig:geometry}a).
+\begin{itemize}
+  \item 617 of the 618 filter-blocked stalls of all PPO conditions have a heading below $90^\circ$; the remaining one is at $91.3^\circ$. The median is $66.8^\circ$, so the robots are typically not facing the obstacle head-on.
+  \item The obstacle barrier at the end of these stalls is at most 4.2\,mm, consistent with the geometric decay in Corollary~\ref{cor:stall}.
+  \item In all 618 stalls, the active barrier is an obstacle: no wall barrier is below 1\,mm.
+\end{itemize}
+Self-stops, in contrast, end at barrier values spread from 0 to more than 1\,m (Figure~\ref{fig:geometry}b). This is consistent with Lemma~\ref{prop:typeII}: at these stops, the speed is set by the policy's command, not by the test-time speed limit. Whether the filter shaped this behaviour during training is discussed in Section~\ref{sec:discussion}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{stall_geometry.pdf}
+\caption{(a) Heading relative to the nearest obstacle at the end of filter-blocked stalls (all PPO conditions, both stages); the dashed line marks $90^\circ$ (tangent). (b) Obstacle barrier at the end of self-stops (PPO, mean actions, all stages, $n=242$, median 0.44\,m); the 11 stops with values above 1.4\,m lie outside the plotted range. Source: \texttt{research/audit\_outputs/stall\_taxonomy\_all.csv}.}
+\label{fig:geometry}
+\end{figure}
+
+\subsection{Training with the filter shifts the mechanism; sampling removes self-stops}
+Paired comparisons (Figure~\ref{fig:paired}) quantify both effects.
+\begin{itemize}
+  \item \textbf{Training with the filter.} On the expert stage, it lowered the filter-blocked rate by 14.8 points [5.6, 24.4] and raised the self-stop rate by 17.6 points [8.2, 27.0]. On the intermediate stage, the corresponding changes were $-8.0$ [$-14.8$, $-1.8$] and $+11.0$ [5.6, 17.2].
+  \item \textbf{Sampled actions} (agent trained with the filter). The expert self-stop rate fell by 21.8 points [12.4, 31.6], while the filter-blocked rate did not change ($+0.8$ [$-7.6$, 10.0]).
+  \item \textbf{Success.} Sampling raised expert success by 15.4 points [7.8, 24.0] for the filter-trained agent, against 5.0 [0.4, 10.4] for the agent trained without the filter.
+\end{itemize}
+On these scenarios, stochastic deployment acted on the learned mechanism only. The filter-blocked stalls persist, as Proposition~\ref{prop:cone} suggests they should for any policy that keeps a heading within $90^\circ$ of the obstacle. On the corrected generator with longer goal distances, sampling also \emph{added} filter-blocked stalls (Section~\ref{sec:e3}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{paired_differences.pdf}
+\caption{Paired differences (expert stage) with 95\,\% paired hierarchical bootstrap intervals. Success differences: \texttt{research/audit\_outputs/paired\_comparisons\_expert.csv}; stall-rate differences: \texttt{paper\_draft/generated/stats.json}.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Sources of uncertainty}
+In a decomposition of expert success, the test scenario accounts for 25--86\,\% of the sum of squares and the training seed for under 2\,\%. Seed-only intervals such as those in Table~\ref{tab:main} therefore understate the uncertainty about the scenario distribution (Supplementary Section~S7).
+
+\subsection{Replication on previously unused scenarios}
+On the 500 fresh expert scenarios (5{,}000 episodes per condition, mean actions), the taxonomy and both training contrasts replicate (Table~\ref{tab:fresh}).
+\begin{itemize}
+  \item Filter-blocked stalls make up 709 of the 792 timeouts of the agents trained without the filter.
+  \item Self-stops make up 577 of the 903 timeouts of the agents trained with it.
+  \item Training with the filter lowered the filter-blocked rate by 16.5 points [10.1, 22.8] and raised the self-stop rate by 19.8 points [12.8, 26.1].
+\end{itemize}
+Both effects are close to those on the original test set. In this larger sample, expert success of the filter-trained agents was also lower than that of the agents trained without the filter, by 4.4 points [0.2, 8.5]. This comparison was exploratory, not one of the pre-specified tests. There were no collisions in the 10{,}000 fresh-scenario episodes, and the minimum clearance was 0.30\,m.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Pre-specified evaluation on 500 previously unused expert scenarios (five agents per row, 2{,}500 episodes, mean actions). $\kappa$: heading escape (0 = plain filter). Source: \texttt{research/experiments/lightweight/results/summary.json}.}
+\label{tab:fresh}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Agents & $\kappa$ & Success (\%) & Timeouts & Type I & Type II & moving \\
+\midrule
+trained w/o filter & 0 & 68.3 & 792 & 709 & 81 & 2 \\
+trained w/o filter & 0.5 & 75.6 & 611 & 523 & 85 & 3 \\
+trained with filter & 0 & 63.9 & 903 & 297 & 577 & 29 \\
+trained with filter & 0.5 & 64.0 & 901 & 244 & 615 & 42 \\
+trained with filter, final checkpoints & 0 & 59.1 & 1023 & 123 & 870 & 30 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Self-stops are not an artefact of checkpoint selection}
+The final ($10^6$-step) checkpoints of the filter-trained runs had more self-stops than the selected checkpoints, by 11.7 points [3.0, 20.8], and lower success, by 4.8 points [1.2, 8.8] (Table~\ref{tab:fresh}). Longer training with the filter therefore strengthened the self-stopping behaviour rather than removing it (Supplementary Section~S7).
+
+\subsection{Corrected generator: honest goal distances}\label{sec:e3}
+Table~\ref{tab:e3} and Figure~\ref{fig:e3} summarise the pre-specified E3 evaluation (46{,}000 episodes, plus 6{,}500 in the dense variant; all with the filter on, no collisions, minimum clearance 0.30\,m).
+\begin{itemize}
+  \item \textbf{Success drops sharply.} With goals at their requested distance, expert success with mean actions is 37.2\,\% (filter-trained) and 43.1\,\% (trained without the filter). On the clipped fresh scenarios it was 63.9\,\% and 68.3\,\%. Success also falls with distance: 38.8\,\% at 5--7\,m against 21.1\,\% at 7--9\,m for the filter-trained agents. The two sets differ in scenarios as well as in generator, so this comparison is descriptive. A large part of the expert success on the original generator nevertheless comes from goals that clipping moved closer.
+  \item \textbf{The training contrasts replicate.} Training with the filter lowered the expert filter-blocked rate by 29.7 points [20.6, 37.7] and raised the self-stop rate by 34.1 points [22.9, 42.9]. Sampled actions lowered the self-stop rate of the filter-trained agents by 35.8 points [25.7, 43.5].
+  \item \textbf{One null does not replicate.} On the original test set, sampling did not change the filter-blocked rate of the filter-trained agents ($+0.8$ [$-7.6$, 10.0]). Here it raised that rate by 7.3 points [2.5, 14.3], from 21.0\,\% to 28.3\,\%: part of the released self-stops end at the filter boundary. The pre-specified hypothesis that all four contrasts behave as before is therefore only partly supported in the expert stage (3 of 4 criteria). In the intermediate stage, all four criteria hold.
+  \item \textbf{Training with the filter does not raise success.} The expert difference is $-5.9$ points [$-12.5$, 0.3]; the intermediate difference is $-7.8$ [$-13.2$, $-2.3$].
+  \item \textbf{The untuned potential field is the strongest controller on these sets} (expert 57.0\,\% [53.9, 60.0]). Its timeouts are mostly ``moving'', not stalls. The exploratory dense variant (8--14 obstacles placed, mean 10.7) lowers every controller's success, with the same ranking.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Corrected generator (E3), 1{,}000 scenarios per stage, filter on. PPO: mean over five seeds with 95\,\% $t$-interval over seeds; baselines: Wilson interval over episodes. Source: \texttt{research/experiments/round2/results/summary.json}.}
+\label{tab:e3}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Expert success (\%)} & \multicolumn{2}{c}{Intermediate success (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Controller & mean actions & sampled & mean actions & sampled \\
+\midrule
+PPO trained w/o filter & 43.1 [38.2, 48.1] & 53.2 [49.3, 57.0] & 73.8 [70.1, 77.6] & 80.1 [77.4, 82.7] \\
+PPO trained with filter & 37.2 [29.0, 45.5] & 55.6 [45.7, 65.4] & 66.0 [59.1, 73.0] & 78.5 [70.9, 86.1] \\
+Potential field & 57.0 [53.9, 60.0] & -- & 83.5 [81.1, 85.7] & -- \\
+DWA-style (frozen) & 15.3 [13.2, 17.7] & -- & 36.9 [34.0, 39.9] & -- \\
+DWA-style, margin 0.35\,m (exploratory) & 43.6 [40.6, 46.7] & -- & n.r. & -- \\
+Go-to-goal & 9.8 [8.1, 11.8] & -- & 29.4 [26.7, 32.3] & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{e3_outcomes.pdf}
+\caption{Outcome composition on the corrected generator (E3), filter on, 1{,}000 scenarios per stage (PPO: five seeds pooled). Numbers are percentages of episodes. Source: \texttt{research/experiments/round2/results/e3\_*/episodes.csv}.}
+\label{fig:e3}
+\end{figure}
+
+\subsection{A classical planner stalls behind the filter too}\label{sec:dwa}
+The DWA-style planner shows that filter-blocked stalls are not specific to learned policies (Figure~\ref{fig:dwa}).
+\begin{itemize}
+  \item \textbf{Without the filter}, it solved 96\,\% [90.2, 98.4] of the 100 expert test scenarios, with no collisions. Its minimum clearance was only 0.027\,m, far inside the filter's 0.30\,m margin.
+  \item \textbf{With the filter}, its expert success fell to 48\,\% [38.5, 57.7], and \emph{every} timeout was filter-blocked. The same held on the 500 fresh scenarios (50.0\,\%; 250 of 250 timeouts) and on the corrected generator (15.3\,\%; 847 of 847). All 12 tuning configurations reached 37--39\,\% validation success, so the weights hardly mattered. The planner steers into the band the filter forbids and is held there.
+  \item \textbf{Exploratory follow-up.} This check was added after these results and committed before it was run. Raising the planner's own admissibility margin to 0.35\,m, just above the filter margin, removed \emph{all} filter-blocked stalls in all three sets. Success rose to 63\,\% [53.2, 71.8] (test), 67.8\,\% [63.6, 71.7] (fresh) and 43.6\,\% [40.6, 46.7] (corrected generator). The remaining timeouts were stops in which the planner found no admissible rollout and turned in place. A margin of 0.45\,m gave fewer successes and more such stops.
+\end{itemize}
+For a classical planner, filter-blocking is therefore a mismatch between the planner's margin and the filter's, which a filter-aware design avoids. What remains is the planner's own local-minimum problem. This mirrors the learned agents: training with the filter removes most filter-blocked stalls, and self-stops take their place.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{dwa_filter.pdf}
+\caption{DWA-style planner on the 100 test scenarios per stage: frozen weights with the filter off and on, and the exploratory filter-aware margins (filter on). Numbers are percentages of episodes. Source: \texttt{research/experiments/round2/results/dwa\_*}.}
+\label{fig:dwa}
+\end{figure}
+
+\subsection{Remedies}\label{sec:remedies}
+\paragraph{Heading escape (test time, frozen agents).} With $\kappa=0.5$ (Table~\ref{tab:fresh}), the filter-blocked rate of the agents trained without the filter fell by 7.4 points [4.8, 10.2], and their success rose by 7.2 points [5.0, 9.7]. The reduction held in every seed. Self-stops of the filter-trained agents did not change ($+1.5$ [$-0.8$, $3.9$]), nor did their success ($+0.1$ [$-2.2$, $2.4$]). This is expected. The escape is triggered only when the filter reduces the commanded speed, which never happens while the policy commands zero speed (Lemma~\ref{prop:typeII}). A heading change triggered during a stop could in principle change the policy's observation and release it, but we did not test this. There were no collisions, as Lemma~\ref{prop:heading} guarantees. The effect is real but small. It is below the 10-point threshold we fixed in advance, and 523 of the remaining 611 timeouts of these agents are still filter-blocked. A one-step heading rule is therefore not enough to resolve Type~I stalls; it is a lower bound on what filter-level heading changes can do.
+
+\paragraph{Correction penalty (E1a, pre-specified).} We trained PPO with the correction-penalty term of~\cite{pizarro2025filtering} ($\alpha=1$, our one-step filter, no safe resets) and an identical control: five seeds and 300k steps per arm, filter in the loop. The primary endpoints were fixed before training: the deadlock rate (filter-blocked + self-stop + other stalls) and success, both with the policy mean on 500 previously unused expert scenarios (seeds from $5\cdot10^6$), with a Holm adjustment over the two tests. Penalty minus control:
+\begin{itemize}
+  \item deadlock rate: $-5.1$ points [$-11.6$, 1.7] (Holm-adjusted $p=0.28$);
+  \item success: $+0.5$ points [$-5.8$, 6.3] ($p=0.87$);
+  \item collisions: none in any of the 24{,}000 evaluation episodes.
+\end{itemize}
+By the pre-specified rule (a reduction of at least 10 points with an interval excluding 0), the penalty does not resolve deadlock in this setting at this budget. The secondary contrasts were not adjusted for multiplicity. With mean actions, they show what changed (Figure~\ref{fig:e1a}): the self-stop rate fell by 19.7 points [6.9, 32.2] and the filter-blocked rate rose by 14.0 points [2.4, 26.6]. In two seeds, self-stops almost vanished (0.0\,\% and 4.4\,\%), but filter-blocked stalls rose to 40\,\% and 33\,\%. The penalty thus appears to trade one mechanism for the other rather than remove deadlock. With five seeds and a large spread between them, this is suggestive, not established. With sampled actions, the arms did not differ. The penalty agents were 5.0 points [0.8, 9.1] less successful than the committed agents, which were trained for $10^6$ steps. Only $\alpha=1$ was tested.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{e1a_seeds.pdf}
+\caption{E1a, 500 fresh expert scenarios, mean actions: per-seed rates (dots) and their means (bars) for the committed $10^6$-step agents, the 300k-step control and the 300k-step correction-penalty agents ($\alpha=1$). Source: \texttt{research/experiments/e1a/eval/episodes.csv}.}
+\label{fig:e1a}
+\end{figure}
+
+\paragraph{Removing either candidate cause of self-stops (E4, pre-specified).} We trained two further arms, identical to the E1a control except for one change each (five seeds, 300k steps): a Beta policy~\cite{chou2017beta}, whose samples always lie inside the action bounds, so no speed sample is clipped to zero; and a reward without the risk penalty. The primary endpoint was the policy-side stall rate (self-stops plus other stalls in which the filter rarely limited the speed), with the policy mean on 500 previously unused expert scenarios (seeds from $6.5\cdot10^6$). The criterion was a reduction of at least 10 points with a Holm-adjusted interval excluding 0. The control's policy-side stall rate was 33.8\,\% (seed SD 9.3).
+\begin{itemize}
+  \item \textbf{Beta policy:} 0.0\,\% in every seed, a difference of $-33.8$ points [$-41.3$, $-25.2$].
+  \item \textbf{No risk penalty:} 2.2\,\%, a difference of $-31.6$ points [$-39.4$, $-22.9$] (both Holm-adjusted $p<0.001$).
+\end{itemize}
+Both criteria hold, so each change on its own is sufficient to remove the self-stops. Neither of the two candidate explanations is \emph{the} cause. Neither change removed the deadlock, however (Figure~\ref{fig:e4}). The filter-blocked rate rose by 33.6 points [27.3, 40.1] (Beta) and 26.2 points [21.0, 31.4] (no risk penalty). The Beta agents' stalls end exactly at the boundary (median barrier 0.000\,m) with a forward speed command (median 0.52\,m/s), so they are not hidden stops. Total deadlock was 39.7\,\% (control), 39.4\,\% (Beta) and 34.2\,\% (no risk penalty). Success did not change for the Beta policy ($-0.2$ [$-6.3$, 5.5]) and rose by 6.2 points [1.2, 11.2] without the risk penalty. There were no collisions in 15{,}000 episodes. As stated in advance, the Beta policy also changes exploration, the risk-free reward also removes an incentive to keep clearance, and neither arm was tuned.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{e4_seeds.pdf}
+\caption{E4, 500 fresh expert scenarios, mean actions: per-seed rates (dots) and means (bars) for the control (the E1a control), a reward without the risk penalty, and a Beta policy (all 300k steps, filter in training). Source: \texttt{research/experiments/round2/results/e4\_mean/episodes.csv}.}
+\label{fig:e4}
+\end{figure}
+
+\subsection{Planning-level recovery removes most deadlock}\label{sec:recovery}
+This experiment leaves the agents and the filter unchanged and adds the recovery layer of Section~\ref{sec:method}. The protocol, the analysis and all parameter values were committed before the runs; a 2{,}000-episode pilot on separate scenarios checked only technical validity.
+
+\paragraph{Methods.} The recovery layer C and the comparison methods A, B and C with a straight-line cost are defined in Section~\ref{sec:method} (Algorithm~\ref{alg:recovery}).
+
+\paragraph{Design.} The ten committed agents ran on 500 previously unused expert scenarios from the corrected generator (seeds from $8.5\cdot10^6$) with the policy mean, giving 25{,}000 episodes over five methods. The primary comparison is C against the baseline, separately for agents trained with and without the filter. The endpoints are total deadlock (filter-blocked, self-stop and other stalls together) and success, Holm-adjusted over the four tests. The pre-specified claim needed a deadlock reduction of at least 10 points, a rise in success, intervals excluding zero, and no collision.
+
+\paragraph{Primary result.} The claim rule was met for both agent types (Table~\ref{tab:recovery}, Figure~\ref{fig:r3}).
+\begin{itemize}
+  \item \textbf{Trained with the filter:} deadlock fell by 58.2 points [52.4, 64.3], and success rose by 46.7 points [40.6, 52.6].
+  \item \textbf{Trained without the filter:} deadlock fell by 53.0 points [48.5, 57.5], and success rose by 38.8 points [34.4, 43.4].
+\end{itemize}
+All four Holm-adjusted $p$-values are below 0.001, and the difference has the same sign in every seed. There were no collisions in the 25{,}000 episodes, and the minimum clearance was 0.30\,m. The filter intervention rate rose by 13.0 points [6.7, 18.2] for the filter-trained agents and fell by 9.2 points [7.7, 10.5] for the others.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Recovery experiment: 500 unused expert scenarios, corrected generator, five agents per type, policy mean (2{,}500 episodes per row; mean $\pm$ SD over seeds, in \%). ``Moving'': timeouts in which the robot was still moving. Source: \texttt{research/experiments/round3/results/main/summary.json}.}
+\label{tab:recovery}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Agents & Method & Success & Deadlock & Moving & Loops \\
+\midrule
+with filter & baseline & $39.2\pm6.3$ & $58.8\pm6.1$ & 2.0 & -- \\
+with filter & A: escape planning & $87.9\pm4.7$ & $7.9\pm3.9$ & 4.2 & 2612 \\
+with filter & B: triggered behaviour & $69.6\pm3.4$ & $9.8\pm3.7$ & 20.6 & 1130 \\
+with filter & C: triggered planning & $85.9\pm1.8$ & $0.6\pm0.2$ & 13.5 & 110 \\
+with filter & C, straight-line cost & $72.9\pm1.5$ & $25.3\pm0.9$ & 1.8 & 3804 \\
+\midrule
+w/o filter & baseline & $46.4\pm2.7$ & $53.4\pm2.7$ & 0.3 & -- \\
+w/o filter & A: escape planning & $94.1\pm0.8$ & $2.4\pm0.7$ & 3.5 & 2448 \\
+w/o filter & B: triggered behaviour & $74.6\pm1.0$ & $22.9\pm1.0$ & 2.5 & 2077 \\
+w/o filter & C: triggered planning & $85.2\pm1.2$ & $0.4\pm0.1$ & 14.5 & 129 \\
+w/o filter & C, straight-line cost & $72.2\pm1.1$ & $27.0\pm0.9$ & 0.8 & 4941 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Loops: recovery activations that start within 0.5\,m of an earlier one in the same episode (count over 2{,}500 episodes).}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{r3_outcomes.pdf}\\[4pt]
+\includegraphics[width=\linewidth]{r3_trajectories.pdf}
+\caption{Recovery experiment. Top: outcome composition per method (percentages of 2{,}500 episodes). Bottom: baseline and method C on the same scenarios, chosen by rule (the lowest-seed baseline deadlocks of the seed-0 agents, and the lowest-seed moving timeout of C); dotted circles mark the keep-out boundary. Sources: \texttt{research/experiments/round3/results/main/episodes.csv} and replays.}
+\label{fig:r3}
+\end{figure}
+
+\paragraph{What the claim does not cover.} Deadlock did not all turn into success. Under C, 13.5\,\% and 14.5\,\% of episodes ended as timeouts in which the robot was still moving, against 2.0\,\% and 0.3\,\% for the baseline. Of these 700 episodes, 686 were deadlocks under the baseline. The robot was freed but did not finish within the 400 steps; the median remaining path fell from 8.6\,m to 4.5\,m. C turned only 2 of the 2{,}139 baseline successes into failures. The 23 remaining deadlocks were tight places where no manoeuvre of the library gained 0.1\,m.
+
+\paragraph{Which ingredient matters (secondary, unadjusted).}
+\begin{itemize}
+  \item \textbf{Global information.} With the straight-line cost, the same trigger and planner left 25.3\,\% and 27.0\,\% deadlock: 24.8 points [21.3, 28.3] and 26.6 points [22.8, 30.4] more than C.
+  \item \textbf{Planning.} The fixed tangent behaviour (B) left 9.8\,\% and 22.9\,\% deadlock, and 20.6\,\% moving timeouts for the filter-trained agents.
+  \item \textbf{Trigger.} The immediate trigger (A) left more deadlock than C (7.9\,\% and 2.4\,\%) but fewer moving timeouts. For agents trained without the filter it was 9.0 points [6.3, 11.7] more successful than C. It also took control in 84--88\,\% of episodes and often re-activated at the same place.
+\end{itemize}
+C was the pre-specified primary method, so A's higher success is an exploratory finding.
+
+\paragraph{Cost.} The mean planner call took 13--18\,ms, and the mean controller time was 1--5\,ms per 100\,ms control step, on one laptop core at low priority. The pre-specified limit on the 99th percentile of planner calls (100\,ms) was not met on the conservative measure we recorded: the longest call per episode had a median of 18\,ms and a 99th percentile of 189\,ms. These wall-clock times were measured under background load and are not a real-time guarantee. A later controlled measurement showed that the 189\,ms reflected the measure and the load rather than the planner (Section~\ref{sec:r4}).
+
+\paragraph{Where stalls occur (exploratory).} A replay analysis of 2{,}937 stalls from 6{,}000 earlier episodes, with hypotheses fixed before the run (Supplementary Section~S8), found that the goal was reachable through the safe set from practically every stall position. In 58.5\,\% [54.2, 62.5] of stalls the shortest safe path started more than $45^\circ$ away from the goal direction, against 10.9\,\% [8.8, 13.2] of close passages in successful episodes, and a single 4\,s manoeuvre gained 1\,m of path length in only 46.5\,\% of stalls. Escape therefore typically needs a detour and more than one manoeuvre. This is consistent with the recovery results: receding-horizon planning with the shortest-path cost worked, and a fixed behaviour or the straight-line cost did not.
+
+\subsection{Latency, robustness and baselines of the recovery layer}\label{sec:r4}
+A second pre-specified round re-measured the planner's latency, tested C under changed scenarios and imperfect information, and compared it with planners that do not use the learned policy. The protocol, the acceptance criteria and the analysis were committed before the runs. A pilot on separate scenarios led to one dated amendment, made before the confirmatory runs, which added an exploratory baseline variant and a supplementary metric; no method, endpoint or test was changed. All scenario sets are new (seeds from $4.2\cdot10^6$), and all ten committed agents use the policy mean.
+
+\paragraph{Latency.} The reimplementation of the planner (Section~\ref{sec:method}) still rolls every candidate through the exact filter model, and the filter still checks every executed action. The two planners produced identical plans in 4{,}000 of 4{,}000 recorded calls and identical episodes in 2{,}000 of 2{,}000 paired episodes, with differences in success and deadlock of exactly zero. Per call, the new planner used 0.58 [0.57, 0.59] of the CPU time. In a dedicated run (4{,}000 episodes, normal process priority, mains power, the user's other applications running at about 33\,\% CPU load), the 99th percentile of the planner call latency was 25.0\,ms, against 45.7\,ms for the original, and 12 of 419{,}777 control steps (0.003\,\%) took 100\,ms or more. Every call above 100\,ms had used less than half of its wall time on the CPU, so it was pre-empted by the operating system; the longest CPU time of a call was 40.6\,ms. The original planner also met the 100\,ms target under this configuration, so the 189\,ms of Section~\ref{sec:recovery} measured the per-episode maximum under background load, not a slow planner. Figure~\ref{fig:latency} shows the full distributions of wall-clock and CPU time. These are measurements on one laptop with a general-purpose operating system, not a real-time guarantee. The profiling results are in Supplementary Section~S4.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{latency.pdf}
+\caption{Planner-call latency in the dedicated latency run (38{,}041 paired calls per planner, 4{,}000 episodes; one laptop, Intel Core i7-1255U, Windows~11, normal priority, mains power, about 33\,\% background load). (a)~Wall-clock time, which includes operating-system pre-emption; (b)~CPU time of the planning thread. Curves show the share of calls slower than a given latency; dots mark the 99th percentiles. The two planners produce identical plans. Not a real-time guarantee. Source: \texttt{research/experiments/round4/results/latency/calls.csv}.}
+\label{fig:latency}
+\end{figure}
+
+\paragraph{Robustness.} C was compared with the baseline on 200 scenarios per condition, as 24 tests with Holm adjustment (Table~\ref{tab:r4}, Figures~\ref{fig:effects} and~\ref{fig:r4rob}). Three conditions change the scenarios: the intermediate stage, a slightly denser expert stage (15--25 obstacles requested, 8--13 placed, mean 10.7 against 9.4 in the expert set), and a random initial heading. None of them leaves the layouts that the training generator can produce; Section~\ref{sec:shift} tests such layouts. Three change only the information of the recovery layer; the filter always uses the true state and map, and outcomes are scored on the true map. The three are: position and heading noise of 5\,cm and 0.05\,rad at every step; a map with shifted and resized obstacles, 10\,\% of them missing; and a map that contains an obstacle only after a beam of the robot's range sensor has hit it. The claim rule was the one of Section~\ref{sec:recovery}. It held in all 12 condition--agent combinations, every interval excluded zero, every seed had the same sign, and there were no collisions in any method that used the filter. Position noise and the sensed map changed C's outcomes by at most 2 points relative to the exact map. The wrong map did not: deadlock rose by 18.2 points [13.7, 22.8] and 21.0 points [15.8, 26.5], almost all filter-blocked. The sensed map is an idealisation, with obstacle shapes known exactly once seen, and the map error is one synthetic model. Supplementary Tables~S4 and~S5 give all rates and the differences from the exact map.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Robustness of C (round 4; 200 unused scenarios per condition, ten agents, policy mean; 1{,}000 episodes per cell). Rates in \%; differences in points with 95\,\% paired hierarchical bootstrap intervals. All 24 Holm-adjusted $p<10^{-4}$. Source: \texttt{research/experiments/round4/results/summary.json}.}
+\label{tab:r4}
+\resizebox{\linewidth}{!}{%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Condition & Agents & Deadlock: base $\to$ C & $\Delta$ deadlock & Success: base $\to$ C & $\Delta$ success \\
+\midrule
+position noise & with & 54.9 $\to$ 0.1 & $-54.8$ [$-62.0$, $-47.6$] & 43.0 $\to$ 84.5 & $+41.5$ [34.5, 48.4] \\
+ & w/o & 50.8 $\to$ 0.2 & $-50.6$ [$-57.0$, $-44.0$] & 49.1 $\to$ 84.7 & $+35.6$ [29.4, 41.7] \\
+map error & with & 54.9 $\to$ 18.4 & $-36.5$ [$-43.3$, $-30.0$] & 43.0 $\to$ 71.5 & $+28.5$ [21.2, 36.1] \\
+ & w/o & 50.8 $\to$ 21.3 & $-29.5$ [$-35.0$, $-24.0$] & 49.1 $\to$ 71.6 & $+22.5$ [17.4, 27.7] \\
+sensed map & with & 54.9 $\to$ 0.1 & $-54.8$ [$-62.2$, $-47.3$] & 43.0 $\to$ 86.6 & $+43.6$ [36.4, 50.9] \\
+ & w/o & 50.8 $\to$ 0.5 & $-50.3$ [$-56.8$, $-43.7$] & 49.1 $\to$ 85.2 & $+36.1$ [30.0, 42.1] \\
+intermediate & with & 35.3 $\to$ 0.1 & $-35.2$ [$-41.7$, $-28.7$] & 61.3 $\to$ 91.5 & $+30.2$ [24.0, 36.5] \\
+ & w/o & 29.2 $\to$ 0.3 & $-28.9$ [$-35.3$, $-22.8$] & 70.5 $\to$ 92.9 & $+22.4$ [17.2, 28.0] \\
+dense & with & 64.2 $\to$ 0.7 & $-63.5$ [$-70.2$, $-56.9$] & 33.2 $\to$ 83.3 & $+50.1$ [43.8, 56.6] \\
+ & w/o & 65.6 $\to$ 0.7 & $-64.9$ [$-71.5$, $-58.4$] & 34.0 $\to$ 80.2 & $+46.2$ [39.6, 52.9] \\
+random heading & with & 60.5 $\to$ 0.4 & $-60.1$ [$-66.6$, $-53.7$] & 37.4 $\to$ 83.3 & $+45.9$ [39.2, 52.8] \\
+ & w/o & 55.8 $\to$ 0.1 & $-55.7$ [$-62.8$, $-48.6$] & 43.9 $\to$ 81.0 & $+37.1$ [30.4, 44.0] \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\footnotesize ``with''/``w/o'': agents trained with/without the filter. The first three conditions use the expert set and share its baseline. Dense: 8--13 obstacles placed (15--25 requested); one of its 200 scenarios has no margin-keeping path and is a timeout for both methods.}
+\end{table}
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{effects_forest.pdf}
+\caption{All 28 confirmatory contrasts of the recovery layer C against the baseline (policy plus filter): the 4 primary tests of round 3 and the 24 of round 4. Points: differences in percentage points; bars: 95\,\% paired hierarchical bootstrap intervals. Every interval excludes zero and every Holm-adjusted $p<10^{-3}$. Sources: \texttt{research/experiments/round3/results/main/summary.json}, \texttt{research/experiments/round4/results/summary.json}.}
+\label{fig:effects}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{r4_robustness.pdf}
+\caption{Outcome composition of the baseline and C under changed scenarios and imperfect information (round 4; 1{,}000 episodes per bar). The filter always uses the true state and map; the three information conditions share the expert-set baseline. Numbers are percentages of episodes. Source: \texttt{research/experiments/round4/results/}.}
+\label{fig:r4rob}
+\end{figure}
+
+\paragraph{Comparison with planners that do not use the policy.} On the same 200 expert scenarios, with the same filter, time limit and success definition, we ran the planner of C on its own from the first step (replanning every 0.5\,s) and a classical follower of the shortest safe path (Figure~\ref{fig:r4fair}). Both use the exact map at every step; C uses it only while recovering. \emph{The planner on its own was more successful than C}: 95.0\,\% against 86.3\,\% and 85.2\,\%, a difference of 8.7 points [4.4, 13.2] and 9.8 points [5.0, 14.9]. It also had fewer moving timeouts (2.0\,\% against 13.5--14.5\,\%), but more deadlock (3.0\,\% against 0.2--0.3\,\%), and it called the planner about 35 times per episode against about 10--11. The pre-specified path follower reached the goal in only 11.0\,\%: 89.0\,\% of its episodes were filter-blocked, because the shortest safe path runs along the filter's boundary. A variant with a 0.2\,m larger margin, added after the pilot and therefore exploratory, reached 64.5\,\%; all its failures were filter-blocked as well. This classical follower was not tuned further. The policy without the filter succeeded in 54.0\,\% and 94.1\,\% of episodes but collided in 9.1\,\% and 1.0\,\%. The round therefore does not show that the learned policy adds anything to a planner that has the exact map. C is a way to remove the deadlock of a given learned policy, not the best navigator for these scenarios.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{r4_fairness.pdf}
+\caption{All methods on the same 200 expert scenarios (round 4). Learned methods: ten agents pooled. ``Planner only'' and the path followers use the exact map at every step and no learned policy; the inflated follower is exploratory. Source: \texttt{research/experiments/round4/results/r\_expert/}.}
+\label{fig:r4fair}
+\end{figure}
+
+\paragraph{Why C times out while moving (exploratory).} We replayed the 700 moving timeouts of C from Section~\ref{sec:recovery}, and all 700 were reproduced exactly. In these episodes the robot moved at a mean of 0.22\,m/s, about a fifth of its top speed. The filter lowered the commanded speed in 66\,\% of the steps, and about half of the recovery steps were turns on the spot. At that speed the 400-step limit covers about the median path length of 8.6\,m. In 19\,\% of the episodes, the policy undid more than 1\,m of the progress that the recovery had made. Replaying 200 of these episodes with one factor changed at a time, and the filter unchanged, a limit of 800 steps rescued 75\,\% of them and the planner alone from the start 82\,\%, without collisions (Supplementary Section~S5). These are rescued shares of already failed episodes, not effects on all episodes, and none was tested as a change to the method. Planner computation cannot cause a timeout here, because the simulation advances by steps, not by wall time.
+
+\subsection{A constrained policy instead of a filter: PPO-Lagrangian}\label{sec:lag}
+A filter is one way to impose the margin; a constraint during training is another. We compared the PPO-Lagrangian agents of Section~\ref{sec:setup}, which never saw the filter, with the ten PPO agents (Table~\ref{tab:lag}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{PPO-Lagrangian against the PPO agents of this study: expert stage of the test set, 100 scenarios, five seeds (500 episodes per row), rates in \%. Margin violation: episodes with at least one step outside the filter's safe set. Source: \texttt{experiments/ppo\_lagrangian\_v2/results/analysis/rates.csv}.}
+\label{tab:lag}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Test time & Agent & Success & Collision & Margin violation & Filter-blocked & Self-stop & Moving timeout \\
+\midrule
+no filter & PPO-Lagrangian & 55.4 & 5.6 & 15.2 & -- & 36.8 & 1.4 \\
+ & PPO trained w/o filter & 94.6 & 1.0 & 30.8 & -- & 4.4 & 0.0 \\
+ & PPO trained with filter & 69.0 & 5.4 & 32.6 & -- & 24.0 & 1.6 \\
+\addlinespace
+filter & PPO-Lagrangian & 46.2 & 0 & 0 & 13.4 & 38.2 & 1.4 \\
+ & PPO trained w/o filter & 65.0 & 0 & 0 & 28.2 & 6.8 & 0.0 \\
+ & PPO trained with filter & 61.0 & 0 & 0 & 13.4 & 24.4 & 1.2 \\
+\addlinespace
+filter + C & PPO-Lagrangian & 88.8 & 0 & 0 & 0.0 & 0.0 & 11.2 \\
+ & PPO trained w/o filter & 93.4 & 0 & 0 & 0.0 & 0.0 & 6.6 \\
+ & PPO trained with filter & 91.6 & 0 & 0 & 0.2 & 0.0 & 8.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Without the filter.} The constraint reduced margin violations, from 30.8\,\% to 15.2\,\% of the episodes ($-15.6$ points [$-26.4$, $-4.8$], Holm $p=0.008$), but did not remove them, and success fell from 94.6\,\% to 55.4\,\% ($-39.2$ points [$-49.2$, $-29.6$], $p<0.001$). The difference in collisions, $+4.6$ points [$-0.2$, 11.2], is not resolved. On the 500 fresh scenarios (secondary, unadjusted), success was again lower ($-36.9$ points [$-45.0$, $-28.7$]), collisions were more frequent than for PPO ($+6.6$ points [2.4, 11.3]), and the reduction in margin violations was not resolved ($-8.7$ points [$-19.5$, 1.3]).
+
+\paragraph{Behind the filter and with recovery.} Deadlock was 52.4\,\%, which is 17.4 points [10.8, 24.6] more than for the agents trained without the filter and 14.6 points [7.6, 22.2] more than for those trained with it (both $p<0.001$). Most of it was self-stops (38.2\,\%), and these agents also stopped on their own without any filter (36.8\,\%). Recovery layer C removed all deadlock and raised success from 46.2\,\% to 88.8\,\%.
+
+\paragraph{Training.} The multiplier never fell and ended between 6.9 and 8.3. The zero budget was not met: in the last quarter of training, the mean cost was still 0.7--1.1 steps per episode, with sampled actions. Mean validation success fell from 68\,\% at 51k steps to 50\,\% at the end. The checkpoint rule, which is the same for all agents, therefore selected early checkpoints (51k steps in four seeds, 152k in one; the PPO agents trained without the filter: 901k--1{,}001k). The last checkpoints had no collision and 0.2\,\% margin violations without the filter, but only 33.4\,\% success, with 66.6\,\% self-stops.
+
+\paragraph{Scope.} These results hold for one formulation: a zero budget, an indicator cost and default multiplier settings without tuning. They do not show that PPO-Lagrangian fails in general. They are not blind either: a first version had an error in the scaling of the cost advantage and is superseded. Correcting it did not change the outcome of any of the five primary tests (Supplementary Section~S12).
+
+\subsection{Layouts outside the training distribution}\label{sec:shift}
+The scenarios of round 4 can all be produced by the training generator. Round 5 tested two static layout shifts that cannot (Section~\ref{sec:setup}, Figure~\ref{fig:shiftscen}): a moderate one with closer obstacles and a severe one with a wall and a single doorway. The pre-specified primary question was whether the gain of C over the baseline holds there, for the agents trained without the filter. The run has 45{,}900 episodes, but the independent units are 300 scenarios and five training seeds. Table~\ref{tab:shift} and Figure~\ref{fig:shiftout} show the outcomes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{shift_scenarios.pdf}
+\caption{One base scenario of round 5 in its three layouts, with the baseline and C (training seed 0, agents trained without the filter). Chosen by rule: the lowest-index scenario in which the baseline deadlocks in all three layouts. Dotted circles: keep-out boundary. C times out in (a) and (b) and succeeds in (c). Source: replays of \texttt{experiments/distribution\_shift/full\_v2/episodes.csv}.}
+\label{fig:shiftscen}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Layout shifts (round 5): rates in \% for reference / moderate / severe, 400-step limit (last column: 800 steps). 300 scenarios per layout; learned agents: five seeds, policy mean, 1{,}500 episodes per entry; planner only: 300 episodes. Margin violation: episodes with at least one step outside the filter's safe set. Source: \texttt{experiments/distribution\_shift/full\_v2/analysis/rates.csv}.}
+\label{tab:shift}
+\resizebox{\linewidth}{!}{%
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & Success & Collision & Margin violation & Deadlock & Moving timeout & Success, 800 steps \\
+\midrule
+policy w/o, no filter & 93.8 / 84.0 / 70.6 & 0.9 / 5.6 / 6.6 & 51.9 / 67.7 / 40.8 & 5.3 / 10.3 / 22.5 & 0.1 / 0.1 / 0.3 & 93.9 / 84.1 / 71.1 \\
+PPO-Lagrangian, no filter & 31.1 / 20.0 / 24.8 & 11.6 / 17.5 / 16.4 & 30.7 / 36.6 / 33.9 & 51.7 / 59.0 / 48.1 & 5.6 / 3.5 / 10.7 & 34.3 / 21.9 / 27.7 \\
+policy w/o + filter (baseline) & 43.5 / 22.4 / 34.8 & 0 & 0 & 56.2 / 77.4 / 64.1 & 0.3 / 0.2 / 1.1 & 43.5 / 22.4 / 34.9 \\
+policy w/o + filter + C & 86.5 / 63.0 / 73.8 & 0 & 0 & 0.2 / 0.7 / 0.5 & 13.3 / 36.3 / 25.7 & 96.9 / 80.2 / 92.5 \\
+\quad same, sensed map & 85.9 / 62.6 / 73.7 & 0 & 0 & 0.3 / 1.1 / 0.3 & 13.8 / 36.3 / 26.0 & 96.0 / 79.7 / 93.0 \\
+policy with + filter (baseline) & 38.6 / 20.5 / 36.8 & 0 & 0 & 59.8 / 76.9 / 59.7 & 1.6 / 2.5 / 3.5 & 39.0 / 21.1 / 37.5 \\
+policy with + filter + C & 88.6 / 64.9 / 77.1 & 0 & 0 & 0.2 / 0.9 / 0.4 & 11.2 / 34.2 / 22.5 & 97.7 / 86.2 / 94.3 \\
+planner only (with the filter) & 97.3 / 87.0 / 94.3 & 0 & 0 & 1.0 / 1.7 / 2.0 & 1.7 / 11.3 / 3.7 & 99.0 / 98.0 / 97.7 \\
+\bottomrule
+\end{tabular}}
+
+\par\smallskip\raggedright\footnotesize ``with''/``w/o'': agents trained with/without the filter. The filter excludes collisions and margin violations under the model assumptions; none occurred in any episode with the filter.
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{shift_outcomes.pdf}
+\caption{Outcome composition in the three layouts of round 5 (agents trained without the filter, five seeds pooled; planner only: one run per scenario). ``PPO'': the policy alone; ``PPO + filter'': the baseline. Numbers are percentages of episodes. Source: \texttt{experiments/distribution\_shift/full\_v2/episodes.csv}.}
+\label{fig:shiftout}
+\end{figure}
+
+\paragraph{Primary results.} C raised success over the baseline by 40.6 points [35.2, 46.2] in the moderate shift and by 39.0 points [33.3, 45.0] in the severe one (both Holm $p<0.001$, all five seeds with the same sign). The change of this gain relative to the reference layout was $-2.4$ points [$-9.5$, 4.8] and $-4.0$ points [$-10.7$, 2.5]; neither is resolved. Deadlock fell from 77.4\,\% to 0.7\,\% and from 64.1\,\% to 0.5\,\%. The agents trained with the filter, an exploratory comparison here, gained 44.3 [38.3, 50.7] and 40.3 points [34.9, 45.4].
+
+\paragraph{Success fell nevertheless.} Compared with the reference layout, success of C dropped by 23.5 points [17.0, 29.7] in the moderate and by 12.7 points [6.7, 18.6] in the severe shift. In both, 98\,\% of its failures were still moving at the limit, and with 800 steps success was 80.2\,\% and 92.5\,\%. Recovery was needed in 78.7\,\% and 66.5\,\% of the episodes, against 57.5\,\% in the reference, and 92--96\,\% of its activations lowered the remaining path by at least 1\,m. Every episode without an activation succeeded.
+
+\paragraph{Comparison with the other methods.} \emph{The planner on its own was again more successful than C}, by 24.0 points [19.3, 28.9] and 20.5 points [16.2, 25.0]; it uses the exact map at every step. With the sensed map instead of the exact one, the success of C changed by at most 0.6 points in any layout (not resolved). The policy without the filter had a higher success rate than C in the reference and in the moderate shift (93.8\,\% and 84.0\,\%) and a lower one in the severe shift (70.6\,\%). It violated the safety margin in 41--68\,\% of its episodes, and its collisions rose from 0.9\,\% to 5.6\,\% and 6.6\,\%. These comparisons with C have no pre-specified test. Adding the filter removed the collisions and cost 61.6 and 35.8 points of success.
+
+\paragraph{PPO-Lagrangian.} Without the filter, these agents succeeded in 31.1\,\%, 20.0\,\% and 24.8\,\% of the episodes, which is 64.0 points [51.8, 74.8] less than PPO in the moderate and 45.8 points [32.4, 58.8] less in the severe shift (both resolved). They collided in 11.6\,\%, 17.5\,\% and 16.4\,\%; the differences to PPO in collisions are not resolved. The spread over training seeds is large: 12--53\,\% success in the reference layout. With filter and recovery they reached 81.3\,\%, 57.7\,\% and 61.1\,\% (exploratory).
+
+\paragraph{What makes a doorway hard (exploratory).} Behind the wall, the position of the doorway mattered more than its width. From the lower to the upper third of its distance from the straight line, success of C fell by 49.0 points [39.0, 58.6], that of the baseline by 66.3 points [56.2, 75.6] and that of the planner alone by 11.1 points [4.9, 18.1]. A doorway of 1.80\,m instead of 1.50\,m raised success of C by 14.0 points [2.0, 25.1]. Supplementary Section~S13 gives all tests, the rates per seed and the failure analysis.
+
+%=====================================================================
+\section{Discussion}\label{sec:discussion}
+%=====================================================================
+\paragraph{Two different problems.} Most discussions of filter-induced deadlock treat it as one problem of the filter~\cite{reis2021undesired,tan2024undesired}. Our data show two different problems, and which one dominates depends on the training setup. A policy that never saw the filter keeps pushing at the boundary. It is held there because, by Proposition~\ref{prop:cone}, no heading within $90^\circ$ of the obstacle admits motion. This is the learned-policy counterpart of the undesired boundary equilibria of CBF-QPs. A policy trained with the filter is blocked less often, but it mostly stops on its own, typically when an obstacle lies between it and the goal. By Lemma~\ref{prop:typeII}, at the steps where it commands a near-zero speed, no test-time speed limit can make it move. Whether the filter contributed to this behaviour during training is a separate question, discussed next.
+
+\paragraph{Why do filter-trained policies stop?} We separate what is observed from what is hypothesised.
+\begin{itemize}
+  \item \textbf{Observed.} Self-stops occur at a positive barrier value (median 0.41\,m), mostly when the goal lies roughly in the direction of the nearest obstacle (89 of 122 expert self-stops within $45^\circ$). They are much less frequent in agents trained without the filter: 34 vs.\ 122 of 500 expert episodes on the original scenarios, and 81 vs.\ 577 of 2{,}500 on the fresh scenarios. Sampled actions remove most of them. A heading escape that is triggered by speed reductions leaves them unchanged. They are more frequent at the final training checkpoints than at the selected ones.
+  \item \textbf{Not established by these observations.} The cause. None of them is a causal test. The training interventions of E4, reported below, are.
+\end{itemize}
+We consider two candidate explanations. The first is \emph{action aliasing} in the filtered environment. Every raw speed sample $\tilde v_t\le0$ is executed as $0$, and every sample above the limit $\bar v(x_t)$ is executed as $\bar v(x_t)$. Within these sets the executed action, and therefore the return, does not depend on the sampled value, so the return carries no information about which of these samples to prefer. Related effects of clipping and projection on policy gradients are documented: variance from ignoring action bounds~\cite{fujita2018capg}, bias of Gaussian policies under bounded actions~\cite{chou2017beta}, zero gradients under projection layers~\cite{lin2021zerogradient}, and the need for corrections when projecting onto a safe set~\cite{gros2020projection}. Our setting is closest to clipping after sampling, as studied by Fujita and Maeda, because the filter acts in the environment and the buffer stores the policy's own sample. Those analyses concern gradient variance and bias, not navigation behaviour, so they make aliasing plausible but do not show that it causes self-stops. Under this explanation, the mean could drift into the stopping region near obstacles, where forward commands were often truncated during training, and sampling would occasionally leave it. Both points are consistent with the observations, but not specific to this explanation. The second explanation is the reward: the non-potential-based risk penalty may make stopping near obstacles attractive. The two explanations are not exclusive.
+\begin{hypothesis}
+Type~II stops arise mainly from aliasing rather than from the reward. Then a policy whose distribution respects the action bounds (for example a Beta policy~\cite{chou2017beta}), or a clipping-aware gradient estimator~\cite{fujita2018capg}, should reduce them, while removing the risk penalty should not.
+\end{hypothesis}
+E4 tested this hypothesis, and the data reject its second part. A Beta policy removed the self-stops, and so did removing the risk penalty. The diagnostics are consistent with both routes. In the 577 self-stops of the committed filter-trained agents on the fresh scenarios, every one had a raw speed command at or below zero in at least half of its last 100 steps (median over stops of the mean raw command $-0.20$\,m/s), which clipping maps to exactly zero. In 71\,\% of them, however, the risk term was zero at the stopping position.
+
+The stronger result is what happens instead. Every intervention that removed self-stops replaced them with filter-blocked stalls at the boundary: the Beta policy, the risk-free reward and, partly, the correction penalty. Total deadlock barely changed. The same exchange appears between agents trained without and with the filter, and, in reverse, for a planner that keeps its own margin above the filter's (Section~\ref{sec:dwa}). This suggests a reading that we have not tested directly. Near an obstacle that lies between the robot and the goal, these policies have no way to make progress. Stopping early and being held at the boundary are then two ways of failing, and the training details decide which one appears. If so, removing self-stops is not a remedy. A remedy has to supply the missing manoeuvre around the obstacle, for example by planning or by a multi-step escape. The recovery experiment (Section~\ref{sec:recovery}) tested this by intervention. Supplying such manoeuvres at stalls, with the filter unchanged, removed almost all deadlock in both agent types. This supports the reading that the stalls are escapable and that the policies lack the detour. It does not show why they lack it. The geometric analysis also shows that the two stall types are not the same situation: at almost all self-stops, a short admissible straight move still reduced the distance to the goal (Supplementary Section~S8).
+
+\paragraph{Relation to theory on filtered training.} Oh et al.~\cite{oh2026optimal} prove that RL under a perfect, least-restrictive filter, one that intervenes only when the nominal action would leave the maximal controlled-invariant set, preserves optimality. The filter studied here is not least-restrictive in this sense. With the margin set $\mathcal S$ as the safety constraint, its speed cap for a given state, heading and closing barrier is at most one twentieth ($\gamma\Delta t=0.05$) of the speed at which a least-restrictive filter would have to intervene for that barrier (the derivation is in Supplementary Section~S9). Their result therefore does not apply directly, and it does not tell us how much of the gap the filter itself causes. Our reading that much of the remaining gap is a learning problem rests on our own evidence: the oracle finds a margin-keeping path in every test scenario, and most stalls of filter-trained agents are self-stops at a positive barrier value, where the speed is set by the policy's near-zero command rather than by the test-time speed limit (Lemma~\ref{prop:typeII}).
+This does not exclude that the filter shaped the stopping behaviour during training, which is the aliasing explanation above. Whether a less restrictive filter, for example a larger $\gamma$, would reduce the filter-blocked stalls is open.
+
+\paragraph{What the recovery experiments add.} The recovery rounds test the reading above by intervention. Supplying multi-step manoeuvres at stalls removed nearly all deadlock for both agent types, so the stalls were escapable: what the policies lacked was a manoeuvre, not safe space. The ablations locate the missing ingredient in global information. The same planner with a straight-line cost left 25--27\,\% deadlock, and a corrupted map restored about 20\,\%, mostly filter-blocked. The comparison with the planner on its own qualifies the result. Given the exact map at every step, the planner without any learned policy was more successful than policy plus recovery (95.0\,\% against 86.3\,\% and 85.2\,\%), with fewer moving timeouts but slightly more deadlock. In this task, therefore, the learned policy adds no task performance over a planner with the same map, and the recovery layer is a remedy for a given learned policy, not a better navigator. Whether it is useful where the policy encodes behaviour that a planner does not, for example from perception that no map captures, is not tested here. The remaining moving timeouts point to the cost of conservatism: in these episodes the filter lowered the commanded speed in two thirds of the steps, and the robot moved at about a fifth of its top speed.
+
+\paragraph{What the layout shifts add.} The gain of recovery over the filter alone did not depend on layouts like those seen in training: it was 43.0 points in the reference layout, 40.6 in the denser one and 39.0 behind a wall with a doorway. We could not resolve a change of this gain, which is not evidence that it is constant. What did change was the level. Success of policy, filter and recovery fell by 23.5 and 12.7 points, and nearly all its failures were episodes that were still moving at the time limit. In the doorway layouts, success depended mainly on how far the doorway lies from the straight line to the goal, that is, on the length of the detour. This fits the diagnosis above: the policy supplies no detour, so every metre of it has to come from recovery manoeuvres, and these take time. The planner on its own, which plans the detour from the first step, lost less.
+
+\paragraph{Constraint in training instead of a filter.} The PPO-Lagrangian agents fit the same picture. They were trained to stay outside the margin and never met the filter, yet without it 37\,\% and 30\,\% of their episodes on the test and the fresh set ended in a self-stop, against 24\,\% and 22\,\% for the agents trained with the filter (unadjusted intervals exclude zero on the test set only). Self-stops therefore do not require a filter in training: a penalty on entering the margin was accompanied by the same behaviour. This comparison does not identify the cause, because the two training objectives differ in more than one respect. Recovery again removed the deadlock. For the practical choice between the two approaches, the constraint alone gave neither the guarantee of the filter nor the success of unconstrained PPO in this setting.
+
+\paragraph{Implications for remedy design.} Lemma~\ref{prop:heading} means that heading-level remedies come at no cost to the one-step guarantee. The simple escape tested here helps, but only modestly. A heading rule that looks one step ahead cannot plan a way around an obstacle. Multi-step, planning-level recovery removed almost all deadlock (Sections~\ref{sec:recovery} and~\ref{sec:r4}). By Lemma~\ref{prop:typeII}, a remedy acting only on the test-time speed limit, such as a less conservative $\gamma$, cannot produce motion at steps where the policy commands a near-zero speed. It could still change earlier parts of the trajectory, which we did not test. A heading escape triggered only by speed reductions did not reduce self-stops in our evaluation. The correction penalty~\cite{pizarro2025filtering} is an established method. In their formulation the certified action respects the input constraints. In our implementation, $u^{\mathrm{exec}}_t$ is the action after the action bounds and the filter, and the penalty compares it with the raw sample $\tilde u_t$. The term therefore penalises both the filter's truncation and the box clipping of $\tilde v_t\le0$. It may therefore act on both mechanisms. In E1a it did act on both, but in opposite directions: fewer self-stops and more filter-blocked stalls, with no net reduction in deadlock. This suggests that a remedy for the learned mechanism should be combined with one for the geometric mechanism, for example a heading-level or planning-level escape. The DWA results point the same way. A controller that keeps its own margin above the filter's is never blocked by the filter, but it then needs a way out of its own local minima.
+
+%=====================================================================
+\section{Limitations and threats to validity}\label{sec:limitations}
+%=====================================================================
+Table~\ref{tab:assumptions} summarises the assumptions under which the results hold; the threats to validity follow.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Assumptions of the study and what they imply for the results.}
+\label{tab:assumptions}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Aspect & Assumption in this study & Consequence \\
+\midrule
+Robot and world & 2D forward-Euler unicycle; static circular obstacles; $10\times10$\,m workspace & No dynamics, moving obstacles or non-circular shapes \\
+Safety filter & One-step DT-CBF on the speed; exact state and exact map & Safety holds at sampled states under these assumptions only; goal reaching is not guaranteed \\
+Policy & PPO, untuned hyperparameters, five seeds per arm; noisy observation; proximity feature from the true map & Mechanism balance may differ for other algorithms or tuning \\
+Recovery layer & Exact map (round 3); position noise, wrong or sensed map only in round 4 & A wrong map restored about a fifth of the deadlock \\
+Baselines & Go-to-goal, potential field, DWA-style planner, PPO-Lagrangian (one budget, not tuned), planner alone, path followers & No MPC with a DT-CBF; no tuned constrained-RL method \\
+Computation & One laptop, general-purpose operating system & No real-time guarantee \\
+Validation & Simulation only & No physical robot experiments \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{External validity.} 2D simulation with exact Euler kinematics, static circular obstacles, exact state for the filter and a known map. Nothing was tested on a robot, and no finite simulation establishes real-world safety. The filter's guarantee holds at the sampled states. Between samples, the chord bound limits the penetration to about 1.4\,mm for the generated obstacle sizes; continuous-time motion is not covered.
+  \item \textbf{Scenario design.} On the original generator, goal clipping shortens many goal distances. With honest distances (E3), expert success roughly halves, so success rates on the original sets should not be compared with other benchmarks. Three trivial scenarios add 1--2 points to every success rate in their stages. The layouts are fairly open: the median oracle path is 6--8\,\% longer than the straight line. No feasibility oracle was run on the E3 scenarios.
+  \item \textbf{Layout shifts.} Round 5 covers two static layout types in the same workspace, with the same robot, sensors and circular obstacles. It is evidence for these two shifts, not for generalisation in general. Its scenarios had to be solvable in all three layouts, so the results do not apply to unsolvable or blocked scenes. The success rates are tied to the 400-step limit; with 800 steps they are higher (Table~\ref{tab:shift}). Moving obstacles were left out on purpose, because neither the simulator nor the filter's guarantee covers them.
+  \item \textbf{Test-set reuse.} The margin, the sampled-action evaluation and the stall analysis were all developed on the same test scenarios. The pre-specified evaluation on 500 unused scenarios reduces, but does not remove, this threat. Those scenarios come from the same generator, and only the expert stage, mean actions and one value of $\kappa$ were tested. The sampled-action variant of that evaluation and the final checkpoints of the agents trained without the filter were planned but not run.
+  \item \textbf{Statistical power.} Five seeds per variant, with 100 scenarios per stage on the original test set, 500 on the fresh sets and 1{,}000 per stage on the corrected generator. With five seeds, the seed-level spread is large (for example, the E1a penalty arm's filter-blocked rate ranged from 6\,\% to 40\,\% across seeds), so effects of a few points cannot be resolved. The intervals are approximate, and there is no multiplicity correction beyond the pre-specified decision rules.
+  \item \textbf{Artefacts.} The final checkpoints used for the checkpoint-selection analysis and those of the PPO-Lagrangian agents are not in the public repository.
+  \item \textbf{Construct validity of the taxonomy.} The class thresholds are heuristic, but varying the displacement threshold, the share threshold and the window length changed the expert counts by at most 4.
+  \item \textbf{Baselines and tuning.} PPO hyperparameters were not tuned for the filtered setting, and the potential field was tuned by hand. The DWA-style planner was tuned only on 12 configurations; its filter-aware variant was exploratory and chosen after seeing results. PPO-Lagrangian was tested with one cost, a zero budget, default multiplier settings and no tuning. It keeps the entropy bonus of our PPO agents, which the reference implementation sets differently, and in three seeds the exploration noise reached its upper limit late in training. A positive budget, a tuned multiplier or another constrained-RL method may do better. An MPC with DT-CBF constraints is missing. The planner on its own is the closest substitute: every 0.5\,s it rolls 65 control sequences of 4\,s through the exact model and the filter and executes the start of the best one, which makes it a sampling-based receding-horizon controller, but it was neither tuned nor does it optimise over a continuous input sequence. The correction-penalty arms were trained for 300k steps, not $10^6$, and only $\alpha=1$ was tested.
+  \item \textbf{Privileged feature.} The proximity feature in the observation is computed from the true map.
+  \item \textbf{Recovery layer.} The planner uses the exact map and state, as the filter does. With the straight-line distance to the goal as cost-to-go instead of the shortest-path cost, the same trigger and planner left 25--27\,\% of the episodes deadlocked. Its parameters were set in advance and not tuned. About 14\,\% of episodes still timed out, and nothing is proved about reaching the goal. The planner on its own, with the full map, was more successful than C (Sections~\ref{sec:r4} and~\ref{sec:shift}), so the experiment shows that the deadlock is removable, not that this architecture is the best one. With a wrong map, about a fifth of the episodes deadlocked again. The sensed map was idealised, and no real perception or mapping stack was tested. The latency was measured on one laptop with a general-purpose operating system; it is not a real-time guarantee. The classical path follower was not tuned beyond one margin. The planner on its own was never run with the sensed map, so we cannot say how much of its advantage comes from the exact map. Recovery without the filter was not tested: the planner's rollouts assume that the filter limits the speed.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}\label{sec:conclusion}
+%=====================================================================
+A one-step discrete-time CBF filter made ten learned navigation policies collision-free in simulation, but it did not make them live. Its one-step guarantee does not depend on the commanded turn rate, and at the boundary the headings that admit motion collapse to a half-plane. In this setting, learned policies deadlocked by two mechanisms whose balance depended on training: policies trained without the filter were held at the boundary by the filter, and policies trained with it mostly stopped on their own before it. Stochastic deployment and a heading escape each reduced one mechanism and left the other. Three training interventions, the published correction penalty, a Beta policy and a reward without the risk term, removed most self-stops, but filter-blocked stalls took their place and total deadlock changed by at most about 5 points. Training with a zero-budget Lagrangian constraint instead of a filter did not avoid the problem: these agents still entered the margin in 15\,\% of the test episodes and stopped on their own in 37\,\%.
+
+A recovery layer that supplies multi-step manoeuvres scored by a shortest-path cost, with the filter unchanged, removed almost all deadlock in three pre-specified rounds without a collision. It worked because it adds global information: with a straight-line cost a quarter of the episodes still deadlocked, with a wrong map about a fifth did, and the same planner without the learned policy was more successful. About 14\,\% of episodes still ran out of time, mostly because the filtered robot moved slowly. In two layout types that the training generator cannot produce, the gain over the filter alone remained at 39--41 points, but success fell to 63\,\% and 74\,\%, and the share of episodes that ran out of time rose to 36\,\% and 26\,\%. The evidence therefore supports a diagnosis, namely that the policies lack a manoeuvre around obstacles that lie between them and the goal, and it sets a boundary for remedies: what removed the deadlock was information that a planner already has. Whether learned policies can acquire this capability, and how the results transfer to real robots, real perception and moving obstacles, remains open. All results come from simulation, with five seeds per training arm.
+
+\section*{Data availability}\label{sec:avail}
+Code, committed checkpoints, per-episode results and analysis scripts: \url{https://github.com/pouyapd/SafeNav-RL}. Benchmark: \path{results/benchmark/}; sampled-action evaluation: \path{results/stochastic_eval/}; stall taxonomy: \path{research/scripts/stall_taxonomy.py}; figures and statistics in this paper: \path{research/scripts/paper_figures_stats.py} and the figure scripts listed in Supplementary Section~S10 (the plotting scripts of Figures 2--6, 8 and 12--14 are provided with the submission files); pre-specified fresh-scenario evaluation, heading escape and checkpoint comparison: \path{research/experiments/lightweight/} (protocol, runner, analysis and per-episode results); correction-penalty experiment E1a (protocol, run records, checkpoints, per-episode results): \path{research/experiments/E1_correction_penalty.md} and \path{research/experiments/e1a/}; corrected generator, self-stop experiment and DWA-style planner (protocol, run records, checkpoints, per-episode results, analysis): \path{research/experiments/round2/}; recovery experiment, mechanism analysis and audit of the earlier results (protocol, code, per-episode results): \path{safenav/recovery/} and \path{research/experiments/round3/}; latency, robustness, baseline and timeout analyses, with the audit of the recovery experiment: \path{research/experiments/round4/}; layout shifts (protocol, scenarios, per-episode results, analysis): \path{experiments/distribution_shift/}; PPO-Lagrangian baseline (amended protocol, training logs, selected checkpoints, per-episode results): \path{experiments/ppo_lagrangian_v2/}, and its superseded first version: \path{experiments/ppo_lagrangian/}; failure analysis and obstacle counts: \path{experiments/revision5_audits/}. The repository is public under the MIT licence. The final ($10^6$-step) checkpoints of the five filter-trained and the five PPO-Lagrangian agents, each used in one secondary analysis, are not public; their SHA-256 hashes are recorded in the repository.
+
+
+\section*{CRediT authorship contribution statement}
+\textbf{Pouya Bathaei Pourmand:} Conceptualization, Methodology, Software, Investigation, Validation, Formal analysis, Visualization, Writing -- original draft, Writing -- review and editing.
+
+\section*{Declaration of competing interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research received no external funding: it did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work, the author used Claude (Anthropic; models Claude Opus 5.5 and Claude Fable 5.2), through the Claude Code tool, for code development and editing, the execution of computational scripts (training, evaluation and analysis), figure preparation, and the drafting, editing and refinement of the manuscript text. Section~\ref{sec:setup} (``Use of AI-assisted tools'') describes this use in detail. The author formulated the research questions, set the research direction, designed the methodology and the experiments, set the evaluation criteria, interpreted the results, developed the scientific conclusions and approved the final manuscript. After using this tool, the author critically reviewed, verified and revised all AI-assisted outputs and takes full responsibility for the content of the published article.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

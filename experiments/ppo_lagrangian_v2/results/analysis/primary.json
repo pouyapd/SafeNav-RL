@@ -1,0 +1,117 @@
+{
+ "P1": {
+  "configuration": "off",
+  "metric": "collision",
+  "contrast": "L - U",
+  "set": "S1",
+  "stage": "expert",
+  "difference": 4.6,
+  "ci95": [
+   -0.20000000000000018,
+   11.2
+  ],
+  "p": 0.0832,
+  "p_reported": "0.0832",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 5.6,
+  "mean_reference": 1.0,
+  "p_holm": 0.0832,
+  "resolved": false
+ },
+ "P2": {
+  "configuration": "off",
+  "metric": "episode_has_cost",
+  "contrast": "L - U",
+  "set": "S1",
+  "stage": "expert",
+  "difference": -15.600000000000001,
+  "ci95": [
+   -26.400000000000002,
+   -4.800000000000001
+  ],
+  "p": 0.0042,
+  "p_reported": "0.0042",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 15.2,
+  "mean_reference": 30.8,
+  "p_holm": 0.0084,
+  "resolved": true
+ },
+ "P3": {
+  "configuration": "off",
+  "metric": "success",
+  "contrast": "L - U",
+  "set": "S1",
+  "stage": "expert",
+  "difference": -39.199999999999996,
+  "ci95": [
+   -49.2,
+   -29.60000000000001
+  ],
+  "p": 0.0,
+  "p_reported": "<1e-4",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 55.4,
+  "mean_reference": 94.6,
+  "p_holm": 0.0,
+  "resolved": true
+ },
+ "P4": {
+  "configuration": "on",
+  "metric": "deadlock",
+  "contrast": "L - U",
+  "set": "S1",
+  "stage": "expert",
+  "difference": 17.4,
+  "ci95": [
+   10.799999999999997,
+   24.599999999999998
+  ],
+  "p": 0.0,
+  "p_reported": "<1e-4",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 52.4,
+  "mean_reference": 35.0,
+  "p_holm": 0.0,
+  "resolved": true
+ },
+ "P5": {
+  "configuration": "on",
+  "metric": "deadlock",
+  "contrast": "L - F",
+  "set": "S1",
+  "stage": "expert",
+  "difference": 14.600000000000001,
+  "ci95": [
+   7.600000000000001,
+   22.200000000000003
+  ],
+  "p": 0.0,
+  "p_reported": "<1e-4",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 52.4,
+  "mean_reference": 37.8,
+  "p_holm": 0.0,
+  "resolved": true
+ }
+}

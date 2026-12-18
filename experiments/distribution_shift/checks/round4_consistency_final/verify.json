@@ -1,0 +1,52 @@
+{
+ "verify": {
+  "U:off": {
+   "matched": 20,
+   "identical": 20
+  },
+  "U:on": {
+   "matched": 20,
+   "identical": 20
+  },
+  "U:rec": {
+   "matched": 20,
+   "identical": 20
+  },
+  "F:on": {
+   "matched": 20,
+   "identical": 20
+  },
+  "F:rec": {
+   "matched": 20,
+   "identical": 20
+  },
+  "U:rec_sensed": {
+   "matched": 20,
+   "identical": 20
+  },
+  "map:planner_only": {
+   "matched": 20,
+   "identical": 20
+  },
+  "all_identical": true
+ },
+ "run": {
+  "git_commit": "f30fc6bd5162c3983b84c5ffe9c7338794b18812",
+  "modified_code": "",
+  "checkpoint_sha256": {
+   "results/checkpoints/filtered/seed_0.pt": "af4130f4f99d37875a701f79fb69e9b942a7ced97f45f6d991a4ca7ec7611f6d",
+   "results/checkpoints/unfiltered/seed_0.pt": "fbe1bdd783fb9b8ee2f99ae0f2343f992ccdfe5727745d45204149a84359ae56"
+  },
+  "jobs": 1,
+  "parts": 7,
+  "wall_s": 64.25,
+  "cpu_s": 50.45,
+  "peak_mb_per_worker": {
+   "10888": 264.5
+  },
+  "system_cpu_percent_mean": 27.4,
+  "on_mains_power": true,
+  "free_ram_gb_end": 2.97,
+  "finished": "2026-12-17 12:58:16"
+ }
+}

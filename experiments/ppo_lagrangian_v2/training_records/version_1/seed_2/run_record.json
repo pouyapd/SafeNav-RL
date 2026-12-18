@@ -1,0 +1,41 @@
+[
+ {
+  "command": "experiments\\ppo_lagrangian\\train.py --seed 2 --run-dir experiments\\ppo_lagrangian\\runs\\seed_2 --low-priority --quiet --resume",
+  "git_commit": "f30fc6bd5162c3983b84c5ffe9c7338794b18812",
+  "safenav_or_configs_modified": false,
+  "python": "3.12.7",
+  "torch": "2.10.0+cpu",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "power_online_at_start": "True",
+  "started": "2026-12-15 22:40:53",
+  "args": {
+   "seed": 2,
+   "run_dir": "experiments\\ppo_lagrangian\\runs\\seed_2",
+   "timesteps": null,
+   "config": "configs\\default_config.yaml",
+   "cost_limit": 0.0,
+   "lambda_init": 0.001,
+   "lambda_lr": 0.035,
+   "threads": 1,
+   "resume": true,
+   "quiet": true,
+   "low_priority": true
+  },
+  "finished": "2026-12-15 23:50:17",
+  "wall_s_this_invocation": 4164.5,
+  "cpu_s_this_invocation": 3478.2,
+  "peak_memory_mb": 322.9453125,
+  "power_online_at_end": "True",
+  "summary": {
+   "timesteps": 1001472,
+   "episodes": 4610,
+   "wall_time_s": 4966.89595079422,
+   "best_validation": [
+    0.7333333333333333,
+    -0.0,
+    7.642902386721161
+   ],
+   "final_checkpoint": "experiments\\ppo_lagrangian\\runs\\seed_2\\checkpoints\\final.pt"
+  }
+ }
+]

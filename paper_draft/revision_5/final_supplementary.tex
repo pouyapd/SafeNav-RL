@@ -1,0 +1,598 @@
+% supplementary.tex — supplementary material for manuscript.tex. Compile: latexmk -pdf supplementary.tex
+% Every number is taken from a repository file named in the table captions.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplementary material: Deadlocks of Learned Navigation Policies Behind a Control-Barrier-Function Safety Filter},
+  pdfauthor={Pouya Bathaei Pourmand},
+  pdfsubject={Supplementary material for a manuscript prepared for Robotics and Autonomous Systems},
+  pdfkeywords={safe reinforcement learning, control barrier functions, safety filter, deadlock, recovery planning, mobile robot navigation}}
+\usepackage{microtype}
+\graphicspath{{figures/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\title{Supplementary material for ``Deadlocks of Learned Navigation Policies Behind a Control-Barrier-Function Safety Filter: Mechanisms and Planning-Based Recovery''}
+\author{Pouya Bathaei Pourmand\\[2pt]
+  \normalsize Independent Researcher\\
+  \normalsize \href{mailto:pouyapd68@gmail.com}{pouyapd68@gmail.com} \quad ORCID: \url{https://orcid.org/0009-0000-6875-6275}}
+\date{17 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Contents: S1 configuration; S2 recovery-layer parameters; S3 pre-specification record and audits; S4 additional round-4 results; S5 timeout analysis; S6 statistical procedures; S7 additional analyses of the first round; S8 where stalls occur (round 3); S9 relation to theory on filtered training; S10 reproduction; S11 obstacle counts; S12 the PPO-Lagrangian baseline and its correction; S13 layout shifts. Lemma, equation, section and figure numbers that are not prefixed with S refer to the main text. Code, data and the full protocols are at \url{https://github.com/pouyapd/SafeNav-RL}.
+
+%=====================================================================
+\section{Simulation, filter and training configuration}
+%=====================================================================
+\begin{table}[htbp]
+\centering\small
+\caption{Configuration of all experiments (\texttt{configs/default\_config.yaml}; stage values are the requested ones).}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Item & Value \\
+\midrule
+Workspace, time step & $[0,10]^2$\,m; $\Delta t=0.1$\,s; forward-Euler unicycle, $v\in[0,1]$\,m/s, $\omega\in[-1,1]$\,rad/s \\
+Robot, goal & disc of radius 0.3\,m; success within 0.5\,m of the goal \\
+Observation & noisy position ($\sigma=0.02$\,m), $\sin\theta,\cos\theta$, goal distance and bearing, proximity (risk) feature, 16 range beams up to 3\,m ($\sigma=0.02$\,m) \\
+Filter & one-step DT-CBF on the speed; safety margin 0.3\,m from obstacle surfaces, 0.1\,m from walls; $\gamma=0.5\,\mathrm{s}^{-1}$ \\
+Reward & step $-0.01$; distance shaping $\alpha=1$; risk penalty $\beta=0.5$ (risk falls from 1 at a surface to 0 at 0.8\,m); goal $+10$; collision $-5$ \\
+Curriculum (requested) & beginner 2--4 obstacles, goal 3--5\,m, 200 steps; intermediate 4--8, 5--8\,m, 300 steps; expert 8--15, 5--12\,m, 400 steps; advance at 70\,\% success over 100 episodes. Obstacles that do not fit are skipped: 8--12 were placed in the 100 expert test scenarios \\
+PPO & $10^6$ steps; rollout 2048; 10 epochs; batch 64; $\gamma=0.99$; GAE $\lambda=0.95$; clip 0.2; value coefficient 0.5; entropy 0.01; gradient norm 0.5; learning rate $3\cdot10^{-4}$, linear decay \\
+Networks & separate actor and critic, $256\times256$, tanh; Gaussian policy, initial $\log\sigma=-0.5$, clamped to $[-3,1]$ \\
+Checkpoint selection & best validation success on 60 episodes (20 per stage), validation seeds disjoint from all test seeds \\
+Training arms of E1a/E4 & as above but 300k steps; E1a adds the correction penalty ($\alpha=1$); E4 uses a Beta policy or $\beta=0$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Recovery-layer parameters}
+%=====================================================================
+\begin{table}[htbp]
+\centering\small
+\caption{Parameters of the recovery layer (\texttt{safenav/recovery/controller.py}, \texttt{planner.py}). All were fixed before the round-3 pilot and not tuned; round 4 used the same values.}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Cost-to-go & shortest-path length to the goal region through the safe set; 8-connected Dijkstra on a 5\,cm grid; built once per episode \\
+Manoeuvre library & 65 sequences of 40 steps: turn in place at $\pm1$\,rad/s for $k\in\{0,4,8,12,16,24,31\}$ steps, then $v=1$\,m/s with $\omega\in\{0,\pm0.5,\pm1\}$\,rad/s \\
+Prediction & every sequence rolled out through the exact unicycle model with the filter \\
+Trigger (B, C) & net displacement below 0.15\,m over the last 30 steps; the window restarts when an activation ends \\
+C: replanning, exit & replan every 5 steps; exit when the cost-to-go has fallen by 1.0\,m, when the best sequence gains less than 0.1\,m and does not reach the goal, or after 100 steps \\
+A: trigger, commitment & the filter lowers the commanded speed to a limit below 0.1\,m/s, or the commanded speed is at most 0.05\,m/s; plan used if it beats holding the command by 0.5\,m; 10 committed steps \\
+B: behaviour & turn to the tangent of the nearest barrier (gain 2.0, tolerance 0.1\,rad), then 30 steps of tangent following \\
+Planner only (round 4) & the planner of C from the first step, replanned every 5 steps \\
+Path followers (round 4) & pure pursuit (look-ahead 0.5\,m, turn gain 2.0, $v_{\max}=1$\,m/s) along the steepest descent of the cost-to-go; the inflated variant plans with 0.2\,m extra clearance \\
+Information models (round 4) & position noise $\mathcal N(0,0.05\,\mathrm m)$ per axis and heading noise $\mathcal N(0,0.05\,\mathrm{rad})$, fresh each step; map error: centres $+\mathcal N(0,0.1\,\mathrm m)$, radii $\times\,\mathcal U(0.85,1.15)$, each obstacle missing with probability 0.1, fixed per episode; sensed map: an obstacle enters the map once one of 16 range beams (3\,m) hits it \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=====================================================================
+\section{Pre-specification record}
+%=====================================================================
+Each hypothesis-testing evaluation had its protocol, decision rules and analysis code committed to the project's Git repository before it was run: the run record of every confirmatory run names the code commit it ran from, and that commit contains the protocol (and the amendment, where there is one). This is not registration with an external registry, and commit times are recorded by the author's computer. The last column gives the first time each protocol commit was visible on the public GitHub repository (GitHub push records, UTC). Exploratory analyses are labelled as such in the manuscript.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Protocols, the commits that fixed them before the runs, and when they became public (repository history and GitHub push records).}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+Round & Content & Protocol commit & First on GitHub \\
+\midrule
+1 & 500 fresh expert scenarios: replication, heading escape, final checkpoints (\path{research/experiments/lightweight/}) & \texttt{9ced888} & 26 Oct, with the results \\
+2 & E1a correction penalty (\path{research/experiments/e1a/}) & \texttt{d65e576} & 8 Nov, 14:51 \\
+2 & E3 corrected generator, E4 self-stop causes, DWA (\path{research/experiments/round2/}) & \texttt{cbbe766}, \texttt{3aed35e}; DWA margin note \texttt{8702fb7} & 8 Nov, 14:51; note 20:03 \\
+3 & recovery methods A, B, C, C with a straight-line cost (\path{research/experiments/round3/}) & \texttt{c1abd93}; amendment \texttt{5d2838d} & 13 Nov, 18:39; amendment 18:52 \\
+4 & latency (P), robustness (R), fairness (F), timeouts (T) (\path{research/experiments/round4/}) & \texttt{c0629f7}; amendment \texttt{f0194a1} & 15 Nov, 11:37; amendment 16 Nov, 23:27 \\
+5 & layout shifts (\path{experiments/distribution_shift/}) & \texttt{bf9c2f9}; amendment \texttt{5f302a8} & not public before the results \\
+-- & PPO-Lagrangian baseline (\path{experiments/ppo_lagrangian_v2/}; superseded version: \path{experiments/ppo_lagrangian/}) & \texttt{f30fc6b}; correction \texttt{5f302a8} & not public before the results \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The results of rounds 2, 3 and 4 were committed on 8 Nov (21:02), 14 Nov (22:33) and 17 Nov (11:39 and 14:41), after the protocols were public. The run records do not store start times, so these records establish that each protocol was public before its results were committed, not that it was public before the first run started. Round-4 amendment 1, made after the pilots and before every confirmatory run, added an exploratory path-follower variant with an inflated margin and a supplementary recovery-success threshold; no method, endpoint, scenario set or hypothesis was changed.
+
+\noindent Round 5 and the PPO-Lagrangian baseline were run in December 2026. Their protocols and analysis code were committed on the author's computer before the runs but were not pushed, so no public record shows that they came first. The corrected PPO-Lagrangian was planned after the results of its first version were known (Section~S12).
+
+\paragraph{Audits.} Before each new round, an audit script recomputed the previous round with code that shares nothing with the original analysis: round 2 by \path{research/experiments/round3/audit_round2.py} (223 checks, two findings: 20 validation scenarios were used both for the choice of $\kappa$ and for checkpoint selection, which is a reuse within validation and does not touch any test set; and part of one E1a training run, control seed 0, ran with code that had been modified since its commit, so it was retrained from scratch at a fixed commit, and its checkpoints and validation log were bit-identical; the reported results are therefore unaffected), and round 3 by \path{research/experiments/round4/audit_round3.py} (68 checks, 0 failed; 776 episodes without a run record replayed identically). Before round 5 no separate audit script was written for round 4; instead, the new runner reproduced 140 of 140 sampled round-4 episodes, and the scenarios of all rounds were rebuilt for the obstacle count of Section~S11. The audits are independent in code, not in person: they were written and run by the author with the same AI-assisted workflow as the analyses, and no external party validated the results.
+
+%=====================================================================
+\section{Additional round-4 results}
+%=====================================================================
+\begin{table}[htbp]
+\centering\small
+\caption{All methods on the same 200 expert scenarios (round 4, seeds from $4.4\cdot10^6$). Rates in \%; learned methods ``with / without'' filter in training (1{,}000 episodes each), map-based methods 200 episodes. Source: \texttt{research/experiments/round4/results/summary.json}.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Method & Success & Collision & Deadlock & Filter-blocked & Moving timeout & Planner calls / ep. \\
+\midrule
+policy, no filter & 54.0 / 94.1 & 9.1 / 1.0 & 35.7 / 4.9 & 0 / 0 & 1.2 / 0.0 & 0 \\
+policy + filter (baseline) & 43.0 / 49.1 & 0 & 54.9 / 50.8 & 19.7 / 45.2 & 2.1 / 0.1 & 0 \\
+A & 90.0 / 94.9 & 0 & 5.4 / 1.6 & 3.2 / 1.6 & 4.6 / 3.5 & 22.9 / 12.3 \\
+C & 86.3 / 85.2 & 0 & 0.2 / 0.3 & 0.1 / 0.3 & 13.5 / 14.5 & 11.1 / 9.8 \\
+C, position noise & 84.5 / 84.7 & 0 & 0.1 / 0.2 & 0.1 / 0.1 & 15.4 / 15.1 & 13.2 / 11.6 \\
+C, map error & 71.5 / 71.6 & 0 & 18.4 / 21.3 & 17.7 / 20.9 & 10.1 / 7.1 & 16.1 / 15.4 \\
+C, sensed map & 86.6 / 85.2 & 0 & 0.1 / 0.5 & 0.1 / 0.5 & 13.3 / 14.3 & 11.3 / 9.9 \\
+planner only & 95.0 & 0 & 3.0 & 2.5 & 2.0 & 35.1 \\
+shortest-path follower & 11.0 & 0 & 89.0 & 89.0 & 0.0 & -- \\
+path follower, +0.2\,m (exploratory) & 64.5 & 0 & 35.5 & 35.5 & 0.0 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Imperfect versus exact information: C$_k$ $-$ C on the same scenarios (points, 95\,\% paired hierarchical bootstrap intervals; unadjusted secondary contrasts). Source: as Table S4.}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Condition & Agents & $\Delta$ deadlock & $\Delta$ success & $\Delta$ moving timeouts \\
+\midrule
+position noise & with & $-0.1$ [$-0.6$, 0.4] & $-1.8$ [$-4.1$, 0.2] & $+1.9$ [$-0.1$, 4.2] \\
+ & w/o & $-0.1$ [$-0.9$, 0.7] & $-0.5$ [$-2.1$, 0.8] & $+0.6$ [$-1.1$, 2.6] \\
+map error & with & $+18.2$ [13.7, 22.8] & $-14.8$ [$-18.9$, $-10.8$] & $-3.4$ [$-7.4$, 0.2] \\
+ & w/o & $+21.0$ [15.8, 26.5] & $-13.6$ [$-18.2$, $-9.2$] & $-7.4$ [$-12.4$, $-2.4$] \\
+sensed map & with & $-0.1$ [$-0.6$, 0.0] & $+0.3$ [$-0.9$, 1.5] & $-0.2$ [$-1.3$, 0.9] \\
+ & w/o & $+0.2$ [0.0, 0.8] & $+0.0$ [$-1.0$, 1.0] & $-0.2$ [$-1.4$, 0.9] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Recovery activity.} Recovery success (an activation that lowers the cost-to-go by at least 1\,m at the true position) was 0.87 / 0.86 for C, 0.34 / 0.36 with position noise (0.81 / 0.78 at the supplementary 0.8\,m threshold of the amendment: the exit test fires on the noisy estimate), 0.31 / 0.21 with map error and 0.86 / 0.84 with the sensed map, which rebuilt its map about 5.9 times per episode and knew about 7.2 obstacles at the end.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Latency test (Part P): 4{,}000 episodes (methods A and C, each with both planners, on 100 new expert scenarios), one laptop (Intel Core i7-1255U, Windows 11, Python 3.12.7, NumPy 2.4.1), normal priority, mains power, the user's other applications running (about 33\,\% system load). Not a real-time guarantee. Source: \texttt{research/experiments/round4/results/summary.json}.}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Planner call (38{,}041 paired calls) & Reference & Fast (identical plans) \\
+\midrule
+wall p50 / p90 / p95 / p99 / max (ms) & 8.1 / 18.4 / 26.4 / 45.7 / 480.6 & 4.5 / 10.2 / 15.0 / 25.0 / 224.9 \\
+CPU p50 / p99 / max (ms) & 8.0 / 31.2 / 54.4 & 4.4 / 18.7 / 40.6 \\
+calls $\ge$ 100\,ms (all pre-empted) & 17 & 9 \\
+control steps $\ge$ 100\,ms (of 419{,}777) & 57 & 12 \\
+per-episode longest step, p99 (ms) & 123.0 & 79.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The full latency distributions (wall-clock and CPU time) are shown in Figure~12 of the main text. Profiling (\texttt{research/experiments/round4/profile/}): in the reference planner, the barrier evaluation, called twice per rollout step, took 45--60\,\% of the time, dominated by the per-call overhead of small NumPy operations. The fast planner reduces barrier evaluations per call from 5{,}325 to 1{,}674 on average and the CPU time per call to 0.58 of the reference, with bit-identical plans in 4{,}000 of 4{,}000 recorded calls.
+
+%=====================================================================
+\section{Timeout analysis (exploratory)}
+%=====================================================================
+In round 3, about 14\,\% of the episodes of the recovery layer C ended as timeouts in which the robot was still moving (Section~7.11 of the main text). This analysis, specified as Part~T of the round-4 protocol and run on already observed data, is exploratory. It first replays all 700 such episodes and decomposes where the time went (Table~\ref{tab:decomp}). In these episodes the robot moved at a mean of 0.22\,m/s, about a fifth of its top speed, and the filter lowered the commanded speed in 66\,\% of the steps; at that speed the 400-step limit covers about the median path length of 8.6\,m.
+
+\begin{table}[H]
+\centering\small
+\caption{Decomposition of the 700 moving timeouts of C in round 3 (all reproduced by replay; medians unless stated). Source: \texttt{research/experiments/round4/timeouts/summary.json}.}
+\label{tab:decomp}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Quantity & Value \\
+\midrule
+first trigger (step) & 108 \\
+steps inside 30-step trigger windows & 90 \\
+activations & 3 \\
+recovery steps (turning in place / driving) & 138 (70 / 66) \\
+policy steps & 262 \\
+steps in which the filter lowered the commanded speed & 66\,\% \\
+executed / commanded speed & 0.32 \\
+mean executed speed (mean over episodes) & 0.22\,m/s \\
+start--goal geodesic / progress / remaining (m) & 8.6 / 4.3 / 4.5 \\
+episodes with more than 2\,m remaining & 86\,\% \\
+episodes in which the policy undid more than 1\,m of progress & 19\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent It then replays a seeded random sample of 200 of these episodes (Figure~\ref{fig:cf}). Changing one factor at a time and keeping the filter unchanged gave these success rates:
+\begin{itemize}
+  \item a limit of 800 steps: 75\,\%;
+  \item the planner alone from the start: 82\,\%;
+  \item a trigger window of 1.5\,s instead of 3\,s: 42\,\%;
+  \item no hand-back to the policy: 40\,\%.
+\end{itemize}
+There were no collisions. These are rescued shares of already failed episodes, not effects on all episodes, and none of them was tested as a change to the method.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{r4_timeouts.pdf}
+\caption{200 sampled moving timeouts of C (round 3) replayed with one factor changed at a time; no collisions in any variant. The sample was selected on the outcome, so the bars show how many of these failures a change rescues, not its effect on all episodes. Filter $\gamma=1.0$ is a diagnostic of conservativeness only. Source: \texttt{research/experiments/round4/timeouts/counterfactuals.csv}.}
+\label{fig:cf}
+\end{figure}
+
+%=====================================================================
+\section{Statistical procedures}
+%=====================================================================
+\begin{itemize}
+  \item \textbf{Unit of replication.} The training seed for learned agents (five per arm); scenarios are a second, crossed source of variation.
+  \item \textbf{Intervals for differences.} Paired hierarchical bootstrap with 10{,}000 replicates: scenarios are resampled jointly for both conditions; seeds are resampled within each condition, or jointly when the same agents run under both conditions (rounds 3--5). In round 5 the scenarios are resampled jointly over methods and layouts. Two-sided bootstrap $p$-values.
+  \item \textbf{Multiplicity.} Holm adjustment within each pre-specified primary family: 2 tests (E1a), 2 (E4), 4 (round 3), 24 (round 4), 4 (round 5), 5 (PPO-Lagrangian). The 50 key secondary tests of round 5 form a second family with its own Holm adjustment. Other secondary and exploratory contrasts are unadjusted and labelled.
+  \item \textbf{Seed level.} Per-seed rates, paired $t$-test over seeds, $d_z$ and Hedges' $g_{av}$ are reported in the experiment directories next to every bootstrap interval.
+  \item \textbf{Deterministic baselines.} Wilson intervals over episodes.
+  \item \textbf{Latency.} Empirical percentiles over all calls or steps; the fast/reference CPU ratio uses a bootstrap over episodes.
+  \item \textbf{Recomputation with separate code.} Primary contrasts of rounds 2 and 3 were recomputed with separate code and a different bootstrap seed, in the same AI-assisted workflow (Section~S3, ``Audits'') (\nolinkurl{research/experiments/tools/verify_primary.py}; \nolinkurl{research/experiments/round4/audit_round3.py}). Round-4 numbers quoted in the manuscript are checked against the saved results by \nolinkurl{research/scripts/verify_manuscript_round4.py}.
+\end{itemize}
+
+%=====================================================================
+\section{Additional analyses of the first round}
+%=====================================================================
+\paragraph{Sources of uncertainty.} The decomposition of expert success shows how much the test scenario matters. Depending on the condition, the scenario term accounts for 25--86\,\% of the sum of squares, against under 2\,\% for the seed term. Seed-only intervals such as those in Table~3 of the main text therefore describe reproducibility of training on these 100 scenarios; they understate the uncertainty about the scenario distribution. An approximate fit of interval width to the number of seeds and scenarios suggests that about 10 seeds and 1{,}000 scenarios per stage would give half-widths near 4--5 points for differences of this kind. Beyond about 1{,}000 scenarios, more seeds help more than more scenarios.
+
+\paragraph{Checkpoint selection.} The final checkpoints of the filter-trained runs have more self-stops than the selected checkpoints: $+11.7$ points [3.0, 20.8]. They have fewer filter-blocked stalls ($-7.0$ [$-13.0$, $-1.5$]) and lower success ($-4.8$ [$-8.8$, $-1.2$]). The increase comes from the three seeds whose selected checkpoint was from early in training (0.1--0.3M steps). Self-stops in these seeds rose from 139, 51 and 105 to 205, 174 and 206. In the seed whose best checkpoint is its final one, the results are identical. Longer training with the filter therefore strengthens the self-stopping behaviour rather than removing it.
+
+\urldef{\taxsrc}\path{research/audit_outputs/stall_taxonomy_all.csv}
+\paragraph{Stall classes.} Table~\ref{tab:taxcounts} gives the counts behind Figure~3 of the main text.
+
+\begin{table}[H]
+\centering\small
+\caption{Timeout classes with the filter on, 100 test scenarios per stage (counts; PPO over 500 episodes per row, baselines over 100). Source: \taxsrc.}
+\label{tab:taxcounts}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Intermediate} & \multicolumn{3}{c}{Expert} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Condition & Type I & Type II & moving & Type I & Type II & moving \\
+\midrule
+PPO trained w/o filter, mean & 68 & 13 & 0 & 141 & 34 & 0 \\
+PPO trained w/o filter, sampled & 66 & 0 & 4 & 147 & 1 & 2 \\
+PPO trained with filter, mean & 28 & 68 & 4 & 67 & 122 & 6 \\
+PPO trained with filter, sampled & 20 & 8 & 32 & 71 & 13 & 34 \\
+Go-to-goal & 39 & 0 & 0 & 54 & 0 & 0 \\
+Potential field & 0 & 4 & 7 & 0 & 6 & 22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Where stalls occur (round 3, exploratory)}
+%=====================================================================
+This analysis is summarised in Section~7.11 of the main text. We replayed 6{,}000 earlier episodes and compared the final state of 2{,}937 stalls with 1{,}585 close passages in successful episodes. The hypotheses were fixed before the run.
+\begin{itemize}
+  \item The goal was reachable through the safe set from practically every stall position.
+  \item In 58.5\,\% [54.2, 62.5] of stalls, the shortest safe path started more than $45^\circ$ away from the goal direction, against 10.9\,\% [8.8, 13.2] of close passages. This held for both stall types (63\,\% and 50\,\%).
+  \item The two types otherwise differ. Filter-blocked stalls sit on the boundary, and 26.5\,\% of them are local minima of the straight-line distance. Self-stops occur a median 0.45\,m before it, and in 98.6\,\% of them an admissible straight move of 0.3\,m (one of 72 directions, keeping the margin) still reduced the straight-line distance to the goal by at least 0.05\,m.
+  \item A single 4\,s manoeuvre from the stall state gained 1\,m of path length in only 46.5\,\% of stalls. Our prediction of at least 80\,\% failed.
+\end{itemize}
+Escape therefore typically needs a detour and more than one manoeuvre. This is consistent with the recovery results: receding-horizon planning with global cost information worked, and a fixed behaviour or the straight-line cost did not.
+
+%=====================================================================
+\section{Relation to theory on filtered training}
+%=====================================================================
+This derivation is summarised in Section~8 of the main text. Oh et al.~\cite{oh2026optimal} prove that RL under a perfect, least-restrictive filter preserves optimality. Such a filter intervenes if and only if the nominal action would make the state leave the maximal controlled-invariant subset of the safety constraint. The filter studied here is not least-restrictive in this sense, under the following assumption and model.
+\begin{itemize}
+  \item \textbf{Assumption.} The safety constraint is the margin set $\mathcal S$ that our filter enforces.
+  \item \textbf{Controlled-invariant set.} In the model (1), $v=0$ is admissible and keeps the position fixed. Every state whose position lies in $\mathcal S$ can therefore be kept in $\mathcal S$ indefinitely, so the maximal controlled-invariant set consists of all such states. A least-restrictive filter then intervenes only when the next position would leave $\mathcal S$.
+  \item \textbf{Exit condition.} The bound used in the proof of Lemma~1, $h_k(p_{t+1})\ge h_k(p_t)-\Delta t\,v_t\,a_k(p_t,\theta_t)$ (with equality for walls), shows that leaving $\mathcal S$ through a closing barrier $k$ ($a_k>0$) in one step requires $v_t\,a_k>h_k/\Delta t$. This is a necessary condition, not a sufficient one. For an oblique approach to an obstacle, the exact speed at which the next position leaves $\mathcal S$ can be larger.
+  \item \textbf{Comparison.} Our filter limits the same quantity to $v_t\,a_k\le\gamma h_k$. Both bounds are in m/s, and their ratio is $\gamma\Delta t=0.05$. For a given state, heading and closing barrier, the filter's speed cap $\gamma h_k/a_k$ is therefore at most one twentieth of the speed at which a least-restrictive filter would have to intervene for that barrier. Because the exit condition is necessary and $v\le v_{\max}$, a least-restrictive filter can act on barrier $k$ only where $h_k<a_k v_{\max}\Delta t\le0.1$\,m.
+\end{itemize}
+If the safety constraint were collision avoidance without the margin, the maximal controlled-invariant set would be larger, and a least-restrictive filter would intervene even less. Oh et al.'s result therefore does not apply directly to our filter, and it does not tell us how much of the gap the filter itself causes. Our reading that much of the remaining gap is a learning problem rests on our own evidence instead:
+\begin{itemize}
+  \item the oracle finds a margin-keeping path in every test scenario;
+  \item most stalls of filter-trained agents are self-stops at a positive barrier value, where the speed is set by the policy's near-zero command rather than by the test-time speed limit (Lemma~3).
+\end{itemize}
+
+%=====================================================================
+\section{Reproduction}
+%=====================================================================
+Software: Python 3.12, PyTorch 2.10 (CPU), NumPy 2.4, Gymnasium 1.2; \texttt{pip install -e ".[dev]"}. Every evaluation is seeded and resumable; analysis scripts read only stored outputs. Main commands (full list: \texttt{paper\_draft/reproducibility\_checklist.md}):
+\begin{verbatim}
+python -m pytest -q                                   # 166 tests
+python research/experiments/round3/run_recovery.py --tag main ...   # round 3
+python research/experiments/round3/analyze_round3.py --tag main
+bash research/experiments/round4/run_sets.sh latency       # Part P
+bash research/experiments/round4/run_sets.sh confirmatory  # Parts R, F
+python research/experiments/round4/timeout_analysis.py --sample 200
+python research/experiments/round4/analyze_round4.py
+python research/experiments/round4/make_figures_r4.py
+python research/scripts/verify_manuscript_round4.py
+python experiments/distribution_shift/run_shift.py --cells full  # round 5
+python experiments/ppo_lagrangian_v2/run_all.py          # PPO-Lagrangian
+python experiments/distribution_shift/run_shift_v2.py    # its cells in round 5
+python experiments/distribution_shift/analyze_shift.py \
+       --results experiments/distribution_shift/full_v2
+\end{verbatim}
+Figure 1 of the main text is TikZ code in the manuscript source. Figures 7, 9--11 and 15 are the files committed in \texttt{paper\_draft/figures/}, drawn from the stored results by the repository scripts listed in \texttt{paper\_draft/reproducibility\_checklist.md}. Figures 2--6, 8 and 12--14 of this version were redrawn by two further plotting scripts, \texttt{make\_final\_figures.py} and \texttt{make\_revised\_figures.py}, which read only the stored result files named in the captions. They are provided with the submission files (\texttt{figure\_scripts.zip}). Figures 16 and 17 and Figures S3--S5 are drawn by \path{experiments/distribution_shift/make_figures_shift.py}, and Figure S2 by \path{experiments/ppo_lagrangian_v2/compare_versions.py}.
+The committed agents are in \texttt{results/checkpoints/\{filtered,unfiltered\}/seed\_\{0..4\}.pt}; the 300k-step agents of E1a and E4 in \texttt{research/experiments/\{e1a,round2\}/checkpoints/}. The five final ($10^6$-step) checkpoints used in the checkpoint-selection analysis are not public; their SHA-256 hashes are recorded.
+
+%=====================================================================
+\section{Obstacle counts: requested and placed}
+%=====================================================================
+The generator skips an obstacle when 200 random positions do not satisfy its distance rules (1.0\,m to other obstacles and to the walls, 1.5\,m to start and goal). The number of obstacles placed is therefore lower than the number requested. An earlier version of this manuscript described the dense sets by the requested number, 15--25. Table~\ref{tab:obst} gives both numbers; every scenario was rebuilt from its seed for this count, and the rebuilt scenarios agree with the stored episode data. The results are unaffected, but ``dense'' means about one obstacle more than in the expert set. One scenario of the dense set of round 4 (seed 4420198) has no margin-keeping path; its 20 episodes are timeouts for both methods and remain in the data.
+
+\begin{table}[H]
+\centering\small
+\caption{Obstacles requested and placed: range (mean) per scenario set. Source: \texttt{experiments/revision5\_audits/obstacle\_counts/}.}
+\label{tab:obst}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Scenario set & Scenarios & Requested & Placed \\
+\midrule
+Test set, expert & 100 & 8--15 (11.6) & 8--12 (9.6) \\
+Fresh set, expert (round 1) & 500 & 8--15 (11.5) & 7--13 (9.6) \\
+E1a, expert (round 2) & 500 & 8--15 (11.5) & 7--13 (9.6) \\
+E4, expert (round 2) & 500 & 8--15 (11.5) & 7--13 (9.6) \\
+E3, expert (round 2) & 1000 & 8--15 (11.6) & 6--13 (9.5) \\
+E3 dense (round 2, exploratory) & 500 & 15--25 (20.0) & 8--14 (10.7) \\
+Recovery, expert (round 3) & 500 & 8--15 (11.6) & 7--13 (9.4) \\
+Latency, expert (round 4) & 100 & 8--15 (11.2) & 7--12 (9.2) \\
+Robustness, expert (round 4) & 200 & 8--15 (11.5) & 7--13 (9.4) \\
+Robustness, dense (round 4) & 200 & 15--25 (20.1) & 8--13 (10.7) \\
+Robustness, random heading (round 4) & 200 & 8--15 (11.6) & 7--13 (9.5) \\
+Round 5, reference & 300 & 8--15 & 6--13 (9.3) \\
+Round 5, moderate shift & 300 & 14--18 & 10--16 (13.3) \\
+Round 5, severe shift (wall discs included) & 300 & wall + 3--6 & 19--30 (23.4) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{The PPO-Lagrangian baseline and its correction}\label{sec:s12}
+%=====================================================================
+This section completes Section~7.13 of the main text. Files: \path{experiments/ppo_lagrangian_v2/} (corrected) and \path{experiments/ppo_lagrangian/} (first version, superseded, kept unchanged).
+
+\paragraph{The error.} The multiplier $\lambda$ is the price of one unit of cost. The reference implementations (OpenAI safety-starter-agents~\cite{ray2019benchmarking}; OmniSafe~\cite{ji2024omnisafe}, commit 93d4975) therefore only subtract the mean of the cost advantages. Our first version also divided them by their standard deviation, so that the unit of cost changed in every rollout. An audit found this after the first results were known. The results of the first version are superseded and support no conclusion about PPO-Lagrangian.
+
+\paragraph{The correction.} One statement was changed. Cost, budget, hyperparameters, seeds, training length, checkpoint rule, test scenarios and the five primary tests stayed the same. The change and the rule to report both versions were committed before the new training. On the same rollout, the corrected advantages agree with the original buffer code of both projects to $5\cdot10^{-6}$, and 489 multiplier updates agree exactly with OmniSafe's. Other settings still differ from OmniSafe on purpose, because they are those of our PPO agents: network, entropy bonus, learning-rate schedule, gradient clipping and no early stopping.
+
+\paragraph{Effect of the correction.} All five primary tests have the same outcome in both versions (Table~\ref{tab:lagprimary}). Without the filter, success on the test set changed by $-4.4$ points [$-15.8$, 7.2] and on the fresh set by $-1.5$ points [$-12.9$, 10.4] (corrected minus superseded; descriptive, unadjusted). The intervals are wide, so an effect of several points in either direction is possible, but the new results give no evidence that the error caused the low success.
+
+\begin{table}[H]
+\centering\small
+\caption{The five primary tests of the PPO-Lagrangian baseline (test set, expert stage): rates in \%, differences in percentage points with 95\,\% paired hierarchical bootstrap intervals, Holm-adjusted $p$. Last column: the same difference in the superseded version. Sources: \texttt{results/analysis/primary.json} of both versions.}
+\label{tab:lagprimary}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Outcome & Compared with & PPO-Lagrangian & Reference & Difference [95\,\% CI] & Holm $p$ & Superseded version \\
+\midrule
+collision, no filter & PPO w/o filter in training & 5.6 & 1.0 & $+$4.6 [$-0.2$, 11.2] & 0.083 & $+$2.0 [$-0.8$, 5.4] \\
+margin violation, no filter & PPO w/o filter in training & 15.2 & 30.8 & $-15.6$ [$-26.4$, $-4.8$] & 0.008 & $-16.0$ [$-27.0$, $-5.6$] \\
+success, no filter & PPO w/o filter in training & 55.4 & 94.6 & $-39.2$ [$-49.2$, $-29.6$] & $<$0.001 & $-34.8$ [$-46.6$, $-23.6$] \\
+deadlock, with filter & PPO w/o filter in training & 52.4 & 35.0 & $+$17.4 [10.8, 24.6] & $<$0.001 & $+$14.6 [6.8, 22.4] \\
+deadlock, with filter & PPO with filter in training & 52.4 & 37.8 & $+$14.6 [7.6, 22.2] & $<$0.001 & $+$11.8 [4.4, 19.6] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Outcomes of both versions next to the PPO agents: expert stage, rates in \% (test set: 500 episodes per row; fresh set: 2{,}500). ``w/o'' and ``with'': trained without or with the filter. Sources: \texttt{results/analysis/rates.csv} of both versions.}
+\label{tab:lagout}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Set, test time & Agent & Success & Collision & Margin violation & Filter-blocked & Self-stop & Moving timeout \\
+\midrule
+Test set, no filter & PPO-Lagrangian & 55.4 & 5.6 & 15.2 & 0.0 & 36.8 & 1.4 \\
+Test set, no filter & \quad superseded version & 59.8 & 3.0 & 14.8 & 0.0 & 36.2 & 0.6 \\
+Test set, no filter & PPO w/o & 94.6 & 1.0 & 30.8 & 0.0 & 4.4 & 0.0 \\
+Test set, no filter & PPO with & 69.0 & 5.4 & 32.6 & 0.0 & 24.0 & 1.6 \\
+\addlinespace
+Test set, filter & PPO-Lagrangian & 46.2 & 0.0 & 0.0 & 13.4 & 38.2 & 1.4 \\
+Test set, filter & \quad superseded version & 48.8 & 0.0 & 0.0 & 12.8 & 36.4 & 1.6 \\
+Test set, filter & PPO w/o & 65.0 & 0.0 & 0.0 & 28.2 & 6.8 & 0.0 \\
+Test set, filter & PPO with & 61.0 & 0.0 & 0.0 & 13.4 & 24.4 & 1.2 \\
+\addlinespace
+Test set, filter + C & PPO-Lagrangian & 88.8 & 0.0 & 0.0 & 0.0 & 0.0 & 11.2 \\
+Test set, filter + C & \quad superseded version & 89.4 & 0.0 & 0.0 & 0.0 & 0.0 & 10.4 \\
+Test set, filter + C & PPO w/o & 93.4 & 0.0 & 0.0 & 0.0 & 0.0 & 6.6 \\
+Test set, filter + C & PPO with & 91.6 & 0.0 & 0.0 & 0.2 & 0.0 & 8.2 \\
+\addlinespace
+Fresh set, no filter & PPO-Lagrangian & 58.9 & 7.3 & 19.8 & 0.0 & 30.3 & 2.6 \\
+Fresh set, no filter & \quad superseded version & 60.4 & 4.6 & 16.5 & 0.0 & 33.8 & 1.0 \\
+Fresh set, no filter & PPO w/o & 95.8 & 0.6 & 28.5 & 0.0 & 3.5 & 0.0 \\
+Fresh set, no filter & PPO with & 71.6 & 5.5 & 30.0 & 0.0 & 21.6 & 1.2 \\
+\addlinespace
+Fresh set, filter & PPO-Lagrangian & 48.8 & 0.0 & 0.0 & 17.4 & 30.7 & 2.3 \\
+Fresh set, filter & \quad superseded version & 50.4 & 0.0 & 0.0 & 13.7 & 34.2 & 1.4 \\
+Fresh set, filter & PPO w/o & 68.3 & 0.0 & 0.0 & 28.4 & 3.2 & 0.1 \\
+Fresh set, filter & PPO with & 63.9 & 0.0 & 0.0 & 11.9 & 23.1 & 1.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Training of both versions. Validation success in \% of 60 episodes; $\lambda$: multiplier; cost: mean number of steps outside $\mathcal S$ per training episode in the last quarter of training. Source: \texttt{results/comparison\_v1\_v2/training.csv}.}
+\label{tab:lagtrain}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & Selected & \multicolumn{2}{c}{Validation success} & \multicolumn{2}{c}{$\lambda$} & \\
+Version & Seed & step & selected & last & selected & last & Cost \\
+\midrule
+corrected & 0 & 51{,}200 & 85 & 48 & 0.59 & 8.10 & 1.09 \\
+corrected & 1 & 51{,}200 & 75 & 65 & 0.50 & 6.88 & 0.80 \\
+corrected & 2 & 51{,}200 & 90 & 33 & 0.61 & 6.97 & 0.67 \\
+corrected & 3 & 151{,}552 & 75 & 58 & 2.12 & 8.32 & 0.98 \\
+corrected & 4 & 51{,}200 & 75 & 47 & 0.67 & 7.80 & 0.92 \\
+superseded & 0 & 100{,}352 & 88 & 8 & 1.38 & 5.91 & 0.30 \\
+superseded & 1 & 100{,}352 & 82 & 52 & 1.26 & 5.75 & 0.49 \\
+superseded & 2 & 151{,}552 & 73 & 52 & 2.31 & 6.19 & 0.49 \\
+superseded & 3 & 100{,}352 & 88 & 17 & 1.12 & 6.59 & 0.60 \\
+superseded & 4 & 51{,}200 & 80 & 37 & 0.66 & 5.72 & 0.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{training_curves_v1_v2.pdf}
+\caption{Training of the superseded (version 1) and the corrected (version 2) PPO-Lagrangian agents, five seeds each. Source: the training logs of both versions.}
+\label{fig:lagtrain}
+\end{figure}
+
+\paragraph{Exploration noise.} With the corrected advantages, the standard deviation of the policy grew to its upper limit in seeds 1, 2 and 3, after 784k, 791k and 924k steps. The selected checkpoints are earlier. We did not test whether a smaller entropy bonus would change the result.
+
+%=====================================================================
+\section{Layout shifts (round 5): tests, seeds and failures}\label{sec:s13}
+%=====================================================================
+This section completes Section~7.14 of the main text. Protocol and manifest: \path{experiments/distribution_shift/}. The scenarios, methods, tests and code were fixed before the run. One amendment followed, written before any outcome was seen: the PPO-Lagrangian cells were repeated with the corrected agents of Section~S12. The primary family contains no PPO-Lagrangian agent and is the same in both analyses.
+
+\begin{table}[H]
+\centering\small
+\caption{Success and deadlock for training seeds 0 / 1 / 2 / 3 / 4, in \% of 300 scenarios each. ``w/o'' and ``with'': trained without or with the filter. Source: \texttt{full\_v2/analysis/per\_seed.csv}.}
+\label{tab:shiftseeds}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Method & Outcome & Reference & Moderate & Severe \\
+\midrule
+policy w/o, no filter & success & 94 / 93 / 91 / 95 / 95 & 87 / 81 / 81 / 84 / 87 & 67 / 82 / 69 / 70 / 65 \\
+ & deadlock & 5 / 6 / 7 / 4 / 4 & 9 / 12 / 12 / 10 / 9 & 30 / 9 / 21 / 24 / 28 \\
+PPO-Lagrangian, no filter & success & 53 / 16 / 45 / 12 / 30 & 40 / 8 / 26 / 7 / 20 & 47 / 9 / 30 / 15 / 24 \\
+ & deadlock & 32 / 76 / 25 / 82 / 43 & 34 / 85 / 31 / 84 / 60 & 29 / 75 / 30 / 70 / 36 \\
+policy w/o + filter & success & 47 / 47 / 38 / 42 / 43 & 25 / 24 / 20 / 23 / 20 & 39 / 36 / 24 / 35 / 39 \\
+ & deadlock & 53 / 53 / 61 / 58 / 57 & 75 / 75 / 80 / 76 / 80 & 60 / 62 / 74 / 64 / 60 \\
+policy w/o + filter + C & success & 87 / 87 / 88 / 86 / 85 & 63 / 62 / 63 / 62 / 64 & 75 / 74 / 71 / 74 / 74 \\
+ & deadlock & 0 / 0 / 0 / 0 / 0 & 0 / 1 / 0 / 1 / 0 & 1 / 0 / 1 / 0 / 1 \\
+\quad same, sensed map & success & 86 / 86 / 86 / 86 / 84 & 63 / 62 / 62 / 62 / 63 & 75 / 74 / 71 / 74 / 74 \\
+ & deadlock & 1 / 0 / 0 / 0 / 0 & 1 / 1 / 1 / 1 / 1 & 0 / 0 / 1 / 0 / 0 \\
+policy with + filter & success & 31 / 38 / 47 / 37 / 40 & 11 / 23 / 26 / 20 / 23 & 27 / 37 / 45 / 36 / 39 \\
+ & deadlock & 67 / 61 / 51 / 61 / 58 & 87 / 75 / 70 / 78 / 75 & 70 / 62 / 51 / 58 / 58 \\
+policy with + filter + C & success & 87 / 90 / 88 / 89 / 90 & 64 / 68 / 64 / 64 / 64 & 72 / 80 / 79 / 78 / 77 \\
+ & deadlock & 0 / 0 / 0 / 1 / 0 & 1 / 2 / 1 / 1 / 1 & 1 / 1 / 0 / 0 / 0 \\
+PPO-Lagrangian + filter & success & 23 / 10 / 21 / 9 / 15 & 10 / 3 / 7 / 2 / 5 & 21 / 3 / 11 / 8 / 9 \\
+ & deadlock & 71 / 82 / 77 / 88 / 74 & 86 / 92 / 90 / 97 / 89 & 66 / 82 / 80 / 87 / 79 \\
+PPO-Lagrangian + filter + C & success & 82 / 83 / 85 / 90 / 66 & 59 / 59 / 61 / 67 / 43 & 63 / 62 / 68 / 71 / 41 \\
+ & deadlock & 0 / 0 / 0 / 0 / 1 & 1 / 0 / 1 / 1 / 0 & 0 / 1 / 0 / 0 / 0 \\
+PPO-Lagrangian, last checkpoint & success & 0 / 2 / 0 / 0 / 0 & 0 / 0 / 1 / 0 / 0 & 0 / 1 / 0 / 0 / 0 \\
+ & deadlock & 100 / 97 / 100 / 100 / 99 & 100 / 100 / 99 / 100 / 99 & 100 / 99 / 100 / 100 / 99 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+{\small\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{6.6cm}cccc@{}}
+\caption{All pre-specified tests of round 5. Differences in percentage points with 95\,\% paired hierarchical bootstrap intervals; Holm-adjusted $p$ within each family; $h$: Cohen's $h$ for the two rates (not defined for a difference of differences). Resolved: Holm $p<0.05$ and the 95\,\% $t$-interval over the five training seeds excludes zero. ``Baseline'' is policy plus filter, C adds recovery; both use the agents trained without the filter. Source: \texttt{full\_v2/analysis/effect\_sizes.csv}, which also gives seed-level effect sizes.}\label{tab:shifttests}\\
+\toprule
+Contrast & Difference [95\,\% CI] & $h$ & Holm $p$ & Resolved \\
+\midrule
+\endfirsthead
+\toprule
+Contrast & Difference [95\,\% CI] & $h$ & Holm $p$ & Resolved \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{5}{@{}l}{\emph{Primary family (4 tests)}} \\
+success, C $-$ baseline, moderate & $+$40.6 [35.2, 46.2] & $+$0.85 & $<$0.001 & yes \\
+change of that gain, moderate $-$ reference & $-2.4$ [$-9.5$, 4.8] &  & 0.513 & no \\
+success, C $-$ baseline, severe & $+$39.0 [33.3, 45.0] & $+$0.81 & $<$0.001 & yes \\
+change of that gain, severe $-$ reference & $-4.0$ [$-10.7$, 2.5] &  & 0.492 & no \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Key secondary family (50 tests)}} \\
+deadlock, C $-$ baseline, moderate & $-76.7$ [$-81.4$, $-71.7$] & $-1.98$ & 0.010 & yes \\
+success, baseline $-$ PPO, moderate & $-61.6$ [$-67.1$, $-56.0$] & $-1.33$ & 0.010 & yes \\
+collision, baseline $-$ PPO, moderate & $-5.6$ [$-7.9$, $-3.6$] & $-0.48$ & 0.010 & yes \\
+margin violation, baseline $-$ PPO, moderate & $-67.7$ [$-72.3$, $-62.9$] & $-1.93$ & 0.010 & yes \\
+deadlock, baseline $-$ PPO, moderate & $+$67.1 [61.9, 72.1] & $+$1.50 & 0.010 & yes \\
+success, PPO-Lagrangian $-$ PPO, moderate & $-64.0$ [$-74.8$, $-51.8$] & $-1.39$ & 0.010 & yes \\
+collision, PPO-Lagrangian $-$ PPO, moderate & $+$11.9 [0.9, 25.6] & $+$0.39 & 0.432 & no \\
+margin violation, PPO-Lagrangian $-$ PPO, moderate & $-31.1$ [$-51.6$, $-10.7$] & $-0.63$ & 0.018 & bootstrap only \\
+deadlock, PPO-Lagrangian $-$ PPO, moderate & $+$48.7 [28.2, 69.3] & $+$1.10 & 0.010 & yes \\
+success, C $-$ planner only, moderate & $-24.0$ [$-28.9$, $-19.3$] & $-0.57$ & 0.010 & yes \\
+deadlock, C $-$ planner only, moderate & $-0.9$ [$-2.6$, 0.5] & $-0.09$ & 1.000 & no \\
+success, PPO, moderate $-$ reference & $-9.8$ [$-13.9$, $-6.0$] & $-0.32$ & 0.010 & yes \\
+deadlock, PPO, moderate $-$ reference & $+$5.1 [2.2, 8.1] & $+$0.19 & 0.026 & yes \\
+collision, PPO, moderate $-$ reference & $+$4.7 [2.6, 7.1] & $+$0.29 & 0.010 & yes \\
+margin violation, PPO, moderate $-$ reference & $+$15.8 [9.3, 22.3] & $+$0.32 & 0.010 & yes \\
+success, baseline, moderate $-$ reference & $-21.1$ [$-27.5$, $-14.6$] & $-0.45$ & 0.010 & yes \\
+deadlock, baseline, moderate $-$ reference & $+$21.2 [14.9, 27.5] & $+$0.46 & 0.010 & yes \\
+success, C, moderate $-$ reference & $-23.5$ [$-29.7$, $-17.0$] & $-0.55$ & 0.010 & yes \\
+deadlock, C, moderate $-$ reference & $+$0.5 [$-0.3$, 1.5] & $+$0.08 & 1.000 & no \\
+success, PPO-Lagrangian, moderate $-$ reference & $-11.1$ [$-17.1$, $-5.9$] & $-0.26$ & 0.010 & yes \\
+deadlock, PPO-Lagrangian, moderate $-$ reference & $+$7.3 [1.5, 13.7] & $+$0.15 & 0.328 & no \\
+collision, PPO-Lagrangian, moderate $-$ reference & $+$5.9 [0.9, 11.6] & $+$0.17 & 0.334 & no \\
+margin violation, PPO-Lagrangian, moderate $-$ reference & $+$5.9 [0.3, 12.1] & $+$0.12 & 0.546 & no \\
+success, planner only, moderate $-$ reference & $-10.3$ [$-14.7$, $-6.0$] & $-0.41$ & 0.010 & yes \\
+deadlock, planner only, moderate $-$ reference & $+$0.7 [$-1.3$, 2.7] & $+$0.06 & 1.000 & no \\
+deadlock, C $-$ baseline, severe & $-63.6$ [$-70.3$, $-57.1$] & $-1.71$ & 0.010 & yes \\
+success, baseline $-$ PPO, severe & $-35.8$ [$-44.3$, $-27.8$] & $-0.73$ & 0.010 & yes \\
+collision, baseline $-$ PPO, severe & $-6.6$ [$-10.1$, $-3.4$] & $-0.52$ & 0.010 & yes \\
+margin violation, baseline $-$ PPO, severe & $-40.8$ [$-51.3$, $-30.5$] & $-1.39$ & 0.010 & yes \\
+deadlock, baseline $-$ PPO, severe & $+$41.7 [31.9, 51.6] & $+$0.87 & 0.010 & yes \\
+success, PPO-Lagrangian $-$ PPO, severe & $-45.8$ [$-58.8$, $-32.4$] & $-0.95$ & 0.010 & yes \\
+collision, PPO-Lagrangian $-$ PPO, severe & $+$9.8 [$-0.1$, 21.7] & $+$0.31 & 0.655 & no \\
+margin violation, PPO-Lagrangian $-$ PPO, severe & $-6.9$ [$-27.4$, 13.1] & $-0.14$ & 1.000 & no \\
+deadlock, PPO-Lagrangian $-$ PPO, severe & $+$25.6 [6.9, 45.2] & $+$0.54 & 0.042 & bootstrap only \\
+success, C $-$ planner only, severe & $-20.5$ [$-25.0$, $-16.2$] & $-0.59$ & 0.010 & yes \\
+deadlock, C $-$ planner only, severe & $-1.5$ [$-3.2$, 0.1] & $-0.14$ & 0.668 & no \\
+success, PPO, severe $-$ reference & $-23.2$ [$-30.1$, $-15.9$] & $-0.64$ & 0.010 & yes \\
+deadlock, PPO, severe $-$ reference & $+$17.2 [9.1, 24.8] & $+$0.52 & 0.010 & yes \\
+collision, PPO, severe $-$ reference & $+$5.7 [2.6, 9.0] & $+$0.33 & 0.010 & yes \\
+margin violation, PPO, severe $-$ reference & $-11.1$ [$-20.2$, $-2.1$] & $-0.22$ & 0.353 & no \\
+success, baseline, severe $-$ reference & $-8.7$ [$-16.1$, $-1.1$] & $-0.18$ & 0.428 & no \\
+deadlock, baseline, severe $-$ reference & $+$7.9 [0.4, 15.4] & $+$0.16 & 0.546 & no \\
+success, C, severe $-$ reference & $-12.7$ [$-18.6$, $-6.7$] & $-0.32$ & 0.010 & yes \\
+deadlock, C, severe $-$ reference & $+$0.3 [$-0.3$, 1.1] & $+$0.06 & 1.000 & no \\
+success, PPO-Lagrangian, severe $-$ reference & $-6.3$ [$-13.0$, 0.1] & $-0.14$ & 0.655 & no \\
+deadlock, PPO-Lagrangian, severe $-$ reference & $-3.6$ [$-10.4$, 3.4] & $-0.07$ & 1.000 & no \\
+collision, PPO-Lagrangian, severe $-$ reference & $+$4.8 [0.7, 9.4] & $+$0.14 & 0.428 & no \\
+margin violation, PPO-Lagrangian, severe $-$ reference & $+$3.1 [$-3.3$, 9.6] & $+$0.07 & 1.000 & no \\
+success, planner only, severe $-$ reference & $-3.0$ [$-6.3$, 0.0] & $-0.15$ & 0.747 & no \\
+deadlock, planner only, severe $-$ reference & $+$1.0 [$-1.0$, 3.0] & $+$0.08 & 1.000 & no \\
+\end{longtable}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{shift_seeds.pdf}
+\caption{Success and deadlock in the three layouts. Small markers: training seeds; large markers: their mean; planner only: one run per scenario. Source: \texttt{full\_v2/episodes.csv}.}
+\label{fig:shiftseeds}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{shift_outcomes_other.pdf}
+\caption{Outcome composition of the exploratory cells of round 5 (F: agents trained with the filter; L: PPO-Lagrangian). Source: \texttt{full\_v2/episodes.csv}.}
+\label{fig:shiftother}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Activity of the recovery layer and the failures that remain (exploratory), for reference / moderate / severe. Progress: activations that lowered the true remaining path by at least 1\,m. The last two columns refer to failed episodes. Source: \texttt{full\_v2/analysis/failures/}.}
+\label{tab:shiftrec}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & Episodes with & Activations & Activations with & Success if & Failures still & Failures solved \\
+Method & activation (\%) & per episode & progress (\%) & activated (\%) & moving (\%) & by step 800 (\%) \\
+\midrule
+policy w/o + filter + C & 57.5 / 78.7 / 66.5 & 1.00 / 1.71 / 1.32 & 92.2 / 92.3 / 95.7 & 76.5 / 53.0 / 60.6 & 98.5 / 98.0 / 98.0 & 77.3 / 46.5 / 71.2 \\
+\quad same, sensed map & 57.5 / 78.7 / 66.5 & 0.99 / 1.66 / 1.27 & 88.1 / 86.1 / 93.7 & 75.4 / 52.5 / 60.4 & 97.6 / 97.2 / 98.7 & 71.7 / 45.6 / 73.4 \\
+policy with + filter + C & 66.3 / 82.7 / 68.2 & 1.10 / 1.80 / 1.22 & 92.3 / 90.6 / 95.1 & 82.9 / 57.5 / 67.3 & 98.2 / 97.3 / 98.3 & 80.1 / 60.7 / 75.0 \\
+PPO-Lagrangian + filter + C & 89.4 / 96.8 / 92.6 & 1.84 / 2.48 / 2.15 & 95.6 / 92.4 / 96.9 & 79.1 / 56.3 / 58.3 & 98.6 / 98.6 / 99.5 & 91.5 / 74.3 / 84.6 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Where the robot stops without recovery (exploratory).} Behind the filter, agents trained without it deadlocked in 60.7, 79.2 and 67.2\,\% of the episodes in which the straight line from start to goal is blocked, and in 4.2, 2.9 and 1.4\,\% of those in which it is free (reference, moderate, severe; only 24, 7 and 14 of the 300 scenarios have a free line). When the shortest margin-keeping path was more than 10\,\% longer than the straight line, deadlock was 95.8, 97.3 and 91.0\,\%. In the severe shift, 4\,\% of the filter-blocked robots had passed the wall.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{shift_doorway.pdf}
+\caption{Severe shift: success (\%) by doorway width and by the distance of the doorway from the straight line to the goal (thirds of the possible range); 33 or 34 scenarios per cell. Agents trained without the filter, five seeds. Exploratory. Source: \texttt{full\_v2/analysis/failures/doorway.csv}.}
+\label{fig:shiftdoor}
+\end{figure}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

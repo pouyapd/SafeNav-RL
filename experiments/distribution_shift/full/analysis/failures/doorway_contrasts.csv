@@ -1,0 +1,23 @@
+cell,contrast,success_first,success_second,difference,lo,hi
+F:on,1.80 m - 1.50 m,43.0,25.6,17.4,5.2,28.2
+F:on,far third - near third,20.6,52.9,-32.3,-42.8,-21.7
+F:rec,1.80 m - 1.50 m,80.6,68.0,12.6,0.8,23.0
+F:rec,far third - near third,55.2,95.5,-40.3,-51.1,-29.8
+L:off,1.80 m - 1.50 m,28.8,19.0,9.8,1.4,19.1
+L:off,far third - near third,15.4,34.3,-19.0,-38.2,-0.1
+L:on,1.80 m - 1.50 m,16.0,7.6,8.4,1.5,16.7
+L:on,far third - near third,5.9,20.6,-14.7,-25.5,-5.0
+L:rec,1.80 m - 1.50 m,71.8,57.6,14.2,1.9,25.8
+L:rec,far third - near third,38.2,94.7,-56.5,-67.9,-44.8
+Lfinal:off,1.80 m - 1.50 m,0.0,0.0,0.0,0.0,0.0
+Lfinal:off,far third - near third,0.0,0.0,0.0,0.0,0.0
+U:off,1.80 m - 1.50 m,72.8,64.2,8.6,-2.9,19.3
+U:off,far third - near third,52.3,89.6,-37.3,-48.1,-26.0
+U:on,1.80 m - 1.50 m,36.0,27.4,8.6,-3.6,20.0
+U:on,far third - near third,6.1,72.4,-66.3,-75.6,-56.2
+U:rec,1.80 m - 1.50 m,77.0,63.0,14.0,2.0,25.1
+U:rec,far third - near third,46.7,95.7,-49.0,-58.6,-39.0
+U:rec_sensed,1.80 m - 1.50 m,76.4,62.8,13.6,1.5,25.1
+U:rec_sensed,far third - near third,46.1,95.5,-49.4,-58.8,-39.6
+map:planner_only,1.80 m - 1.50 m,97.0,90.0,7.0,0.0,13.6
+map:planner_only,far third - near third,87.9,99.0,-11.1,-18.1,-4.9

@@ -1,0 +1,24 @@
+{
+ "1_benchmark_reproduced": {
+  "evaluated": 6000,
+  "matched": 6000,
+  "identical": 6000,
+  "pass": false
+ },
+ "2_no_cost_with_filter": {
+  "episodes": 18000,
+  "max_cost_steps": 0.0,
+  "pass": true
+ },
+ "3_all_runs_complete": {
+  "timesteps": {
+   "0": 1001472,
+   "1": 1001472,
+   "2": 1001472,
+   "3": 1001472,
+   "4": 1001472
+  },
+  "pass": true
+ },
+ "all_pass": false
+}

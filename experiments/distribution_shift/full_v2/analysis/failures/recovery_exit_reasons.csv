@@ -1,0 +1,13 @@
+cell,condition,episode end,max steps,no improving manoeuvre,progress
+F:rec,A,6,100,22,1526
+F:rec,B,0,147,106,2451
+F:rec,C,5,49,36,1737
+L:rec,A,23,80,20,2633
+L:rec,B,16,200,61,3437
+L:rec,C,15,48,37,3122
+U:rec,A,0,102,16,1388
+U:rec,B,0,113,77,2381
+U:rec,C,0,46,40,1891
+U:rec_sensed,A,0,143,15,1325
+U:rec_sensed,B,0,311,77,2107
+U:rec_sensed,C,0,127,41,1738

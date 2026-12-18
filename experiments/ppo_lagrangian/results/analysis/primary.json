@@ -1,0 +1,117 @@
+{
+ "P1": {
+  "configuration": "off",
+  "metric": "collision",
+  "contrast": "L - U",
+  "set": "S1",
+  "stage": "expert",
+  "difference": 2.0,
+  "ci95": [
+   -0.7999999999999999,
+   5.4
+  ],
+  "p": 0.19,
+  "p_reported": "0.1900",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 3.0,
+  "mean_reference": 1.0,
+  "p_holm": 0.19,
+  "resolved": false
+ },
+ "P2": {
+  "configuration": "off",
+  "metric": "episode_has_cost",
+  "contrast": "L - U",
+  "set": "S1",
+  "stage": "expert",
+  "difference": -16.0,
+  "ci95": [
+   -27.0,
+   -5.600000000000001
+  ],
+  "p": 0.0024,
+  "p_reported": "0.0024",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 14.8,
+  "mean_reference": 30.8,
+  "p_holm": 0.0048000000000000004,
+  "resolved": true
+ },
+ "P3": {
+  "configuration": "off",
+  "metric": "success",
+  "contrast": "L - U",
+  "set": "S1",
+  "stage": "expert",
+  "difference": -34.8,
+  "ci95": [
+   -46.6,
+   -23.599999999999994
+  ],
+  "p": 0.0,
+  "p_reported": "<1e-4",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 59.8,
+  "mean_reference": 94.6,
+  "p_holm": 0.0,
+  "resolved": true
+ },
+ "P4": {
+  "configuration": "on",
+  "metric": "deadlock",
+  "contrast": "L - U",
+  "set": "S1",
+  "stage": "expert",
+  "difference": 14.600000000000001,
+  "ci95": [
+   6.799999999999997,
+   22.400000000000002
+  ],
+  "p": 0.0,
+  "p_reported": "<1e-4",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 49.6,
+  "mean_reference": 35.0,
+  "p_holm": 0.0,
+  "resolved": true
+ },
+ "P5": {
+  "configuration": "on",
+  "metric": "deadlock",
+  "contrast": "L - F",
+  "set": "S1",
+  "stage": "expert",
+  "difference": 11.800000000000004,
+  "ci95": [
+   4.399999999999999,
+   19.6
+  ],
+  "p": 0.0016,
+  "p_reported": "0.0016",
+  "scenarios": 100,
+  "seeds": [
+   5,
+   5
+  ],
+  "mean_candidate": 49.6,
+  "mean_reference": 37.8,
+  "p_holm": 0.0048000000000000004,
+  "resolved": true
+ }
+}

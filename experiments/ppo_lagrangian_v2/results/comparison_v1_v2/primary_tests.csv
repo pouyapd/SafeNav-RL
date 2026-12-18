@@ -1,0 +1,6 @@
+test,metric,configuration,contrast,difference_v1,lo_v1,hi_v1,p_holm_v1,resolved_v1,difference_v2,lo_v2,hi_v2,p_holm_v2,resolved_v2
+P1,collision,off,L - U,2.0,-0.8,5.4,0.19,False,4.6,-0.2,11.2,0.0832,False
+P2,episode_has_cost,off,L - U,-16.0,-27.0,-5.6,0.0048,True,-15.6,-26.4,-4.8,0.0084,True
+P3,success,off,L - U,-34.8,-46.6,-23.6,0.0,True,-39.2,-49.2,-29.6,0.0,True
+P4,deadlock,on,L - U,14.6,6.8,22.4,0.0,True,17.4,10.8,24.6,0.0,True
+P5,deadlock,on,L - F,11.8,4.4,19.6,0.0048,True,14.6,7.6,22.2,0.0,True

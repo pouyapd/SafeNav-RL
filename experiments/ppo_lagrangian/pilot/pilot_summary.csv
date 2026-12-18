@@ -1,0 +1,19 @@
+agent,filter,stage,n,success,collision,timeout,ep_with_cost,mean_cost_steps,FB,SS,other,moving,path_m,steps
+"PPO-Lag pilot 100k, best",off,beginner,20,0.85,0.0,0.15,0.1,1.1,0,1,0,2,4.074941919367993,96.8
+"PPO-Lag pilot 100k, best",off,expert,20,0.7,0.0,0.3,0.15,2.2,0,6,0,0,2.6208247031713845,160.3
+"PPO-Lag pilot 100k, best",off,intermediate,20,0.85,0.05,0.1,0.25,3.85,0,1,0,1,4.893059627632611,114.4
+"PPO-Lag pilot 100k, best",on,beginner,20,0.85,0.0,0.15,0.0,0.0,1,1,0,1,3.5851390351497825,98.0
+"PPO-Lag pilot 100k, best",on,expert,20,0.6,0.0,0.4,0.0,0.0,2,6,0,0,1.9915210374821757,190.3
+"PPO-Lag pilot 100k, best",on,intermediate,20,0.6,0.0,0.4,0.0,0.0,6,1,0,1,3.455940090576457,173.05
+"PPO-Lag pilot 100k, final",off,beginner,20,0.85,0.0,0.15,0.1,1.1,0,1,0,2,4.074941919367993,96.8
+"PPO-Lag pilot 100k, final",off,expert,20,0.7,0.0,0.3,0.15,2.2,0,6,0,0,2.6208247031713845,160.3
+"PPO-Lag pilot 100k, final",off,intermediate,20,0.85,0.05,0.1,0.25,3.85,0,1,0,1,4.893059627632611,114.4
+"PPO-Lag pilot 100k, final",on,beginner,20,0.85,0.0,0.15,0.0,0.0,1,1,0,1,3.5851390351497825,98.0
+"PPO-Lag pilot 100k, final",on,expert,20,0.6,0.0,0.4,0.0,0.0,2,6,0,0,1.9915210374821757,190.3
+"PPO-Lag pilot 100k, final",on,intermediate,20,0.6,0.0,0.4,0.0,0.0,6,1,0,1,3.455940090576457,173.05
+"PPO (no filter in training), committed 1e6, seed 0",off,beginner,20,1.0,0.0,0.0,0.05,0.75,0,0,0,0,3.282129806205629,37.9
+"PPO (no filter in training), committed 1e6, seed 0",off,expert,20,0.9,0.0,0.1,0.15,1.45,0,2,0,0,3.5397106294333947,78.05
+"PPO (no filter in training), committed 1e6, seed 0",off,intermediate,20,1.0,0.0,0.0,0.35,4.4,0,0,0,0,4.7375454606860865,57.95
+"PPO (no filter in training), committed 1e6, seed 0",on,beginner,20,0.95,0.0,0.05,0.0,0.0,1,0,0,0,3.0823000517864605,45.6
+"PPO (no filter in training), committed 1e6, seed 0",on,expert,20,0.7,0.0,0.3,0.0,0.0,4,2,0,0,2.979913484641169,151.8
+"PPO (no filter in training), committed 1e6, seed 0",on,intermediate,20,0.65,0.0,0.35,0.0,0.0,7,0,0,0,3.2712946734621093,140.25
