@@ -368,7 +368,7 @@ Success / deadlock in % (400-step limit), 300 scenarios per layout, agents train
 <p align="center"><img src="docs/figures/shift_outcomes_lagrangian.png" alt="Stacked outcome bars in the three layouts for the agents trained with the filter and for PPO-Lagrangian (L), alone, with the filter, and with filter and recovery. L alone: 31, 20 and 25 percent success with 12 to 18 percent collisions; L with filter and recovery: 81, 58 and 61 percent success" width="900"></p>
 <p align="center"><sub>The other agents in the three layouts (manuscript revision 5, Supplementary Figure S4). F: PPO trained with the filter; L: PPO-Lagrangian (corrected version). "L, last checkpoint": the final 1M-step checkpoint instead of the selected one.</sub></p>
 
-Reports: [layout shifts](experiments/distribution_shift/DISTRIBUTION_SHIFT_RESULTS_REPORT.md) · [PPO-Lagrangian](experiments/ppo_lagrangian_v2/RESULTS_REPORT.md) · [audits of revision 5](experiments/revision5_audits/). The manuscript's round-5 and PPO-Lagrangian numbers are recomputed from the per-episode files by [`verify_numbers_r5.py`](paper_draft/revision_5/verify_numbers_r5.py) and [`verify_lagrangian_r5.py`](paper_draft/revision_5/verify_lagrangian_r5.py).
+Reports: [layout shifts](experiments/distribution_shift/DISTRIBUTION_SHIFT_RESULTS_REPORT.md) · [PPO-Lagrangian](experiments/ppo_lagrangian_v2/RESULTS_REPORT.md) · [audits of revision 5](experiments/revision5_audits/) · [checksum files](experiments/CHECKSUMS.md). The manuscript's round-5 and PPO-Lagrangian numbers are recomputed from the per-episode files by [`verify_numbers_r5.py`](paper_draft/revision_5/verify_numbers_r5.py) and [`verify_lagrangian_r5.py`](paper_draft/revision_5/verify_lagrangian_r5.py).
 
 ## Manuscript and literature review
 
