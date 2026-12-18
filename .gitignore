@@ -37,6 +37,7 @@ logs/
 
 # Plots and animations
 *.gif
+!docs/assets/safenav-rl.gif
 *.mp4
 /episode.png
 
