@@ -1,6 +1,6 @@
 # PPO-Lagrangian baseline: feasibility report (14 December 2026)
 
-**Location.** Branch `exp/ppo-lagrangian` (local only, not pushed), worktree `C:\Users\user\Desktop\GITHUB\SafeNav-RL-ppo-lagrangian`, folder `experiments/ppo_lagrangian/`. The main checkout, the submission package, the committed results, the manuscript and GitHub are unchanged. Nothing has been committed.
+**Location.** Branch `exp/ppo-lagrangian` (local only, not pushed), in a separate local worktree, folder `experiments/ppo_lagrangian/`. The main checkout, the submission package, the committed results, the manuscript and GitHub are unchanged. Nothing has been committed.
 
 **Status.**
 

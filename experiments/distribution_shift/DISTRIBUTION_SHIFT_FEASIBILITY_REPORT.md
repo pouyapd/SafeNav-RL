@@ -272,7 +272,7 @@ Expected half-width of the 95 % interval, in percentage points, estimated from e
 
 ## 8. Commands
 
-Run from `C:\Users\user\Desktop\GITHUB\SafeNav-RL-ppo-lagrangian`.
+Run from the repository root.
 
 **Pilot (already run).** The manifest command refuses to overwrite an existing file, and finished parts are skipped.
 

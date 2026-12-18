@@ -3,6 +3,7 @@
     python qc_r5.py [--draft]
 """
 import hashlib
+import os
 import json
 import re
 import subprocess
@@ -11,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DOCS = ["final_manuscript", "final_supplementary", "cover_letter"]
+DOCS = [d for d in ("final_manuscript", "final_supplementary", "cover_letter") if (HERE / f"{d}.tex").is_file()]   # cover letter: local only
 ORCID, EMAIL = "https://orcid.org/0009-0000-6875-6275", "pouyapd68@gmail.com"
 draft, fails, n = "--draft" in sys.argv, 0, 0
 
@@ -97,11 +98,14 @@ for l in (ROOT / "experiments/revision5_audits/revision_4_final_sha256.txt").rea
     q = re.match(r"([0-9a-f]{64})\s+\*?(.+)", l)
     if q:
         h[q.group(2).strip()] = q.group(1)
-PKG = Path("C:/Users/user/Desktop/GITHUB/SafeNav-RL/paper_draft/final_submission/revision_4_final")
+PKG = Path(os.environ.get("REV4_PACKAGE", HERE / "missing"))   # local copy of the revision-4 submission package (not in the repository)
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()   # noqa: E731
 now = {p.relative_to(PKG).as_posix(): sha(p) for p in PKG.rglob("*") if p.is_file()}
 strip = {k.replace("\\", "/").split("revision_4_final/")[-1].removeprefix("./"): v for k, v in h.items()}
-check("revision_4_final (protected package) unchanged", now == strip, f"{len(now)} files")
+if PKG.is_dir():
+    check("revision_4_final (protected package) unchanged", now == strip, f"{len(now)} files")
+else:
+    print("[SKIP] revision-4 package not found (set REV4_PACKAGE)")
 log = json.loads((HERE / "edit_log.json").read_text(encoding="utf-8"))
 print(f"\n{n} checks, {fails} failed; {len(log)} logged edits")
 sys.exit(fails > 0)

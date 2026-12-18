@@ -37,6 +37,8 @@ def apply(edits):
     log = []
     for f, kind, old, new in edits:
         p = HERE / f
+        if not p.is_file() and f == "cover_letter.tex":     # the cover letter is kept outside the public repository
+            continue
         t = p.read_text(encoding="utf-8")
         assert t.count(old) == 1, (f, t.count(old), old[:80])
         p.write_text(t.replace(old, new), encoding="utf-8", newline="\n")

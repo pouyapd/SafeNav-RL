@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 draft = "--draft" in sys.argv
 args = [a for a in sys.argv[1:] if a[0] != "-"]
 name = args[0] if args else "full_v2"
-for p in (q for q in (HERE / "base_revision_4").iterdir() if q.suffix != ".aux"):
+for p in (q for q in (HERE / "base_revision_4").iterdir() if q.suffix != ".aux"):    # the cover letter is not in the public repository
     shutil.copyfile(p, HERE / p.name)
 log = []
 log += edits_static.apply([e for e in edits_static.E])
