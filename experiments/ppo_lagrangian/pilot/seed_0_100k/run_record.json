@@ -12,7 +12,7 @@
    "seed": 0,
    "run_dir": "experiments/ppo_lagrangian/pilot/seed_0_100k",
    "timesteps": 100000,
-   "config": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\configs\\default_config.yaml",
+   "config": "configs\\default_config.yaml",
    "cost_limit": 0.0,
    "lambda_init": 0.001,
    "lambda_lr": 0.035,

@@ -7,5 +7,5 @@
     -0.016666666666666666,
     8.47979589470353
   ],
-  "final_checkpoint": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\runs\\seed_4\\checkpoints\\final.pt"
+  "final_checkpoint": "experiments\\ppo_lagrangian\\runs\\seed_4\\checkpoints\\final.pt"
 }

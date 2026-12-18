@@ -81,7 +81,7 @@
 4   P5          deadlock            on    L - F           11.8    4.4   19.6      0.005         True           14.6    7.6   22.2      0.000         True
 2026-12-17 22:33:57 compare_versions code 0 20 s
 {
- "command": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\distribution_shift\\run_shift_v2.py --jobs 6",
+ "command": "experiments\\distribution_shift\\run_shift_v2.py --jobs 6",
  "git_commit": "843612ae4f6522c0b06e096bdc5ab23b1d970ef1",
  "modified_code": "",
  "checkpoint_sha256": {

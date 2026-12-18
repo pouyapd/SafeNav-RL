@@ -1,0 +1,180 @@
+{
+ "experiments/distribution_shift/full_v2/chain.stdout.txt": {
+  "offsets": [
+   10603
+  ],
+  "sha256": "21b89b500f2bb311c47f15078a74a93ed1fc672ac2b029401cd3678e398b1c17"
+ },
+ "experiments/distribution_shift/full_v2/run_records.jsonl": {
+  "offsets": [
+   13
+  ],
+  "sha256": "8e5417fd46f72b61f45fd8b29efe6e9f8cdd7da3df5225b2be0955ac0c9102db"
+ },
+ "experiments/ppo_lagrangian/pilot/seed_0_100k/run_record.json": {
+  "offsets": [
+   557
+  ],
+  "sha256": "ee627481068725361300ec5c45736fd63f13581a84c68dd7b75b9f5d8a4bcbcc"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_0/run_record.json": {
+  "offsets": [
+   21,
+   78,
+   466,
+   548,
+   1153
+  ],
+  "sha256": "d9402efba46555731ef2075967a4cfd7cd0e8fa1208ad517f942ef0150c6fcc4"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_0/train_summary.json": {
+  "offsets": [
+   215
+  ],
+  "sha256": "b3b06fab7b3a96118d4411f027982ae7b1e09e562943cbcbb4001c42f0858453"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_1/run_record.json": {
+  "offsets": [
+   21,
+   78,
+   466,
+   548,
+   1151
+  ],
+  "sha256": "e334d5b86be7a674b3a42005833e1eb42577dfd6f285d2de0b912ca2032a73c7"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_1/train_summary.json": {
+  "offsets": [
+   215
+  ],
+  "sha256": "5656fc15f131b0dbd1e7855d00d5be194ded03547a990277f5258865f22ae024"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_2/run_record.json": {
+  "offsets": [
+   21,
+   78,
+   466,
+   548,
+   1136
+  ],
+  "sha256": "16405f220dda49aa162b4b652dc01385458faa97cd883054485958c71b9314c1"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_2/train_summary.json": {
+  "offsets": [
+   197
+  ],
+  "sha256": "0d048f0461d182a7615c460fd4636942f132fb8aa38171fbd78e0a79f366e463"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_3/run_record.json": {
+  "offsets": [
+   21,
+   78,
+   466,
+   548,
+   1154
+  ],
+  "sha256": "5205a658d5f01a70db82cb4f71a2dbd9ddfb2f9ea3818b677287957470e169b6"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_3/train_summary.json": {
+  "offsets": [
+   215
+  ],
+  "sha256": "d57d3d31949cfb378b9a9ce5b6b30b6abab50e5945d8d406d1cf0f3e3240b321"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_4/run_record.json": {
+  "offsets": [
+   21,
+   78,
+   466,
+   548,
+   1138
+  ],
+  "sha256": "88bcae39796f527b2cd31fe6fbfce3f2a9d752aa5ebccac6d755d83cb1d14f8b"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_1/seed_4/train_summary.json": {
+  "offsets": [
+   199
+  ],
+  "sha256": "ec3b45d674bf74954ebc541ea60e22c2b716ff42ffa66a3b83699882f79d4156"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_0/run_record.json": {
+  "offsets": [
+   21,
+   81,
+   463,
+   548,
+   1139
+  ],
+  "sha256": "2c714dc8a2831f412714f1f3fda214ad7bfb2b682acaccfa9b1c9bfd64d6b76a"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_0/train_summary.json": {
+  "offsets": [
+   198
+  ],
+  "sha256": "1709c7531155cc0deda8c3050a0003a5dcbe6a4a384a57807a0ead4a0e68e123"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_1/run_record.json": {
+  "offsets": [
+   21,
+   81,
+   463,
+   548,
+   1125
+  ],
+  "sha256": "01466121ffd93818dcc24fe8239377634d1b6bada6b2c5d8f8772d23bbbdef30"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_1/train_summary.json": {
+  "offsets": [
+   184
+  ],
+  "sha256": "79323726182b97c88a56d9fe682277e23eeb1ea3a05d0eb5fc70e607a1fb0980"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_2/run_record.json": {
+  "offsets": [
+   21,
+   81,
+   463,
+   548,
+   1132
+  ],
+  "sha256": "5066e09f3a06ca41e9962c28f229baa3af9b0eebe79fa1fc908572c03270265e"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_2/train_summary.json": {
+  "offsets": [
+   198
+  ],
+  "sha256": "fdb6efc032def5874a484ddf1f0438881bc70a1821f2cb8ff6147c765140cecf"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_3/run_record.json": {
+  "offsets": [
+   21,
+   81,
+   463,
+   548,
+   1124
+  ],
+  "sha256": "0f6611ad2e38131328ae0a494c9d538186145da69aeee18a0d69d03e70dae6e7"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_3/train_summary.json": {
+  "offsets": [
+   185
+  ],
+  "sha256": "d56174d6fee60b3e9fa67226fad2c714f85195a0e9a828bca93452bee5f9b8bc"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_4/run_record.json": {
+  "offsets": [
+   21,
+   81,
+   463,
+   548,
+   1141
+  ],
+  "sha256": "35079c6006416797de420febb29c4e3a4ecfb6c0932a8a4796bd28833ee708ac"
+ },
+ "experiments/ppo_lagrangian_v2/training_records/version_2/seed_4/train_summary.json": {
+  "offsets": [
+   201
+  ],
+  "sha256": "bcebbe5c5b3712423977c773f1d410dc0b2d0444be0d4c0bc544a039595beb76"
+ }
+}

@@ -1,6 +1,6 @@
 [
  {
-  "command": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\train.py --seed 1 --run-dir C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\runs\\seed_1 --low-priority --quiet --resume",
+  "command": "experiments\\ppo_lagrangian\\train.py --seed 1 --run-dir experiments\\ppo_lagrangian\\runs\\seed_1 --low-priority --quiet --resume",
   "git_commit": "f30fc6bd5162c3983b84c5ffe9c7338794b18812",
   "safenav_or_configs_modified": false,
   "python": "3.12.7",
@@ -10,9 +10,9 @@
   "started": "2026-12-15 22:40:53",
   "args": {
    "seed": 1,
-   "run_dir": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\runs\\seed_1",
+   "run_dir": "experiments\\ppo_lagrangian\\runs\\seed_1",
    "timesteps": null,
-   "config": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\configs\\default_config.yaml",
+   "config": "configs\\default_config.yaml",
    "cost_limit": 0.0,
    "lambda_init": 0.001,
    "lambda_lr": 0.035,
@@ -35,7 +35,7 @@
     -0.016666666666666666,
     9.037192938481033
    ],
-   "final_checkpoint": "C:\\Users\\user\\Desktop\\GITHUB\\SafeNav-RL-ppo-lagrangian\\experiments\\ppo_lagrangian\\runs\\seed_1\\checkpoints\\final.pt"
+   "final_checkpoint": "experiments\\ppo_lagrangian\\runs\\seed_1\\checkpoints\\final.pt"
   }
  }
 ]
