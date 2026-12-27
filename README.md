@@ -219,8 +219,8 @@ The correction penalty of Pizarro Bejarano et al. (RA-L 2025) is implemented as 
 | Document | Content |
 |---|---|
 | [`paper_draft/manuscript.pdf`](paper_draft/manuscript.pdf) · [`manuscript.tex`](paper_draft/manuscript.tex) · [`references.bib`](paper_draft/references.bib) | journal-neutral **draft**, not submitted or peer reviewed; every number is traceable to a repository file ([`figures_and_tables_plan.md`](paper_draft/figures_and_tables_plan.md)) |
-| [`paper_draft/evidence_gap_analysis.md`](paper_draft/evidence_gap_analysis.md) · [`minimum_experiments.md`](paper_draft/minimum_experiments.md) | what is supported now, what is missing, and the experiments that would close each gap |
-| [`paper_draft/reproducibility_checklist.md`](paper_draft/reproducibility_checklist.md) · [`journal_targeting.md`](paper_draft/journal_targeting.md) | reproducibility status; candidate venues and a realistic readiness assessment |
+| [`paper_draft/minimum_experiments.md`](paper_draft/minimum_experiments.md) | additional experiments: design, status, results and cost, including those not run |
+| [`paper_draft/reproducibility_checklist.md`](paper_draft/reproducibility_checklist.md) | reproducibility status, and the commands that regenerate the numbers and figures of the draft |
 | [`research/literature_review_gap_analysis.md`](research/literature_review_gap_analysis.md) | targeted (not systematic) literature review: closest work, claim-by-claim novelty assessment, reading depth for each source |
 | [`research/LITERATURE_REVIEW.md`](research/LITERATURE_REVIEW.md) · [`research/REPOSITORY_AUDIT.md`](research/REPOSITORY_AUDIT.md) | earlier review and repository audit |
 
