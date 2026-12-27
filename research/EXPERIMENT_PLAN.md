@@ -4,7 +4,7 @@ Branch `research/q1-feasibility-audit` · 2026-10-25 · for two linked direction
 
 **Principles.**
 1. Every claim is about a stated scenario distribution in simulation. **No finite simulation study proves real-world safety.** The per-step guarantee is a theorem about the model, and the experiments only check the implementation and measure liveness.
-2. The primary hypotheses, contrasts and analysis are fixed **before** any run on the frozen test sets. They are recorded in `research/PREREGISTRATION.md` (roadmap A7) and committed before the test sets are first used.
+2. The primary hypotheses, contrasts and analysis are fixed **before** any run on the frozen test sets. They are recorded in `research/PREREGISTRATION.md` and committed before the test sets are first used.
 3. The existing results in `results/` are not changed. New results go to `results_v3/` (or a separate data release) with a hash manifest.
 
 ---
@@ -93,7 +93,7 @@ Not every cell is run. Each trained method is evaluated with its own training fi
 | Chattering | sign changes of executed ω per second | |
 | Compute | filter time per step (µs), training wall time | |
 
-All metrics are stored per episode, together with the per-step nominal action, speed limit and barrier minimum for the first 50 episodes per condition (roadmap A8–A9).
+All metrics are stored per episode, together with the per-step nominal action, speed limit and barrier minimum for the first 50 episodes per condition.
 
 ## 5. Statistical analysis
 

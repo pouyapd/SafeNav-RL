@@ -100,7 +100,7 @@ PPO's path to the goal is nearly straight. The filter can slow it down but canno
 
 - "Planner only" is already a receding-horizon controller. Every 0.5 s it scores 65 control sequences of 4 s with the exact filtered model and applies the best one. It is based on sampling, not on numerical optimisation, and it was not tuned as a competitor.
 - It already shows the point an MPC baseline would make: a model-based controller with the exact map succeeds more often than the learned policy with both layers. An optimisation-based MPC could be better still. It could not weaken the paper's main claim, which compares the filter with and without recovery.
-- A reviewer may still ask for it. The paper must say that no optimisation-based MPC was tested.
+- The paper states that no optimisation-based MPC was evaluated.
 - **If it is wanted:** one controller without training seeds needs 300 x 3 = 900 episodes. The real cost is writing it, checking it and fixing its settings on separate scenarios before the test. No time estimate is given, because nothing comparable was measured.
 
 ## 6. Is planner against learned policy a fair comparison?

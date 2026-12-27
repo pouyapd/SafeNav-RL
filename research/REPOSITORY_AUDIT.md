@@ -141,7 +141,7 @@ Interpretation:
 - **Agent trained without the filter.** The description "keeps steering into the boundary" fits *this* agent. It commands full speed, sits exactly on the boundary (`h = 0`), and its turn rate chatters. This is the behaviour §2.2(2) predicts, and it matches the undesired boundary equilibria of CBF-QPs (Reis et al. 2021).
 - **Agent trained with the filter.** It mostly does something different. In 122 of its 195 deterministic timeouts, the policy itself commands zero speed, a median 0.41 m *before* the keep-out boundary (interquartile range 0.16–0.72 m). In 89 of the 122, the goal lies within 45° of the direction of the nearest obstacle. This self-stop occurs in every seed (10–32 episodes each). The filter does not cause it; it is a **learned undesired equilibrium of the policy**. Sampling actions removes most of these stalls (122 → 13). That is why sampling helps the filter-trained agent much more than the unfiltered one (+15.4 vs +5.0 points, §6.2).
 
-The README sentence should be corrected; this needs the author's approval and is roadmap task A3. The finding is also the strongest research lead in the repository.
+The README sentence should be corrected. The finding is also the strongest research lead in the repository.
 
 ### 5.2 All headline numbers match the files (verified)
 
@@ -176,7 +176,7 @@ The README gives t-intervals over 5 seeds for PPO, and says so. A two-way decomp
 | filter-trained · filter on · sampled | 0.764 | 0.019 | 0.587 | 0.393 |
 | unfiltered-trained · filter on · sampled | 0.700 | 0.003 | 0.836 | 0.160 |
 
-The scenario term is 30–300 times larger than the seed term in every condition. (This is a descriptive sum-of-squares split, not a fitted variance-component model; roadmap A6 replaces it with a mixed model.) A seed-only interval such as 65.0 % [61.5, 68.5] is valid for *these 100 scenarios*. It understates the uncertainty about success on the scenario *distribution*. The cheapest way to tighten claims is therefore more test scenarios (evaluation is cheap), not more seeds. More seeds are still needed for claims about training methods (§6.2 note).
+The scenario term is 30–300 times larger than the seed term in every condition. (This is a descriptive sum-of-squares split, not a fitted variance-component model.) A seed-only interval such as 65.0 % [61.5, 68.5] is valid for *these 100 scenarios*. It understates the uncertainty about success on the scenario *distribution*. The cheapest way to tighten claims is therefore more test scenarios (evaluation is cheap), not more seeds. More seeds are still needed for claims about training methods (§6.2 note).
 
 ### 6.2 Paired comparisons are not used, although every method sees the same scenarios (verified)
 
@@ -237,18 +237,18 @@ The 90 tests cover the claims listed in the README, and I found no false positiv
 
 Severity is for a journal submission; none of these issues invalidates the stored per-episode results.
 
-| # | Issue | Type | Severity | Affects current claims? | Roadmap |
-|---|---|---|---|---|---|
-| 1 | Failure mechanism of the filter-trained agent described wrongly | documentation vs. data | **major** | yes (one README paragraph, and the failure figure caption) | A3 |
-| 2 | Generated goal distances do not match the documented ranges; 3 trivial test scenarios | generator / documentation | **major** | numbers shift by ≤ 2 points, uniformly; documentation wrong | A1, A2 |
-| 3 | Intervals ignore variance between scenarios; no paired tests | statistics | **major** | conclusions survive (§6.2), widths understated | A6 |
-| 4 | Margin and sampled-action evaluation chosen on test scenarios | protocol | **major** | test estimates not cleanly held out | A7 |
-| 5 | No published safe-RL or classical baselines | experimental design | **major** | novelty and significance claims | B3 |
-| 6 | Validation too small / saturated; best-of-many selection | protocol | moderate | checkpoint choice partly a tie-break | A5 |
-| 7 | Unbounded Gaussian + clipping; deterministic mean can be "stop" | algorithm (standard practice) | moderate (research-relevant, H-A1) | explains self-stops (hypothesis) | B1 |
-| 8 | Privileged risk feature from ground truth | observation model | moderate | must be disclosed | A11 |
-| 9 | Filter uses ground truth, policy uses sensors; noise never varied | scope | moderate | safety claims limited to the simulator (already stated) | C2 |
-| 10 | Open layouts (path/straight ≈ 1.07); start always lower-left | scenario design | moderate | "expert" difficulty overstated | A1, B4 |
-| 11 | γ and filter design never ablated | experimental design | moderate | — | B2 |
-| 12 | `summary.csv` not byte-reproducible (1.8e-15) | numerical | minor | no | A9 (sort before aggregating) |
-| 13 | v0.1 demo images in `assets/` | presentation | minor | already disclosed | — |
+| # | Issue | Type | Severity | Affects current claims? |
+|---|---|---|---|---|
+| 1 | Failure mechanism of the filter-trained agent described wrongly | documentation vs. data | **major** | yes (one README paragraph, and the failure figure caption) |
+| 2 | Generated goal distances do not match the documented ranges; 3 trivial test scenarios | generator / documentation | **major** | numbers shift by ≤ 2 points, uniformly; documentation wrong |
+| 3 | Intervals ignore variance between scenarios; no paired tests | statistics | **major** | conclusions survive (§6.2), widths understated |
+| 4 | Margin and sampled-action evaluation chosen on test scenarios | protocol | **major** | test estimates not cleanly held out |
+| 5 | No published safe-RL or classical baselines | experimental design | **major** | novelty and significance claims |
+| 6 | Validation too small / saturated; best-of-many selection | protocol | moderate | checkpoint choice partly a tie-break |
+| 7 | Unbounded Gaussian + clipping; deterministic mean can be "stop" | algorithm (standard practice) | moderate (research-relevant, H-A1) | explains self-stops (hypothesis) |
+| 8 | Privileged risk feature from ground truth | observation model | moderate | must be disclosed |
+| 9 | Filter uses ground truth, policy uses sensors; noise never varied | scope | moderate | safety claims limited to the simulator (already stated) |
+| 10 | Open layouts (path/straight ≈ 1.07); start always lower-left | scenario design | moderate | "expert" difficulty overstated |
+| 11 | γ and filter design never ablated | experimental design | moderate | — |
+| 12 | `summary.csv` not byte-reproducible (1.8e-15); fix: sort before aggregating | numerical | minor | no |
+| 13 | v0.1 demo images in `assets/` | presentation | minor | already disclosed |
