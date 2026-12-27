@@ -22,7 +22,6 @@ Branch `research/q1-feasibility-audit` · audited commit `d257eca` (= `origin/ma
 | **Stored results** | All headline numbers in the README match the stored files. **Two documentation statements are contradicted by the data**: the goal-distance ranges (§3.1) and the failure mechanism of the filter-trained agent (§5.1). |
 | **Main methodological weaknesses** | (1) The intervals reflect training-seed variation only. In a seed × scenario decomposition, the scenario term accounts for 25–86 % of the sum of squares and the seed term for under 2 % (§6.1). (2) The safety margin and the sampled-action evaluation were chosen after looking at the test scenarios (§6.3). (3) The scenario generator does not produce the documented goal distances; 3 of 300 test episodes are solved at step 1 (§3.1). (4) Weak baselines: no published safe-navigation or safe-RL baseline (§7). |
 | **New finding with research value** | Timeouts with the filter come from **two different mechanisms**, depending on how the agent was trained (§5.1). An agent trained *without* the filter and run with it pushes into the keep-out boundary at full commanded speed while its turn rate chatters. An agent trained *with* the filter mostly **stops by itself** (commanded `v ≤ 0`), at a median of 0.41 m before the boundary. The second mechanism is a learned equilibrium of the policy, not of the filter. |
-| **Publishability as is** | Not publishable in a Q1 journal as a methods paper. The benchmark and the deadlock finding are a sound starting point; see [`NOVELTY_ASSESSMENT.md`](NOVELTY_ASSESSMENT.md). |
 
 ---
 
@@ -142,7 +141,7 @@ Interpretation:
 - **Agent trained without the filter.** The description "keeps steering into the boundary" fits *this* agent. It commands full speed, sits exactly on the boundary (`h = 0`), and its turn rate chatters. This is the behaviour §2.2(2) predicts, and it matches the undesired boundary equilibria of CBF-QPs (Reis et al. 2021).
 - **Agent trained with the filter.** It mostly does something different. In 122 of its 195 deterministic timeouts, the policy itself commands zero speed, a median 0.41 m *before* the keep-out boundary (interquartile range 0.16–0.72 m). In 89 of the 122, the goal lies within 45° of the direction of the nearest obstacle. This self-stop occurs in every seed (10–32 episodes each). The filter does not cause it; it is a **learned undesired equilibrium of the policy**. Sampling actions removes most of these stalls (122 → 13). That is why sampling helps the filter-trained agent much more than the unfiltered one (+15.4 vs +5.0 points, §6.2).
 
-The README sentence should be corrected; this needs the author's approval and is roadmap task A3. The finding is also the strongest research lead in the repository; see the novelty assessment.
+The README sentence should be corrected; this needs the author's approval and is roadmap task A3. The finding is also the strongest research lead in the repository.
 
 ### 5.2 All headline numbers match the files (verified)
 
