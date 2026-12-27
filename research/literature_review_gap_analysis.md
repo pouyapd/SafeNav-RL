@@ -1,6 +1,6 @@
 # Literature review and gap analysis: novelty of the SafeNav-RL manuscript
 
-Written 2026-11-01. It extends [`LITERATURE_REVIEW.md`](LITERATURE_REVIEW.md) (2026-10-25) and [`NOVELTY_ASSESSMENT.md`](NOVELTY_ASSESSMENT.md). It covers the manuscript as on branch `exp/e1-pilot` (`paper_draft/manuscript.tex`), including the E1 pilot. Nothing in the code, results or manuscript was changed for this review.
+Written 2026-11-01. It extends [`LITERATURE_REVIEW.md`](LITERATURE_REVIEW.md) (2026-10-25). It covers the manuscript as on branch `exp/e1-pilot` (`paper_draft/manuscript.tex`), including the E1 pilot. Nothing in the code, results or manuscript was changed for this review.
 
 ## 1. Method and limitations
 
@@ -175,7 +175,7 @@ This section assesses the manuscript **before** the revision of 2026-11-01. Sect
   - `"action projection" OR "action clipping" "policy gradient" bias`;
   - forward citations of Pizarro Bejarano et al. 2025, CBF-RL, Oh et al. 2026, and Reis et al. 2021.
 - Forward citations of these four papers are the most likely place for a closer competitor to appear.
-- This turns the "to our knowledge" statement into one that reviewers can check, and closes gap G4 in `paper_draft/evidence_gap_analysis.md`.
+- This turns the "to our knowledge" statement into one that reviewers can check.
 
 Larger items (E1a, PPO-Lagrangian, a classical planner) remain necessary for a strong journal submission, but they need computation or implementation; see `paper_draft/minimum_experiments.md`.
 
@@ -282,8 +282,8 @@ Branch `paper/positioning`. No training or evaluation was run.
 
 **Still open:**
 - The eight `[EVIDENCE REQUIRED]` items in the manuscript: E1 (four places), published baselines, E3, E4, and the archived release.
-- A systematic search (R3, gap G4).
-- A second reader for the theory, including the one-twentieth argument (G10).
+- A systematic search (R3).
+- A second reader for the theory, including the one-twentieth argument.
 
 **Literature checked only in part:**
 - CBF-RL, Oh et al., Alshiekh et al., Thumm et al. and Pizarro Bejarano et al.: only the arXiv versions were read, not the published ones.
