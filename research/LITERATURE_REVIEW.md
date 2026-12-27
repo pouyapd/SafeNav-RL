@@ -1,6 +1,6 @@
 # Literature review: safe RL, CBF safety filters and robot navigation
 
-Branch `research/q1-feasibility-audit` · written 2026-10-25 · companion to [`NOVELTY_ASSESSMENT.md`](NOVELTY_ASSESSMENT.md)
+Branch `research/q1-feasibility-audit` · written 2026-10-25
 
 ## How this review was made, and how far it can be trusted
 
@@ -11,7 +11,7 @@ Branch `research/q1-feasibility-audit` · written 2026-10-25 · companion to [`N
   - **[known]**: a standard result that I did not re-read for this review. These are classical, widely cited papers, and I only cite them for the result they are known for.
 
   A claim about what a paper *does not* do (for example "no deadlock analysis") is only as strong as its tag. For [abstract] items it is a hypothesis to check before any paper is written.
-- **The search is not exhaustive.** It used targeted web searches and Crossref title queries, not a systematic review protocol. The novelty assessment flags where an exhaustive search could still find a closer competitor. The most likely places are recent arXiv preprints on deadlock in learned navigation policies, and workshop papers.
+- **The search is not exhaustive.** It used targeted web searches and Crossref title queries, not a systematic review protocol. An exhaustive search could still find a closer competitor. The most likely places are recent arXiv preprints on deadlock in learned navigation policies, and workshop papers.
 
 ---
 
