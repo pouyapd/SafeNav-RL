@@ -114,7 +114,7 @@ Nothing in this file has been run, except where it says **done**. Expensive runs
 | Wall-clock | ≈ 30–40 min with 4 processes. |
 | On the laptop? | Yes. |
 | Success / failure | Success: all four expert contrasts keep their sign with intervals excluding 0. Failure: any contrast changes sign. The paper must then report the dependence on the scenario distribution. |
-| Effect on the paper | Removes the test-set-reuse threat (G3); replaces the inspected test set as primary evidence. |
+| Effect on the paper | Removes the test-set-reuse threat; replaces the inspected test set as primary evidence. |
 
 ### E4: What causes the self-stops? (mechanism; run after E1a)
 
@@ -152,7 +152,7 @@ Five more seeds per variant at 1M steps: 10 runs ≈ 10–18 core-h, ≈ 5–8 h
 
 ### E8: Standard simulator or hardware (optional, heavy)
 
-Gazebo or Isaac with a TurtleBot3-class model and the ROS 2 node: several days of engineering, plus a large install (ask first). Hardware needs lab access. Advisable for RA-L, close to mandatory for T-RO, optional for RAS or Autonomous Robots.
+Gazebo or Isaac with a TurtleBot3-class model and the ROS 2 node: several days of engineering, plus a large install (ask first). Hardware needs lab access.
 
 ## Total for the minimum set (E1a, E2, E3, E4)
 
