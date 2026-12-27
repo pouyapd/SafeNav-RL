@@ -1,6 +1,6 @@
 # Minimum additional experiments
 
-Nothing in this file has been run, except where it says **done**. Expensive runs wait for the author's approval.
+Nothing in this file has been run, except where it says **done**.
 
 ## Status on 2026-11-17 (round 4; adds to the tables below)
 
@@ -55,7 +55,7 @@ Nothing in this file has been run, except where it says **done**. Expensive runs
 | E2 with sampled actions (L4) | **deferred**: battery and background load; secondary | — |
 | Final checkpoints of the agents trained without the filter | **deferred** (load) | — |
 | E3 with a *corrected* generator | **not done**: needs an opt-in generator change (≈ 2–3 h of code) | — |
-| E1a correction penalty (10 runs × 300k steps) | **not run**: needs approval. Revised estimate after the pilot: ≈ 1.3–1.5 h of training plus ≈ 0.5–1 h of evaluation, one process, idle machine | `research/experiments/E1_correction_penalty.md` |
+| E1a correction penalty (10 runs × 300k steps) | **not run**. Revised estimate after the pilot: ≈ 1.3–1.5 h of training plus ≈ 0.5–1 h of evaluation, one process, idle machine | `research/experiments/E1_correction_penalty.md` |
 | E1 pilot (1 seed × 2 arms × 150k steps) | **done** (2026-10-26; protocol committed before the runs, `3fcc5c5`). Configuration verified (the penalty reaches the PPO reward; the control is bit-identical to `main`). 0 collisions; the control shows the stalls. **Effect screen inconclusive**: deadlock −1.2 [−5.2, 2.8] points, best checkpoints, interval over scenarios only. **Pilot evidence, not a test** | `research/experiments/e1_pilot/` (branch `exp/e1-pilot`) |
 | E4, E6, E7, E8 | not done | below |
 
@@ -163,18 +163,18 @@ The manuscript has been updated.
 | | |
 |---|---|
 | Research question | How do the PPO conditions compare with a classical local planner and with a CMDP method under the same filter and scenarios? |
-| Procedure | (a) DWA with the filter: implementation ≈ 1 day; evaluation minutes. (b) MPC with DT-CBF and the true map as an upper reference: needs an optimisation library (e.g. CasADi). Ask before installing; ≈ 1–2 days. (c) PPO-Lagrangian: ≈ 1 day of code; 5 seeds × 300k–1M steps ≈ 3–9 core-h. All tuned on validation seeds with an equal budget. |
+| Procedure | (a) DWA with the filter: implementation ≈ 1 day; evaluation minutes. (b) MPC with DT-CBF and the true map as an upper reference: needs an optimisation library (e.g. CasADi); ≈ 1–2 days. (c) PPO-Lagrangian: ≈ 1 day of code; 5 seeds × 300k–1M steps ≈ 3–9 core-h. All tuned on validation seeds with an equal budget. |
 | CPU / wall | (a) under 0.5 core-h; (b) ≈ 1–2 core-h (MPC is slower per step); (c) ≈ 3–9 core-h. |
 | On the laptop? | Yes. |
-| Effect on the paper | Required by most robotics reviewers. Also tests whether Type I stalls appear with any controller that keeps pushing toward the goal. |
+| Effect on the paper | Tests whether Type I stalls appear with any controller that keeps pushing toward the goal. |
 
 ### E7: More training seeds (optional)
 
-Five more seeds per variant at 1M steps: 10 runs ≈ 10–18 core-h, ≈ 5–8 h with 3 parallel runs. It narrows the intervals: at 1,000 scenarios, the approximate half-width falls from ≈ 4.4 to ≈ 3.4 points when going from 10 to 20 seeds. Run only if a reviewer asks or if a primary contrast is borderline.
+Five more seeds per variant at 1M steps: 10 runs ≈ 10–18 core-h, ≈ 5–8 h with 3 parallel runs. It narrows the intervals: at 1,000 scenarios, the approximate half-width falls from ≈ 4.4 to ≈ 3.4 points when going from 10 to 20 seeds. Useful mainly if a primary contrast is borderline.
 
 ### E8: Standard simulator or hardware (optional, heavy)
 
-Gazebo or Isaac with a TurtleBot3-class model and the ROS 2 node: several days of engineering, plus a large install (ask first). Hardware needs lab access.
+Gazebo or Isaac with a TurtleBot3-class model and the ROS 2 node: several days of engineering, plus a large install. Hardware needs lab access.
 
 ## Total for the minimum set (E1a, E2, E3, E4)
 
@@ -184,5 +184,3 @@ Gazebo or Isaac with a TurtleBot3-class model and the ROS 2 node: several days o
 | Wall-clock | ≈ 6–9 h, spread over several sessions with 3–4 processes |
 | Engineering | ≈ 2–3 days (penalty: done; ψ wrapper; generator flag; squashed policy) |
 | Cloud | not needed |
-
-This replaces the earlier 780 core-hour roadmap for the purpose of a first submission. That roadmap remains the plan for a full method paper (Direction B), which is not recommended now.
