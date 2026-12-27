@@ -8,6 +8,8 @@
 
 **What was added on 17 December 2026:** this file, and a notice at the top of `README.md` and `PPO_LAGRANGIAN_RESULTS_REPORT.md`.
 
+**What was removed on 27 December 2026:** `PPO_LAGRANGIAN_FEASIBILITY_REPORT.md`, a planning note from before the full runs. The design is in `PROTOCOL.md`, the pilot outputs are in `pilot/`, and the results are in `PPO_LAGRANGIAN_RESULTS_REPORT.md`. Comments in the code and configuration of both versions still name it, because those files are kept byte-identical.
+
 **Still valid:** the episodes of the agents U and F in `results/eval_S1` and `results/eval_S2`. They do not depend on this code.
 
 Checkpoints and logs are ignored by git. A verified copy is in `D:\SafeNav_Backups\ppo_lagrangian_2026-12-17\` (same physical disk).
