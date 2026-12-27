@@ -1,6 +1,6 @@
 # Experiment plan
 
-Branch `research/q1-feasibility-audit` · 2026-10-25 · for the recommended Direction 1 + 2 ([`NOVELTY_ASSESSMENT.md`](NOVELTY_ASSESSMENT.md) §4), with the Direction 3 extensions marked.
+Branch `research/q1-feasibility-audit` · 2026-10-25 · for two linked directions: a liveness-preserving filter for learned navigation policies (Direction 1) and why PPO trained with the filter learns to stop (Direction 2). Extensions towards calibrated robust filtering from estimated state (Direction 3) are marked.
 
 **Principles.**
 1. Every claim is about a stated scenario distribution in simulation. **No finite simulation study proves real-world safety.** The per-step guarantee is a theorem about the model, and the experiments only check the implementation and measure liveness.
