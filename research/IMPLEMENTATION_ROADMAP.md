@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Branch `research/q1-feasibility-audit` · 2026-10-25 · implements [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md) for the recommendation in [`NOVELTY_ASSESSMENT.md`](NOVELTY_ASSESSMENT.md) §4.
+Branch `research/q1-feasibility-audit` · 2026-10-25 · implements [`EXPERIMENT_PLAN.md`](EXPERIMENT_PLAN.md), which defines Directions 1–3.
 
 **Ground rules for every task.**
 - `results/` and the v0.2 behaviour stay reproducible: the old generator and filter remain available behind flags, and a hash manifest guards the committed results (A10).
@@ -39,7 +39,7 @@ Scales used below:
 |---|---|---|---|---|---|
 | B0 | **Systematic literature search** (gate G3): Scopus/Web of Science plus arXiv, 2018–2026, queries combining (safety filter OR control barrier OR shield) × (reinforcement learning) × (deadlock OR liveness OR equilibri* OR stall*) × (navigation OR mobile robot); screening log with inclusion criteria | M | — | — | written log in `research/`; no paper found that already proposes a liveness-preserving filter for learned navigation policies (otherwise re-scope) |
 | B1 | **Gate G0**: re-train M1 (no filter) and M2 (v0.2 filter) on generator v3, 10 seeds each; evaluate on validation-sized pilot sets (not the frozen ones) | S (code exists) | ≈ 70 | A1–A6 | continue if the filtered gap to oracle feasibility stays ≥ 15 points and each stall type is ≥ 20 % of timeouts in at least one variant |
-| B2 | **Gate G1**: implement the correction penalty `α‖u − u_safe‖²` (M3) and a tanh-squashed Gaussian policy (M4); train 10 seeds each on pilot sets | M | ≈ 70 | B1 | continue to B3 if a gap of ≥ 10 points to the oracle-feasible rate remains for the best of M3/M4; otherwise re-scope (see NOVELTY_ASSESSMENT §4) |
+| B2 | **Gate G1**: implement the correction penalty `α‖u − u_safe‖²` (M3) and a tanh-squashed Gaussian policy (M4); train 10 seeds each on pilot sets | M | ≈ 70 | B1 | continue to B3 if a gap of ≥ 10 points to the oracle-feasible rate remains for the best of M3/M4; otherwise re-scope |
 | B3 | **Liveness-preserving filter (LPF)**: `(v, ω)` QP with look-ahead barrier and circulation term; closed form or a tiny QP solver; test-time prototype on frozen M1–M3 agents (**gate G2**) | L | ≈ 5 | B2 | unit tests: invariance under the adversarial policy (as in `test_safety_filter.py`), ω changes only when needed, no violation in 10⁵ random steps; G2: Type I stalls fall with a paired interval excluding 0 |
 | B4 | **Theory**: proof of forward invariance (same assumptions as v0.2) and instability of single-obstacle boundary equilibria; written as `docs/LPF_PROOF.md` | L–XL | — | B3 | proof checked by a second person (supervisor or co-author); assumptions listed; a counterexample search (numerical) finds no violation |
 | B5 | Executed-action parameterisation (M5) and `μ_v` drift logging (Direction 2 mechanism) | M | — | B2 | logs show `μ_v` per state bin near obstacles over training |
